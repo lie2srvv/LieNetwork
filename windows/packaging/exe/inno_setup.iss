@@ -30,7 +30,7 @@ begin
 
   // If the installer itself is NOT named LieNetwork.exe, standard taskkill is safe.
   // Otherwise, only terminate the installed app from {app} to prevent self-termination.
-  if InstallerName <> 'lievpn.exe' then
+  if InstallerName <> 'LieNetwork.exe' then
   begin
     Exec('taskkill', '/f /im LieNetwork.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
   end

@@ -208,7 +208,7 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
     ];
     return _buildIsEdit(
       (isEdit) => CommonScaffold(
-        title: context.appLocalizations.dashboardLieVpn,
+        title: context.appLocalizations.dashboardLieNet,
         actions: _buildActions(isEdit),
         floatingActionButton: const DashboardFlameFab(),
         body: Align(

@@ -5,7 +5,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:yaml/yaml.dart';
 
 /// Checks whether the given host matches *.lie2srvv.com or lie2srvv.com.
-bool isLieVpnHost(String? host) {
+bool isLieNetHost(String? host) {
   if (host == null) return false;
   var h = host.trim().toLowerCase();
   if (h.contains(':')) {
@@ -15,14 +15,14 @@ bool isLieVpnHost(String? host) {
 }
 
 /// Validates whether the given URL string points to a valid LieSub subscription endpoint.
-bool isValidLieVpnSubscriptionUrl(String url) {
+bool isValidLieNetSubscriptionUrl(String url) {
   var target = url.trim();
   if (target.isEmpty) return false;
   if (!target.startsWith('http://') && !target.startsWith('https://')) {
     target = 'https://$target';
   }
   final uri = Uri.tryParse(target);
-  if (uri == null || !isLieVpnHost(uri.host)) {
+  if (uri == null || !isLieNetHost(uri.host)) {
     return false;
   }
   final path = uri.path.trim();
@@ -33,13 +33,13 @@ bool isValidLieVpnSubscriptionUrl(String url) {
 }
 
 /// Checks if the given profile has a valid LieSub subscription URL.
-bool isLieVpnSubscription(Profile? profile) {
+bool isLieNetSubscription(Profile? profile) {
   if (profile == null) return false;
-  return isValidLieVpnSubscriptionUrl(profile.url);
+  return isValidLieNetSubscriptionUrl(profile.url);
 }
 
 /// Extracts a LieSub subscription URL from raw input or clipboard text.
-String? extractLieVpnUrl(String text) {
+String? extractLieNetUrl(String text) {
   final trimmed = text.trim();
   if (trimmed.isEmpty) return null;
   final regex = RegExp(
@@ -49,7 +49,7 @@ String? extractLieVpnUrl(String text) {
   final match = regex.firstMatch(trimmed);
   if (match != null) {
     final candidate = match.group(0)!;
-    if (isValidLieVpnSubscriptionUrl(candidate)) {
+    if (isValidLieNetSubscriptionUrl(candidate)) {
       return candidate;
     }
   }
@@ -60,7 +60,7 @@ String? extractLieVpnUrl(String text) {
   final noProtoMatch = noProtoRegex.firstMatch(trimmed);
   if (noProtoMatch != null) {
     final candidate = 'https://${noProtoMatch.group(1)}';
-    if (isValidLieVpnSubscriptionUrl(candidate)) {
+    if (isValidLieNetSubscriptionUrl(candidate)) {
       return candidate;
     }
   }
@@ -189,9 +189,9 @@ bool profileFileHasProxies(File file) {
 }
 
 /// Checks whether a profile has an active, valid, non-expired LieSub subscription.
-bool hasActiveLieVpnSubscription(Profile? profile) {
+bool hasActiveLieNetSubscription(Profile? profile) {
   if (profile == null) return false;
-  if (!isLieVpnSubscription(profile)) return false;
+  if (!isLieNetSubscription(profile)) return false;
   if (isSubscriptionExpired(profile)) return false;
   return true;
 }

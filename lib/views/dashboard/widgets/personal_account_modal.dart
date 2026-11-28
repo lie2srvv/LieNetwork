@@ -134,8 +134,8 @@ Future<void> showAddSubscriptionFlow(
           if (!value.isUrl) {
             return loc.urlTip('').trim();
           }
-          if (!isValidLieVpnSubscriptionUrl(value)) {
-            return loc.notLieVpnSubscription;
+          if (!isValidLieNetSubscriptionUrl(value)) {
+            return loc.notLieNetSubscription;
           }
           return null;
         },
@@ -160,7 +160,7 @@ Future<void> handleSubscriptionTap(
     clipboardText = data?.text ?? '';
   } catch (_) {}
 
-  final detectedUrl = extractLieVpnUrl(clipboardText);
+  final detectedUrl = extractLieNetUrl(clipboardText);
   if (detectedUrl != null) {
     dialogs.showNotifier(
       appLocalizations.subscriptionActivating,
@@ -307,7 +307,7 @@ class _PersonalAccountSheetState extends ConsumerState<PersonalAccountSheet> {
   @override
   Widget build(BuildContext context) {
     final currentProfile = ref.watch(currentProfileProvider) ?? widget.profile;
-    final hasSub = isLieVpnSubscription(currentProfile);
+    final hasSub = isLieNetSubscription(currentProfile);
     final appLocalizations = context.appLocalizations;
 
     if (!hasSub) {

@@ -293,12 +293,12 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
     private fun showNotification(title: String, message: String, id: Int) {
         val context = GlobalState.application
         val manager = NotificationManagerCompat.from(context)
-        val channelId = "lievpn_reminders"
+        val channelId = "lienet_reminders"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val notificationManager = context.getSystemService(NotificationManager::class.java)
             val channel = NotificationChannel(
                 channelId,
-                "LieVPN Notifications",
+                "LieNet Notifications",
                 NotificationManager.IMPORTANCE_HIGH,
             )
             notificationManager?.createNotificationChannel(channel)

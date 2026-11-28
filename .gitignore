@@ -83,6 +83,6 @@ squashfs-root/
 *.AppImage
 
 # Local untracked dirs
-lievpn_ops/
+lienet_ops/
 skills/
 

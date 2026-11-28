@@ -310,8 +310,8 @@ class _ProfileUrlField extends StatelessWidget {
             return appLocalizations.profileUrlInvalidValidationDesc;
           }
           final val = value.trim();
-          if (!isValidLieVpnSubscriptionUrl(val)) {
-            return appLocalizations.notLieVpnSubscription;
+          if (!isValidLieNetSubscriptionUrl(val)) {
+            return appLocalizations.notLieNetSubscription;
           }
           return null;
         },

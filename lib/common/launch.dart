@@ -5,15 +5,33 @@ import 'package:flutter/foundation.dart';
 import 'package:launch_at_startup/launch_at_startup.dart';
 
 import 'constant.dart';
+import 'linux_paths.dart';
 import 'system.dart';
 
 class AutoLaunch {
   static AutoLaunch? _instance;
 
   AutoLaunch._internal() {
-    final appPath =
-        system.isLinux ? '/usr/local/bin/lievpn' : Platform.resolvedExecutable;
+    _setupLauncher();
+  }
+
+  void _setupLauncher() {
+    final appPath = system.isLinux
+        ? resolveLinuxWrapperPath()
+        : Platform.resolvedExecutable;
     launcher.setup(appName: appName, appPath: appPath);
+  }
+
+  /// Перечитывает путь обёртки после переезда на новый путь установки.
+  Future<void> refresh() async {
+    if (!system.isLinux) {
+      return;
+    }
+    final wasEnabled = await launcher.isEnabled();
+    _setupLauncher();
+    if (wasEnabled) {
+      await launcher.enable();
+    }
   }
 
   factory AutoLaunch() {
@@ -40,6 +58,7 @@ class AutoLaunch {
     if (kDebugMode) {
       return;
     }
+    _setupLauncher();
     final isEnable = await this.isEnable;
     if (isAutoLaunch == isEnable) {
       return;

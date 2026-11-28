@@ -5116,10 +5116,10 @@ class AppLocalizations {
   }
 
   /// `LieNetwork Dashboard`
-  String get dashboardLieVpn {
+  String get dashboardLieNet {
     return Intl.message(
       'LieNetwork Dashboard',
-      name: 'dashboardLieVpn',
+      name: 'dashboardLieNet',
       desc: '',
       args: [],
     );
@@ -5226,10 +5226,10 @@ class AppLocalizations {
   }
 
   /// `This is not a LieSub subscription`
-  String get notLieVpnSubscription {
+  String get notLieNetSubscription {
     return Intl.message(
       'This is not a LieSub subscription',
-      name: 'notLieVpnSubscription',
+      name: 'notLieNetSubscription',
       desc: '',
       args: [],
     );
@@ -6006,20 +6006,20 @@ class AppLocalizations {
   }
 
   /// `LieNetwork Support`
-  String get supportLieVpn {
+  String get supportLieNet {
     return Intl.message(
       'LieNetwork Support',
-      name: 'supportLieVpn',
+      name: 'supportLieNet',
       desc: '',
       args: [],
     );
   }
 
   /// `LieNetwork Customer Support`
-  String get supportLieVpnTitle {
+  String get supportLieNetTitle {
     return Intl.message(
       'LieNetwork Customer Support',
-      name: 'supportLieVpnTitle',
+      name: 'supportLieNetTitle',
       desc: '',
       args: [],
     );
@@ -6101,20 +6101,20 @@ class AppLocalizations {
   }
 
   /// `LieNetwork Settings`
-  String get lieVpnSettings {
+  String get lieNetSettings {
     return Intl.message(
       'LieNetwork Settings',
-      name: 'lieVpnSettings',
+      name: 'lieNetSettings',
       desc: '',
       args: [],
     );
   }
 
   /// `Notification and personalization options`
-  String get lieVpnSettingsDesc {
+  String get lieNetSettingsDesc {
     return Intl.message(
       'Notification and personalization options',
-      name: 'lieVpnSettingsDesc',
+      name: 'lieNetSettingsDesc',
       desc: '',
       args: [],
     );

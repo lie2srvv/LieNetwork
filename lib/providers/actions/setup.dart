@@ -436,6 +436,10 @@ class SetupAction extends _$SetupAction {
     switch (code) {
       case AuthorizeCode.success:
         authorizationNotifier.value = TunAuthorizationState.authorized;
+        if (Platform.isLinux) {
+          await autoLaunch.refresh();
+          unawaited(protocol.registerLinux(protocolSchemes));
+        }
         return false;
       case AuthorizeCode.none:
         authorizationNotifier.value = TunAuthorizationState.authorized;

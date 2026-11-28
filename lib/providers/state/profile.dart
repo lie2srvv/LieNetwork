@@ -79,12 +79,12 @@ Future<SetupState> setupState(Ref ref, int? profileId) async {
 
 final activeSubscriptionProfileProvider = Provider<Profile?>((ref) {
   final currentProfile = ref.watch(currentProfileProvider);
-  if (hasActiveLieVpnSubscription(currentProfile)) {
+  if (hasActiveLieNetSubscription(currentProfile)) {
     return currentProfile;
   }
   final profiles = ref.watch(profilesProvider);
   for (final profile in profiles) {
-    if (hasActiveLieVpnSubscription(profile)) {
+    if (hasActiveLieNetSubscription(profile)) {
       return profile;
     }
   }

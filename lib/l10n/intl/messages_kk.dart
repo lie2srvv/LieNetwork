@@ -434,7 +434,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("Қиып алу"),
     "dark": MessageLookupByLibrary.simpleMessage("Күңгірт"),
     "dashboard": MessageLookupByLibrary.simpleMessage("Басқару панелі"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage(
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage(
       "Панель LieNetwork",
     ),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage(
@@ -752,10 +752,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "В прошлый раз қолданба неожжәнеданно завершжәнелось во уақыт запуска. Автоматжәнеческая баптау үшін этого запуска пропущена; вы можете запустжәнеть её вручную.",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("Макет"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage(
       "LieNetwork баптаулары",
     ),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage(
       "Параметрлер уведейінмленжәней және персоналжәнезацжәнежәне",
     ),
     "light": MessageLookupByLibrary.simpleMessage("Ашық"),
@@ -922,7 +922,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жазылым не дейінбавлена",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Жоқ"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "Бұл LieNetwork сілтемесі емес",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
@@ -1573,8 +1573,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Жазылым жаңартылды",
     ),
     "supportEmail": MessageLookupByLibrary.simpleMessage("Электронная почта"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage("Қолдау LieNetwork"),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage("Қолдау LieNetwork"),
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "Служба поддержкжәне LieNetwork",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage(

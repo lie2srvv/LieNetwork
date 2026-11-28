@@ -63,7 +63,7 @@ class _SubscriptionLockViewState extends ConsumerState<SubscriptionLockView>
     } catch (_) {}
 
     if (clipboardText.isEmpty) return;
-    final detectedUrl = extractLieVpnUrl(clipboardText);
+    final detectedUrl = extractLieNetUrl(clipboardText);
     if (detectedUrl == null) return;
 
     if (isAuto && detectedUrl == _lastAttemptedClipboard) {
@@ -112,7 +112,7 @@ class _SubscriptionLockViewState extends ConsumerState<SubscriptionLockView>
       clipboardText = data?.text?.trim() ?? '';
     } catch (_) {}
 
-    final detectedUrl = extractLieVpnUrl(clipboardText);
+    final detectedUrl = extractLieNetUrl(clipboardText);
     if (detectedUrl != null && mounted) {
       await _activateUrl(detectedUrl, fromClipboard: true);
       return;
@@ -135,8 +135,8 @@ class _SubscriptionLockViewState extends ConsumerState<SubscriptionLockView>
           if (!value.isUrl) {
             return loc.urlTip('').trim();
           }
-          if (!isValidLieVpnSubscriptionUrl(value)) {
-            return loc.notLieVpnSubscription;
+          if (!isValidLieNetSubscriptionUrl(value)) {
+            return loc.notLieNetSubscription;
           }
           return null;
         },
@@ -325,7 +325,7 @@ class _SubscriptionLockViewState extends ConsumerState<SubscriptionLockView>
                                   color: accentColor,
                                 )
                               : Image.asset(
-                                  'assets/images/lievpn_logo.png',
+                                  'assets/images/lienet_logo.png',
                                   width: 56,
                                   height: 56,
                                   errorBuilder: (_, _, _) => Icon(
