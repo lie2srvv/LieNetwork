@@ -280,7 +280,7 @@ extension TunExt on Tun {
     return switch (system.isDesktop) {
       true => copyWith(
         autoRoute: true,
-        routeAddress: const ['198.18.0.0/16'],
+        routeAddress: mRouteAddress,
       ),
       false => copyWith(
         autoRoute: mRouteAddress.isEmpty ? true : false,

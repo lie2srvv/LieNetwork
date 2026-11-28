@@ -245,12 +245,18 @@ Future<({String yaml, String md5})> _makeRealProfileTask(
       rawConfig['dns']['nameserver'] = [...nameserver, systemDns];
     }
   }
-  // Ensure DIRECT domains resolve reliably via system / local DNS
+  // DIRECT-домены должны резолвиться в реальные IP. system:// с включённым TUN
+  // уходит в DNS самого ядра (fake-ip) и возвращает 198.18.x.x — ядро потом
+  // стучится в этот fake-ip мимо туннеля и соединение висит до таймаута.
   if (rawConfig['dns'] is Map) {
     final dnsMap = rawConfig['dns'] as Map;
-    if (dnsMap['direct-nameserver'] == null || (dnsMap['direct-nameserver'] is List && (dnsMap['direct-nameserver'] as List).isEmpty)) {
-      dnsMap['direct-nameserver'] = [systemDns, '77.88.8.8'];
-    }
+    final directDns = dnsMap['direct-nameserver'];
+    final directList = directDns is List
+        ? directDns.where((item) => item.toString() != systemDns).toList()
+        : <dynamic>[];
+    dnsMap['direct-nameserver'] = directList.isEmpty
+        ? const ['77.88.8.8', '1.1.1.1']
+        : directList;
   }
   List<String> rules = [];
   if (data.rules.isEmpty) {
