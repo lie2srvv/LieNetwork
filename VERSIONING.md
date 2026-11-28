@@ -4,7 +4,7 @@
 > Always read this document before updating versions or building releases.
 
 ## Current Baseline Version
-- **v1.1.8**
+- **v1.3.0**
 
 ## Version Increment Rules
 1. **Regular Updates & Bugfixes**:

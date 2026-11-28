@@ -22,6 +22,9 @@ void main(List<String> args) async {
   runZonedGuarded(
     () async {
       WidgetsFlutterBinding.ensureInitialized();
+      // Ждём завершения переноса данных из прошлого каталога, чтобы
+      // настройки и БД читались уже из готового каталога.
+      await appPath.dataDir.future;
       if (Platform.isLinux) {
         linkManager.seedInitialLink(args);
       }
