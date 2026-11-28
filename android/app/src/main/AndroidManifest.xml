@@ -81,7 +81,7 @@
 
                 <data android:scheme="clash" />
                 <data android:scheme="clashmeta" />
-                <data android:scheme="lievpn" />
+                <data android:scheme="lienet" />
 
                 <data android:host="install-config" />
             </intent-filter>
@@ -144,9 +144,9 @@
                 android:value="true" />
         </service>
 
-        <!-- LieVPN 1x1 Minimalist Toggle Widget -->
+        <!-- LieNet 1x1 Minimalist Toggle Widget -->
         <receiver
-            android:name=".LieVpnToggleWidgetProvider"
+            android:name=".LieNetToggleWidgetProvider"
             android:exported="true"
             android:label="@string/widget_toggle_name">
             <intent-filter>

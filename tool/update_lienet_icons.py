@@ -2,9 +2,9 @@ import os
 from PIL import Image, ImageDraw, ImageOps, ImageEnhance
 
 def generate_icons():
-    src_path = 'assets/images/lievpn_logo.png'
+    src_path = 'assets/images/lienet_logo.png'
     if not os.path.exists(src_path):
-        src_path = 'lievpn_logo.png'
+        src_path = 'lienet_logo.png'
         
     src = Image.open(src_path).convert('RGBA')
     bbox = src.getbbox()

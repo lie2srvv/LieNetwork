@@ -278,7 +278,10 @@ extension TunExt on Tun {
   Tun getRealTun(RouteMode routeMode) {
     final mRouteAddress = resolveRouteAddress(routeMode);
     return switch (system.isDesktop) {
-      true => copyWith(autoRoute: true, routeAddress: []),
+      true => copyWith(
+        autoRoute: true,
+        routeAddress: const ['198.18.0.0/16'],
+      ),
       false => copyWith(
         autoRoute: mRouteAddress.isEmpty ? true : false,
         routeAddress: mRouteAddress,

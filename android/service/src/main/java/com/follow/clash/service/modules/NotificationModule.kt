@@ -163,7 +163,7 @@ internal class NotificationModule(
         service.getSystemService<PowerManager>()?.isInteractive ?: true
 
     private fun update(displayData: NotificationDisplayData) {
-        val channelId = if (displayData.isLive) "lievpn_live_channel" else GlobalState.NOTIFICATION_CHANNEL
+        val channelId = if (displayData.isLive) "lienet_live_channel" else GlobalState.NOTIFICATION_CHANNEL
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = service.getSystemService(NotificationManager::class.java)
             val channelName = if (displayData.isLive) "LieNetwork Live" else "LieNetwork Service"

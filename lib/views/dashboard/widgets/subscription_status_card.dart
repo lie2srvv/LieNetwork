@@ -13,7 +13,7 @@ class SubscriptionStatusCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final currentProfile = ref.watch(currentProfileProvider);
-    final hasSubscription = isLieVpnSubscription(currentProfile);
+    final hasSubscription = isLieNetSubscription(currentProfile);
     final appLocalizations = context.appLocalizations;
     final colorScheme = context.colorScheme;
     final textTheme = context.textTheme;

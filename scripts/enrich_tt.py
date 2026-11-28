@@ -14,8 +14,8 @@ MEME_MAP = {
     "confirm": "Базар, подтверждаю",
     "start": "Запустить, я щас могну",
     "stop": "Стопэ, отдохни",
-    "startVpn": "Подрубить LieVPN (моггинг он)",
-    "stopVpn": "Потушить LieVPN (ушел в тильт)",
+    "startVpn": "Подрубить LieNet (моггинг он)",
+    "stopVpn": "Потушить LieNet (ушел в тильт)",
     "download": "Дропнуть файлик",
     "search": "Найти нужную пикчу/движ",
     "retry": "Затащить катку заново",
@@ -65,7 +65,7 @@ MEME_MAP = {
     "subscriptionInvalidOrEmpty": "Линк битый, кринж лютый",
     "subscriptionUpdated": "Сабка свежая, чиназес!",
     "subscriptionNoChanges": "И так всё имба, не душни",
-    "notLieVpnSubscription": "Это не LieVPN, не по масти",
+    "notLieNetSubscription": "Это не LieNet, не по масти",
     "subExpiredTitle": "Финал сабки, анлак",
     "expirationDate": "Дедлайн кайфа",
     "buyInTelegram": "Залутать сабку в TG (@liesubbot)",
@@ -110,7 +110,7 @@ MEME_MAP = {
     "backupAndSync": "Сейв в облако",
     "backupAndSyncDesc": "Засейвить настройки, чтоб не словить тильт",
     "about": "Чо за прога вообще",
-    "aboutDesc": "Инфа за LieVPN, версию и движок",
+    "aboutDesc": "Инфа за LieNet, версию и движок",
     "support": "Хелпа / Саппорт",
     "supportDesc": "Если залагало или словил кринж — пиши",
     "personalAccount": "Кабинет гигачада",
@@ -127,7 +127,7 @@ MEME_MAP = {
     "update": "Обновиться с кайфом",
     
     # Support dialogs
-    "supportTitle": "Саппорт LieVPN",
+    "supportTitle": "Саппорт LieNet",
     "supportContactAdmin": "Чиркануть админу в ЛС",
     "supportChannel": "Официальный новостной канал",
     "supportChat": "Чат кентов и сигм",
@@ -136,7 +136,7 @@ MEME_MAP = {
     "supportTelegram": "Телега поддержки",
     "donators": "Топ донатеров (Гигачады)",
     "donatorsDesc": "Респект тем, кто держит проект на плаву",
-    "appTitle": "LieVPN",
+    "appTitle": "LieNet",
     "appDesc": "Ультимативный VPN, чтоб могать цензуру и быть на чиле",
 }
 

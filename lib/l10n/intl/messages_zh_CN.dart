@@ -284,7 +284,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("剪切"),
     "dark": MessageLookupByLibrary.simpleMessage("深色"),
     "dashboard": MessageLookupByLibrary.simpleMessage("仪表盘"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage("LieNetwork 仪表盘"),
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage("LieNetwork 仪表盘"),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage("检测到数据有更改，是否保存"),
     "dataCollectionContent": MessageLookupByLibrary.simpleMessage(
       "本应用使用 Firebase Crashlytics 收集崩溃信息以改进应用稳定性。\n收集的数据包括设备信息和崩溃详情，不包含个人敏感数据。\n您可以在设置中关闭此功能。",
@@ -478,8 +478,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "应用上次在启动过程中意外退出。已跳过本次自动配置，你可以手动启动重试。",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("布局"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 设置"),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage("通知与个性化设置"),
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 设置"),
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage("通知与个性化设置"),
     "light": MessageLookupByLibrary.simpleMessage("浅色"),
     "list": MessageLookupByLibrary.simpleMessage("列表"),
     "listen": MessageLookupByLibrary.simpleMessage("监听"),
@@ -586,7 +586,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "noResolveHostname": MessageLookupByLibrary.simpleMessage("不解析主机名"),
     "noSubscriptionFound": MessageLookupByLibrary.simpleMessage("未添加订阅"),
     "none": MessageLookupByLibrary.simpleMessage("无"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "这不是 LieNetwork 订阅",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage("当前代理组无法选中"),
@@ -1019,8 +1019,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage("订阅已更新"),
     "supportEmail": MessageLookupByLibrary.simpleMessage("电子邮件"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage("LieNetwork 支持"),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage("LieNetwork 支持"),
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "LieNetwork 客户支持",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage("MAX 消息"),

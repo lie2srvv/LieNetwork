@@ -1,4 +1,4 @@
-import 'lievpn_settings.dart';
+import 'lienet_settings.dart';
 import 'dart:io';
 
 import 'package:fl_clash/common/common.dart';
@@ -57,7 +57,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     return generateSection(
       title: context.appLocalizations.other,
       items: [
-        if (system.isAndroid) const _LieVpnSettingsItem(),
+        if (system.isAndroid) const _LieNetSettingsItem(),
         const _SupportItem(),
         const _DonatorsItem(),
         if (enableDeveloperMode) const _DeveloperItem(),
@@ -323,7 +323,7 @@ class _SupportItem extends StatelessWidget {
     final loc = context.appLocalizations;
     return ListItem(
       leading: const Icon(Icons.support_agent_rounded),
-      title: Text(loc.supportLieVpn),
+      title: Text(loc.supportLieNet),
       subtitle: const Text('Telegram, MAX, Email'),
       trailing: const Icon(Icons.chevron_right),
       onTap: () {
@@ -340,7 +340,7 @@ class _SupportItem extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                     child: Text(
-                      loc.supportLieVpnTitle,
+                      loc.supportLieNetTitle,
                       style: Theme.of(sheetContext).textTheme.titleLarge,
                     ),
                   ),
@@ -434,16 +434,16 @@ class _DonatorsItem extends StatelessWidget {
 
 
 
-class _LieVpnSettingsItem extends StatelessWidget {
-  const _LieVpnSettingsItem();
+class _LieNetSettingsItem extends StatelessWidget {
+  const _LieNetSettingsItem();
 
   @override
   Widget build(BuildContext context) {
     return ListItem.open(
       leading: const Icon(Icons.tune_rounded),
-      title: Text(context.appLocalizations.lieVpnSettings),
-      subtitle: Text(context.appLocalizations.lieVpnSettingsDesc),
-      widget: const LieVpnSettingsView(),
+      title: Text(context.appLocalizations.lieNetSettings),
+      subtitle: Text(context.appLocalizations.lieNetSettingsDesc),
+      widget: const LieNetSettingsView(),
     );
   }
 }

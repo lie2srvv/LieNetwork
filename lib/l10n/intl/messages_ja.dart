@@ -318,7 +318,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("切り取り"),
     "dark": MessageLookupByLibrary.simpleMessage("ダーク"),
     "dashboard": MessageLookupByLibrary.simpleMessage("ダッシュボード"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage(
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage(
       "LieNetwork ダッシュボード",
     ),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage(
@@ -554,8 +554,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "前回、アプリは起動中に予期せず終了しました。今回の自動セットアップはスキップしました。手動で起動して再試行できます。",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("レイアウト"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 設定"),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage("通知とカスタマイズの設定"),
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 設定"),
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage("通知とカスタマイズの設定"),
     "light": MessageLookupByLibrary.simpleMessage("ライト"),
     "list": MessageLookupByLibrary.simpleMessage("リスト"),
     "listen": MessageLookupByLibrary.simpleMessage("リッスン"),
@@ -688,7 +688,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "サブスクリプションがありません",
     ),
     "none": MessageLookupByLibrary.simpleMessage("なし"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "LieNetworkのサブスクリプションではありません",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
@@ -1195,8 +1195,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "サブスクリプションを更新しました",
     ),
     "supportEmail": MessageLookupByLibrary.simpleMessage("メールサポート"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage("LieNetwork サポート"),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage("LieNetwork サポート"),
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "LieNetwork カスタマーサポート",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage("MAX メッセンジャー"),

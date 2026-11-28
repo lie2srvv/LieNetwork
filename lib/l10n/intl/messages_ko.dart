@@ -380,7 +380,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("Cut"),
     "dark": MessageLookupByLibrary.simpleMessage("Dark"),
     "dashboard": MessageLookupByLibrary.simpleMessage("대시보드"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage(
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage(
       "LieNetwork Dashboard",
     ),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage(
@@ -662,8 +662,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "The app exited unexpectedly while it was starting up last time. Automatic setup was skipped for this launch; you can start it manually to retry.",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("Layout"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 설정"),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage("LieNetwork 설정"),
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage(
       "Notification and personalization options",
     ),
     "light": MessageLookupByLibrary.simpleMessage("Light"),
@@ -812,7 +812,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "No subscription added",
     ),
     "none": MessageLookupByLibrary.simpleMessage("None"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "This is not a LieNetwork subscription",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
@@ -1391,8 +1391,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Subscription updated",
     ),
     "supportEmail": MessageLookupByLibrary.simpleMessage("Email Support"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage("LieNetwork Support"),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage("LieNetwork Support"),
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "LieNetwork Customer Support",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage(

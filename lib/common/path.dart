@@ -176,10 +176,18 @@ class AppPath {
     return directory.path;
   }
 
+  static const _legacyLinuxDataDirs = [
+    'com.lie2srvv.vpn',
+    'com.follow.clash',
+  ];
+
   static Future<void> _migrateLegacyLinuxDataDir(Directory targetDir) async {
     final parent = targetDir.parent;
-    final legacyDir = Directory(join(parent.path, 'com.follow.clash'));
-    if (!await legacyDir.exists()) {
+    final legacyDirs = _legacyLinuxDataDirs
+        .map((name) => Directory(join(parent.path, name)))
+        .where((dir) => dir.existsSync())
+        .toList();
+    if (legacyDirs.isEmpty) {
       return;
     }
 
@@ -197,7 +205,7 @@ class AppPath {
       return;
     }
 
-    await _copyDirectory(legacyDir, targetDir);
+    await _copyDirectory(legacyDirs.first, targetDir);
   }
 
   static Future<void> _copyDirectory(Directory source, Directory destination) async {

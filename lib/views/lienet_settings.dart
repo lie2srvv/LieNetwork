@@ -21,8 +21,8 @@ String _getTypeLabel(BuildContext context, int type) {
   };
 }
 
-class LieVpnSettingsView extends ConsumerWidget {
-  const LieVpnSettingsView({super.key});
+class LieNetSettingsView extends ConsumerWidget {
+  const LieNetSettingsView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -93,7 +93,7 @@ class LieVpnSettingsView extends ConsumerWidget {
     ];
 
     return BaseScaffold(
-      title: context.appLocalizations.lieVpnSettings,
+      title: context.appLocalizations.lieNetSettings,
       body: ListView.separated(
         padding: const EdgeInsets.only(bottom: 20),
         itemBuilder: (_, index) => items[index],

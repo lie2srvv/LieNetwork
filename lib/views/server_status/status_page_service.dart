@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'status_page_models.dart';
 
 const String _kStatusBaseUrl = 'https://uptime.lie2srvv.com';
-const String _kStatusSlug = 'lievpn';
+const String _kStatusSlug = 'lienet';
 
 class ServerStatusService {
   final Dio _dio = Dio(BaseOptions(

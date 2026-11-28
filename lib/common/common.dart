@@ -27,6 +27,7 @@ export 'l10n_labels.dart';
 export 'layout.dart';
 export 'link.dart';
 export 'linux_elevation.dart';
+export 'linux_paths.dart';
 export 'lock.dart';
 export 'measure.dart';
 export 'mixin.dart';

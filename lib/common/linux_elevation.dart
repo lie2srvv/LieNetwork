@@ -3,10 +3,6 @@ import 'dart:io';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 
-const String _wrapperPath = '/usr/local/bin/lievpn';
-const String _configDir = '/etc/lievpn';
-const String _targetFilePath = '$_configDir/appimage_path';
-
 bool isLinuxRoot() {
   if (!Platform.isLinux) return true;
   try {
@@ -27,7 +23,11 @@ String getLinuxCurrentExecutable() {
 
 Future<bool> canSudoWithoutPassword() async {
   try {
-    final result = await Process.run('sudo', ['-n', _wrapperPath, '--check']);
+    final result = await Process.run('sudo', [
+      '-n',
+      resolveLinuxWrapperPath(),
+      '--check',
+    ]);
     return result.exitCode == 0;
   } catch (_) {
     return false;
@@ -39,7 +39,7 @@ Future<bool> setupPasswordlessRootOnce() async {
   final sourceCore = appPath.bundledCorePath;
 
   // Staging core binary to /tmp for pkexec access
-  final stagePath = '/tmp/.lievpn_core_stage_$pid';
+  final stagePath = '/tmp/.lienet_core_stage_$pid';
   try {
     if (await File(sourceCore).exists()) {
       await File(sourceCore).copy(stagePath);
@@ -48,9 +48,9 @@ Future<bool> setupPasswordlessRootOnce() async {
 
   final setupScript = '''
 set -e
-mkdir -p "$_configDir"
-echo "$currentExec" > "$_targetFilePath"
-chmod 644 "$_targetFilePath"
+mkdir -p "$linuxConfigDir"
+echo "$currentExec" > "$linuxTargetFilePath"
+chmod 644 "$linuxTargetFilePath"
 
 mkdir -p /opt/flclash
 if [ -f "$stagePath" ]; then
@@ -62,14 +62,14 @@ if [ -f /opt/flclash/FlClashCore ]; then
     setcap cap_net_admin,cap_net_bind_service,cap_sys_ptrace,cap_dac_read_search,cap_dac_override+ep /opt/flclash/FlClashCore 2>/dev/null || true
 fi
 
-cat << 'EOF' > "$_wrapperPath"
+cat << 'EOF' > "$linuxWrapperPath"
 #!/bin/bash
 if [ "\$1" = "--check" ]; then
     exit 0
 fi
 
-CONFIG_DIR="$_configDir"
-TARGET_FILE="$_targetFilePath"
+CONFIG_DIR="$linuxConfigDir"
+TARGET_FILE="$linuxTargetFilePath"
 
 if [ "\$1" = "--set-target" ] && [ -n "\$2" ]; then
     mkdir -p "\$CONFIG_DIR"
@@ -96,7 +96,17 @@ fi
 exec "\$APP_PATH" "\$@"
 EOF
 
-chmod 755 "$_wrapperPath"
+chmod 755 "$linuxWrapperPath"
+
+# Старый путь остаётся рабочим: файлы заменяются ссылками на новые.
+if [ -x "$linuxWrapperPath" ] && [ -s "$linuxTargetFilePath" ]; then
+    if [ -d "$linuxLegacyConfigDir" ] && [ ! -L "$linuxLegacyConfigDir" ]; then
+        rm -f "$linuxLegacyConfigDir/appimage_path" 2>/dev/null || true
+        rmdir "$linuxLegacyConfigDir" 2>/dev/null || true
+    fi
+    ln -sfn "$linuxConfigDir" "$linuxLegacyConfigDir" 2>/dev/null || true
+    ln -sfn "$linuxWrapperPath" "$linuxLegacyWrapperPath" 2>/dev/null || true
+fi
 ''';
 
   try {

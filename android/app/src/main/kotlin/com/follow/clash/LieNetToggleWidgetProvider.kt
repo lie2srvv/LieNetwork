@@ -10,7 +10,7 @@ import android.widget.RemoteViews
 import com.follow.clash.common.QuickAction
 import com.follow.clash.common.action
 
-class LieVpnToggleWidgetProvider : AppWidgetProvider() {
+class LieNetToggleWidgetProvider : AppWidgetProvider() {
 
     override fun onUpdate(
         context: Context,
@@ -26,7 +26,7 @@ class LieVpnToggleWidgetProvider : AppWidgetProvider() {
     companion object {
         fun updateAllWidgets(context: Context, state: RunState) {
             val manager = AppWidgetManager.getInstance(context) ?: return
-            val ids = manager.getAppWidgetIds(ComponentName(context, LieVpnToggleWidgetProvider::class.java))
+            val ids = manager.getAppWidgetIds(ComponentName(context, LieNetToggleWidgetProvider::class.java))
             if (ids == null || ids.isEmpty()) return
             for (id in ids) {
                 updateWidget(context, manager, id, state)

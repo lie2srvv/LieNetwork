@@ -62,7 +62,7 @@ class LinkManager {
     if (uri.host == 'install-config') {
       targetUrl = uri.queryParameters['url'];
     } else if ((uri.scheme == 'http' || uri.scheme == 'https') &&
-        (isLieVpnHost(uri.host) || uri.path.startsWith('/sub'))) {
+        (isLieNetHost(uri.host) || uri.path.startsWith('/sub'))) {
       targetUrl = uri.toString();
     } else if (protocolSchemes.contains(uri.scheme)) {
       targetUrl =

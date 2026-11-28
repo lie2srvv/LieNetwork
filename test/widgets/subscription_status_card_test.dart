@@ -42,10 +42,10 @@ void main() {
   });
 
   testWidgets(
-      'SubscriptionStatusCard renders usage stats when LieVPN subscription is active',
+      'SubscriptionStatusCard renders usage stats when LieNet subscription is active',
       (tester) async {
     final profile = Profile.normal(
-      label: 'LieVPN User',
+      label: 'LieNet User',
       url: 'https://vpn.lie2srvv.com/sub/12345',
     ).copyWith(
       subscriptionInfo: const SubscriptionInfo(
@@ -82,7 +82,7 @@ void main() {
 
     await tester.pumpAndSettle();
     expect(find.text('Личный кабинет'), findsOneWidget);
-    expect(find.textContaining('LieVPN User'), findsOneWidget);
+    expect(find.textContaining('LieNet User'), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
   });
 }

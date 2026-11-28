@@ -406,7 +406,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("Выразаць"),
     "dark": MessageLookupByLibrary.simpleMessage("Цёмная"),
     "dashboard": MessageLookupByLibrary.simpleMessage("Панэль кіравання"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage(
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage(
       "Панель LieNetwork",
     ),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage(
@@ -696,8 +696,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "В прошлый раз праграма неожіданно завершілось во час запуска. Автоматіческая налада для этого запуска пропущена; вы можете запустіть её вручную.",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("Макет"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage("Налады LieNetwork"),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage("Налады LieNetwork"),
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage(
       "Параметры апавяшчэнняў і персоналізаціі",
     ),
     "light": MessageLookupByLibrary.simpleMessage("Светлая"),
@@ -860,7 +860,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Падпіска не дабавлена",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Не"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "Гэта не спасылка LieNetwork",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
@@ -1483,10 +1483,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Падпіска абноўлена",
     ),
     "supportEmail": MessageLookupByLibrary.simpleMessage("Электронная почта"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage(
       "Падтрымка LieNetwork",
     ),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "Служба поддержкі LieNetwork",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage(

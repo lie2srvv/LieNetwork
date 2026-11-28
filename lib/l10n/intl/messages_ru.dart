@@ -402,7 +402,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "cut": MessageLookupByLibrary.simpleMessage("Вырезать"),
     "dark": MessageLookupByLibrary.simpleMessage("Тёмная"),
     "dashboard": MessageLookupByLibrary.simpleMessage("Панель"),
-    "dashboardLieVpn": MessageLookupByLibrary.simpleMessage(
+    "dashboardLieNet": MessageLookupByLibrary.simpleMessage(
       "Панель LieNetwork",
     ),
     "dataChangedSave": MessageLookupByLibrary.simpleMessage(
@@ -690,10 +690,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "В прошлый раз приложение неожиданно завершилось во время запуска. Автоматическая настройка для этого запуска пропущена; вы можете запустить её вручную.",
     ),
     "layout": MessageLookupByLibrary.simpleMessage("Макет"),
-    "lieVpnSettings": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettings": MessageLookupByLibrary.simpleMessage(
       "Настройки LieNetwork",
     ),
-    "lieVpnSettingsDesc": MessageLookupByLibrary.simpleMessage(
+    "lieNetSettingsDesc": MessageLookupByLibrary.simpleMessage(
       "Параметры уведомлений и персонализации",
     ),
     "light": MessageLookupByLibrary.simpleMessage("Светлая"),
@@ -858,7 +858,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Подписка не добавлена",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Нет"),
-    "notLieVpnSubscription": MessageLookupByLibrary.simpleMessage(
+    "notLieNetSubscription": MessageLookupByLibrary.simpleMessage(
       "Это не подписка LieSub",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
@@ -1481,10 +1481,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Подписка обновлена",
     ),
     "supportEmail": MessageLookupByLibrary.simpleMessage("Электронная почта"),
-    "supportLieVpn": MessageLookupByLibrary.simpleMessage(
+    "supportLieNet": MessageLookupByLibrary.simpleMessage(
       "Поддержка LieNetwork",
     ),
-    "supportLieVpnTitle": MessageLookupByLibrary.simpleMessage(
+    "supportLieNetTitle": MessageLookupByLibrary.simpleMessage(
       "Служба поддержки LieNetwork",
     ),
     "supportMessengerMax": MessageLookupByLibrary.simpleMessage(

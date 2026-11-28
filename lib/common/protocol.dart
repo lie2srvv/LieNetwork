@@ -2,9 +2,10 @@ import 'dart:io';
 
 import 'package:win32_registry/win32_registry.dart';
 
+import 'linux_paths.dart';
 import 'print.dart';
 
-const protocolSchemes = ['clash', 'clashmeta', 'lievpn'];
+const protocolSchemes = ['clash', 'clashmeta', 'lienet'];
 
 class ProtocolRegistrationPlan {
   final String scheme;
@@ -40,7 +41,7 @@ class LinuxProtocolRegistrationPlan {
     required this.applicationsDir,
   });
 
-  String get desktopId => 'lievpn-url-handler.desktop';
+  String get desktopId => 'lienet-url-handler.desktop';
 
   String get desktopPath => '$applicationsDir/$desktopId';
 
@@ -109,8 +110,9 @@ class Protocol {
       return;
     }
     final dataHome = env['XDG_DATA_HOME'];
-    final executable = File('/usr/local/bin/lievpn').existsSync()
-        ? '/usr/local/bin/lievpn'
+    final wrapperPath = resolveLinuxWrapperPath();
+    final executable = File(wrapperPath).existsSync()
+        ? wrapperPath
         : (env['APPIMAGE'] ?? Platform.resolvedExecutable);
     final plan = LinuxProtocolRegistrationPlan(
       schemes: schemes,

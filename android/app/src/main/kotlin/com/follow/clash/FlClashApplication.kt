@@ -20,7 +20,7 @@ class FlClashApplication : Application() {
         initNotificationChannels()
         GlobalState.launch(Dispatchers.Main.immediate) {
             ServiceState.runState.collect { state ->
-                LieVpnToggleWidgetProvider.updateAllWidgets(this@FlClashApplication, state)
+                LieNetToggleWidgetProvider.updateAllWidgets(this@FlClashApplication, state)
             }
         }
     }
@@ -36,8 +36,8 @@ class FlClashApplication : Application() {
                 description = "VPN Service background status"
             }
             val liveChannel = NotificationChannel(
-                "lievpn_live_channel",
-                "LieVPN Live",
+                "lienet_live_channel",
+                "LieNet Live",
                 NotificationManager.IMPORTANCE_DEFAULT,
             ).apply {
                 description = "Live updates and traffic status"

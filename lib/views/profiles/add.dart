@@ -45,8 +45,8 @@ class AddProfileView extends ConsumerWidget {
             return appLocalizations.urlTip('').trim();
           }
           final val = value.trim();
-          if (!isValidLieVpnSubscriptionUrl(val)) {
-            return appLocalizations.notLieVpnSubscription;
+          if (!isValidLieNetSubscriptionUrl(val)) {
+            return appLocalizations.notLieNetSubscription;
           }
           return null;
         },
@@ -93,9 +93,9 @@ class _URLFormDialogState extends State<URLFormDialog> {
     final url = _urlController.value.text;
     if (url.isEmpty) return;
     final val = url.trim();
-    if (!isValidLieVpnSubscriptionUrl(val)) {
+    if (!isValidLieNetSubscriptionUrl(val)) {
       dialogs.showNotifier(
-        context.appLocalizations.notLieVpnSubscription,
+        context.appLocalizations.notLieNetSubscription,
         level: MessageLevel.error,
       );
       return;

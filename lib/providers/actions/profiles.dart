@@ -124,9 +124,9 @@ class ProfilesAction extends _$ProfilesAction {
     if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
       trimmed = 'https://$trimmed';
     }
-    if (!isValidLieVpnSubscriptionUrl(trimmed)) {
+    if (!isValidLieNetSubscriptionUrl(trimmed)) {
       dialogs.showNotifier(
-        currentAppLocalizations.notLieVpnSubscription,
+        currentAppLocalizations.notLieNetSubscription,
         level: MessageLevel.error,
       );
       return false;

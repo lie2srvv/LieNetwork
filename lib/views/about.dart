@@ -32,7 +32,7 @@ class AboutView extends ConsumerWidget {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(16),
                           child: Image.asset(
-                            'assets/images/lievpn_logo.png',
+                            'assets/images/lienet_logo.png',
                             width: 64,
                             height: 64,
                             errorBuilder: (_, _, _) => Image.asset(
