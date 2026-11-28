@@ -16,7 +16,11 @@ class Preferences {
       await sharedPreferencesCompleter.future != null;
 
   Preferences._internal() {
-    SharedPreferences.getInstance()
+    // Миграция данных из прошлого каталога выполняется асинхронно в AppPath.
+    // Без ожидания настройки читаются до копирования и затем затирают
+    // перенесённый файл, теряя выбранный профиль и соль устройства.
+    appPath.dataDir.future
+        .then((_) => SharedPreferences.getInstance())
         .then((value) => sharedPreferencesCompleter.complete(value))
         .onError((_, _) => sharedPreferencesCompleter.complete(null));
   }
