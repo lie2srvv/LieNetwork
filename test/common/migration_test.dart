@@ -203,14 +203,119 @@ void main() {
       expect(store.events, ['getConfigMap', 'getVersion', 'saveConfig']);
       expect(store.version, Migration.currentVersion);
     });
+
+    test('replaces the former 172.2* bypass default', () async {
+      const oldBypass = [
+        'localhost',
+        '10.*',
+        '172.16.*',
+        '172.17.*',
+        '172.18.*',
+        '172.19.*',
+        '172.2*',
+        '172.30.*',
+        '172.31.*',
+        '192.168.*',
+      ];
+      final store = _FakeMigrationStore(
+        configMap: _createConfigMap(
+          networkProps: const NetworkProps(bypassDomain: oldBypass),
+        ),
+        version: Migration.currentVersion,
+      );
+
+      final config = await Migration(store: store).run();
+
+      expect(config.networkProps.bypassDomain, isNot(contains('172.2*')));
+      for (var host = 20; host <= 29; host++) {
+        expect(config.networkProps.bypassDomain, contains('172.$host.*'));
+      }
+      expect(store.savedConfig, config);
+    });
+
+    test('the bypass fix is idempotent', () async {
+      const oldBypass = ['127.*', '172.2*'];
+      final store = _FakeMigrationStore(
+        configMap: _createConfigMap(
+          networkProps: const NetworkProps(bypassDomain: oldBypass),
+        ),
+        version: Migration.currentVersion,
+      );
+      final config = await Migration(store: store).run();
+
+      final secondStore = _FakeMigrationStore(
+        configMap: jsonDecode(jsonEncode(config)) as Map<String, Object?>,
+        version: Migration.currentVersion,
+      );
+      final second = await Migration(store: secondStore).run();
+
+      expect(
+        second.networkProps.bypassDomain,
+        config.networkProps.bypassDomain,
+      );
+      expect(secondStore.savedConfig, isNull);
+    });
+
+    test(
+      'adds the Windows connectivity hosts to the former default filter',
+      () async {
+        final store = _FakeMigrationStore(
+          configMap: _createConfigMap(
+            patchClashConfig: const PatchClashConfig(
+              dns: Dns(fakeIpFilter: ['*.lan', 'localhost.ptlogin2.qq.com']),
+            ),
+          ),
+          version: Migration.currentVersion,
+        );
+
+        final config = await Migration(store: store).run();
+
+        expect(
+          config.patchClashConfig.dns.fakeIpFilter,
+          containsAll([
+            'dns.msftncsi.com',
+            'www.msftncsi.com',
+            'www.msftconnecttest.com',
+          ]),
+        );
+        expect(store.savedConfig, config);
+      },
+    );
+
+    test('keeps a custom fake-ip filter untouched', () async {
+      const custom = ['*.local', 'example.com'];
+      final store = _FakeMigrationStore(
+        configMap: _createConfigMap(
+          patchClashConfig: const PatchClashConfig(
+            dns: Dns(fakeIpFilter: custom),
+          ),
+        ),
+        version: Migration.currentVersion,
+      );
+
+      final config = await Migration(store: store).run();
+
+      expect(config.patchClashConfig.dns.fakeIpFilter, custom);
+      expect(store.savedConfig, isNull);
+    });
   });
 }
 
-Map<String, Object?> _createConfigMap({DAVProps? davProps}) {
+Map<String, Object?> _createConfigMap({
+  DAVProps? davProps,
+  NetworkProps? networkProps,
+  PatchClashConfig? patchClashConfig,
+}) {
   return jsonDecode(
-        jsonEncode(Config(themeProps: defaultThemeProps, davProps: davProps)),
-      )
-      as Map<String, Object?>;
+    jsonEncode(
+      Config(
+        themeProps: defaultThemeProps,
+        davProps: davProps,
+        networkProps: networkProps ?? defaultNetworkProps,
+        patchClashConfig: patchClashConfig ?? defaultClashConfig,
+      ),
+    ),
+  ) as Map<String, Object?>;
 }
 
 Map<String, Object?> _createClashConfigMap({required int mixedPort}) {

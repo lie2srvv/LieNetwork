@@ -239,7 +239,13 @@ _Dns _$DnsFromJson(Map<String, dynamic> json) => _Dns(
       (json['fake-ip-filter'] as List<dynamic>?)
           ?.map((e) => e as String)
           .toList() ??
-      const ['*.lan', 'localhost.ptlogin2.qq.com'],
+      const [
+        '*.lan',
+        'localhost.ptlogin2.qq.com',
+        'dns.msftncsi.com',
+        'www.msftncsi.com',
+        'www.msftconnecttest.com',
+      ],
   nameserverPolicy:
       (json['nameserver-policy'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, e as String),

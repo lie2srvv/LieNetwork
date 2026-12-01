@@ -1,5 +1,6 @@
 import 'package:fl_clash/database/database.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:flutter/foundation.dart';
 
 import 'preferences.dart';
 import 'task.dart';
@@ -102,7 +103,7 @@ class Migration {
         if (hasPlainTextDavPassword && !await _store.saveConfig(config)) {
           throw StateError('Failed to obfuscate the legacy WebDAV password');
         }
-        return config;
+        return _fixFormerDefaultHostsAndSave(config);
       }
     }
 
@@ -141,8 +142,72 @@ class Migration {
       await _store.clearClashConfig();
     }
     await _store.setVersion(currentVersion);
+    return _fixFormerDefaultHostsAndSave(config);
+  }
+
+  Future<Config> _fixFormerDefaultHostsAndSave(Config config) async {
+    final fixed = _fixFormerDefaultHosts(config);
+    if (fixed == config) {
+      return config;
+    }
+    await _store.saveConfig(fixed);
+    return fixed;
+  }
+}
+
+const _formerBypassDefault = '172.2*';
+final _bypassDefaultReplacements = [for (var i = 0; i < 10; i++) '172.2$i.*'];
+const _formerFakeIpFilterDefault = ['*.lan', 'localhost.ptlogin2.qq.com'];
+const _ncsiFakeIpHosts = [
+  'dns.msftncsi.com',
+  'www.msftncsi.com',
+  'www.msftconnecttest.com',
+];
+const _formerFakeIpHostTypos = {
+  'dns.msftnsci.com': ['dns.msftncsi.com'],
+  'www.msftnsci.com': ['www.msftncsi.com'],
+};
+
+Config _fixFormerDefaultHosts(Config config) {
+  final bypassDomain = _replacing(config.networkProps.bypassDomain, {
+    _formerBypassDefault: _bypassDefaultReplacements,
+  });
+  final dns = config.patchClashConfig.dns;
+  var fakeIpFilter = _replacing(dns.fakeIpFilter, _formerFakeIpHostTypos);
+  if (listEquals(fakeIpFilter, _formerFakeIpFilterDefault)) {
+    fakeIpFilter = [
+      ...fakeIpFilter,
+      ..._ncsiFakeIpHosts.where((host) => !fakeIpFilter.contains(host)),
+    ];
+  }
+  if (listEquals(bypassDomain, config.networkProps.bypassDomain) &&
+      listEquals(fakeIpFilter, dns.fakeIpFilter)) {
     return config;
   }
+  return config.copyWith(
+    networkProps: config.networkProps.copyWith(bypassDomain: bypassDomain),
+    patchClashConfig: config.patchClashConfig.copyWith(
+      dns: dns.copyWith(fakeIpFilter: fakeIpFilter),
+    ),
+  );
+}
+
+List<String> _replacing(List<String> hosts, Map<String, List<String>> former) {
+  if (!hosts.any(former.containsKey)) {
+    return hosts;
+  }
+  final added = <String>{};
+  return [
+    for (final host in hosts)
+      ...switch (former[host]) {
+        null => [host],
+        final replacements => [
+          for (final replacement in replacements)
+            if (!hosts.contains(replacement) && added.add(replacement))
+              replacement,
+        ],
+      },
+  ];
 }
 
 bool _isV0(Map<String, Object?>? configMap) =>

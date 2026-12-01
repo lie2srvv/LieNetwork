@@ -12,6 +12,9 @@ import 'package:fl_clash/state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+String windowsUpdateArguments(int pid) =>
+    '/SILENT /SUPPRESSMSGBOXES /NORESTART /SP- /updatefrom=$pid';
+
 class AppUpdateInfo {
   final String version;
   final String downloadUrl;
@@ -373,6 +376,7 @@ class AppUpdateManager {
   }
 
   static void showUpdateDialog(BuildContext context, AppUpdateInfo update) {
+    final container = ProviderScope.containerOf(context, listen: false);
     showModalBottomSheet(
       context: context,
       showDragHandle: true,
@@ -380,7 +384,12 @@ class AppUpdateManager {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (sheetContext) => InAppUpdateDialog(updateInfo: update),
+      builder: (sheetContext) => InAppUpdateDialog(
+        updateInfo: update,
+        onExitForUpdate: () => container
+            .read(systemActionProvider.notifier)
+            .handleExit(),
+      ),
     );
   }
 }

@@ -12,8 +12,13 @@ enum UpdateStatus { idle, downloading, readyToRestart, installing, error }
 
 class InAppUpdateDialog extends StatefulWidget {
   final AppUpdateInfo updateInfo;
+  final Future<void> Function()? onExitForUpdate;
 
-  const InAppUpdateDialog({super.key, required this.updateInfo});
+  const InAppUpdateDialog({
+    super.key,
+    required this.updateInfo,
+    this.onExitForUpdate,
+  });
 
   @override
   State<InAppUpdateDialog> createState() => _InAppUpdateDialogState();
@@ -249,25 +254,30 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
         }
       }
     } else if (Platform.isWindows) {
-      try {
-        await Process.start(filePath, [
-          '/SILENT',
-        ], mode: ProcessStartMode.detached);
-        exit(0);
-      } catch (e) {
-        try {
-          await Process.start(filePath, [], mode: ProcessStartMode.detached);
-          exit(0);
-        } catch (err) {
-          if (mounted) {
-            setState(() {
-              _status = UpdateStatus.error;
-              _errorMessage = 'Ошибка установки обновления: $err';
-            });
-          }
+      final started = windows?.runas(
+        filePath,
+        windowsUpdateArguments(pid),
+      );
+      if (started != true) {
+        if (mounted) {
+          setState(() {
+            _status = UpdateStatus.error;
+            _errorMessage = 'Не удалось запустить установщик обновления';
+          });
         }
+        return;
       }
+      await _exitForUpdate();
     }
+  }
+
+  Future<void> _exitForUpdate() async {
+    final onExit = widget.onExitForUpdate;
+    if (onExit != null) {
+      unawaited(onExit());
+    }
+    await Future<void>.delayed(const Duration(seconds: 4));
+    exit(0);
   }
 
   @override

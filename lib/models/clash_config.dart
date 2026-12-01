@@ -324,7 +324,13 @@ abstract class Dns with _$Dns {
     @Default('198.18.0.1/16')
     @JsonKey(name: 'fake-ip-range')
     String fakeIpRange,
-    @Default(['*.lan', 'localhost.ptlogin2.qq.com'])
+    @Default([
+      '*.lan',
+      'localhost.ptlogin2.qq.com',
+      'dns.msftncsi.com',
+      'www.msftncsi.com',
+      'www.msftconnecttest.com',
+    ])
     @JsonKey(name: 'fake-ip-filter')
     List<String> fakeIpFilter,
     @Default({
