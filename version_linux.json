@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
+  "version": "1.3.2",
   "url": "https://github.com/lie2srvv/LieNetwork/releases/latest/download/LieNetwork.AppImage",
   "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/latest/download/LieNetwork.AppImage",
-  "releaseNotes": "LieNetwork 1.3.1 для Linux:\n• DIRECT-домены снова открываются: убран system:// из direct-nameserver\n• TUN снова заворачивает весь IPv4, а не только диапазон fake-ip"
+  "releaseNotes": "LieNetwork 1.3.2 для Linux:\n• Поддержка подписок *.liesub.link\n• Старые ссылки lie2srvv.com продолжают работать"
 }

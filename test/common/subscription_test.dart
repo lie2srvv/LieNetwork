@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:fl_clash/common/subscription.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,6 +43,43 @@ void main() {
       },
     );
 
+    test('accepts valid LieNet URLs with various *.liesub.link subdomains', () {
+      expect(
+        isValidLieNetSubscriptionUrl(
+          'https://connect.liesub.link/sub/abcdef123',
+        ),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('https://sub.liesub.link/abcdef123'),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl(
+          'https://vpn.liesub.link/api/v1/client/subscribe?token=xyz',
+        ),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl(
+          'https://node1.connect.liesub.link/user/config',
+        ),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('http://custom.liesub.link/sub'),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('https://liesub.link/sub/profile'),
+        isTrue,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('HTTPS://CONNECT.LIESUB.LINK/sub/key'),
+        isTrue,
+      );
+    });
+
     test('rejects invalid, external, or root URLs', () {
       expect(isValidLieNetSubscriptionUrl('https://vpn.lie2srvv.com'), isFalse);
       expect(
@@ -64,6 +102,23 @@ void main() {
         ),
         isFalse,
       );
+      expect(
+        isValidLieNetSubscriptionUrl('https://liesub.link.attacker.com/sub/1'),
+        isFalse,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('https://notliesub.link/sub/123'),
+        isFalse,
+      );
+      expect(
+        isValidLieNetSubscriptionUrl('https://fake-liesub.link/sub/123'),
+        isFalse,
+      );
+      expect(isValidLieNetSubscriptionUrl('https://liesub.link'), isFalse);
+      expect(
+        isValidLieNetSubscriptionUrl('https://connect.liesub.link/'),
+        isFalse,
+      );
       expect(isValidLieNetSubscriptionUrl('not a url'), isFalse);
       expect(isValidLieNetSubscriptionUrl(''), isFalse);
     });
@@ -83,12 +138,26 @@ void main() {
         extractLieNetUrl(textNoProto),
         'https://any-node.lie2srvv.com/sub/key',
       );
+
+      const textLiesub =
+          'Ваша подписка: https://connect.liesub.link/sub/user/key готово';
+      expect(
+        extractLieNetUrl(textLiesub),
+        'https://connect.liesub.link/sub/user/key',
+      );
+
+      const textLiesubNoProto = 'Import: sub.liesub.link/token123_abc';
+      expect(
+        extractLieNetUrl(textLiesubNoProto),
+        'https://sub.liesub.link/token123_abc',
+      );
     });
 
     test('returns null for text without LieNet url', () {
       expect(extractLieNetUrl('hello world 123'), isNull);
       expect(extractLieNetUrl('https://other-vpn.com/sub'), isNull);
       expect(extractLieNetUrl('https://notlie2srvv.com/sub/token'), isNull);
+      expect(extractLieNetUrl('https://notliesub.link/sub/token'), isNull);
     });
   });
 
@@ -96,9 +165,8 @@ void main() {
     test('detects expired profile', () {
       final pastTimestamp =
           (DateTime.now().millisecondsSinceEpoch ~/ 1000) - 3600;
-      final profile = Profile.normal(
-        url: 'https://vpn.lie2srvv.com/sub123',
-      ).copyWith(subscriptionInfo: SubscriptionInfo(expire: pastTimestamp));
+      final profile = Profile.normal(url: 'https://vpn.lie2srvv.com/sub123')
+          .copyWith(subscriptionInfo: SubscriptionInfo(expire: pastTimestamp));
       expect(isSubscriptionExpired(profile), isTrue);
       expect(hasActiveLieNetSubscription(profile), isFalse);
 

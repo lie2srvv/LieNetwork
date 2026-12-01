@@ -95,6 +95,9 @@
                 <data android:host="*.lie2srvv.com" />
                 <data android:host="vpn.lie2srvv.com" />
                 <data android:host="lie2srvv.com" />
+                <data android:host="*.liesub.link" />
+                <data android:host="connect.liesub.link" />
+                <data android:host="liesub.link" />
                 <data android:pathPrefix="/sub" />
             </intent-filter>
             <intent-filter>
@@ -107,6 +110,9 @@
                 <data android:host="*.lie2srvv.com" />
                 <data android:host="vpn.lie2srvv.com" />
                 <data android:host="lie2srvv.com" />
+                <data android:host="*.liesub.link" />
+                <data android:host="connect.liesub.link" />
+                <data android:host="liesub.link" />
                 <data android:pathPrefix="/sub" />
             </intent-filter>
         </activity>

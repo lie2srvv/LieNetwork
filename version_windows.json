@@ -1,0 +1,6 @@
+{
+  "version": "1.3.2",
+  "url": "https://github.com/lie2srvv/LieNetwork/releases/latest/download/LieNetwork.exe",
+  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/latest/download/LieNetwork.exe",
+  "releaseNotes": "LieNetwork 1.3.2 для Windows:\n• Поддержка подписок *.liesub.link\n• Системный прокси и TUN приведены к паритету с FlClash\n• Исправлено обновление приложения"
+}

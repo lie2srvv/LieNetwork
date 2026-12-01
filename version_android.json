@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
-  "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.3.1/LieNetwork.apk",
-  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.3.1/LieNetwork.apk",
-  "releaseNotes": "LieNetwork 1.3.1 для Android:\n• DIRECT-домены снова открываются: убран system:// из direct-nameserver\n• TUN снова заворачивает весь IPv4, а не только диапазон fake-ip\n• Ставится поверх 1.2.2, профиль и настройки сохраняются"
+  "version": "1.3.2",
+  "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.3.2/LieNetwork.apk",
+  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.3.2/LieNetwork.apk",
+  "releaseNotes": "LieNetwork 1.3.2 для Android:\n• Поддержка подписок и ссылок *.liesub.link, старый lie2srvv.com работает как раньше\n• Ссылки connect.liesub.link открываются прямо в приложении\n• Ставится поверх 1.3.1, профиль и настройки сохраняются"
 }

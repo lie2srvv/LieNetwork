@@ -1,24 +1,28 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
+
 import 'package:fl_clash/models/models.dart';
 import 'package:yaml/yaml.dart';
 
-/// Checks whether the given host matches *.lie2srvv.com or lie2srvv.com.
+const lieNetDomains = ['lie2srvv.com', 'liesub.link'];
+
+/// Checks whether the given host matches lie2srvv.com, liesub.link or their subdomains.
 bool isLieNetHost(String? host) {
   if (host == null) return false;
   var h = host.trim().toLowerCase();
   if (h.contains(':')) {
     h = h.split(':').first;
   }
-  return h == 'lie2srvv.com' || h.endsWith('.lie2srvv.com');
+  return lieNetDomains.any((domain) => h == domain || h.endsWith('.$domain'));
 }
 
 /// Validates whether the given URL string points to a valid LieSub subscription endpoint.
 bool isValidLieNetSubscriptionUrl(String url) {
   var target = url.trim();
   if (target.isEmpty) return false;
-  if (!target.startsWith('http://') && !target.startsWith('https://')) {
+  final lower = target.toLowerCase();
+  if (!lower.startsWith('http://') && !lower.startsWith('https://')) {
     target = 'https://$target';
   }
   final uri = Uri.tryParse(target);
@@ -42,8 +46,9 @@ bool isLieNetSubscription(Profile? profile) {
 String? extractLieNetUrl(String text) {
   final trimmed = text.trim();
   if (trimmed.isEmpty) return null;
+  final domainPattern = lieNetDomains.map(RegExp.escape).join('|');
   final regex = RegExp(
-    r'https?://(?:[a-zA-Z0-9-]+\.)*lie2srvv\.com(?::\d+)?[^\s]*',
+    'https?://(?:[a-zA-Z0-9-]+\\.)*(?:$domainPattern)(?::\\d+)?[^\\s]*',
     caseSensitive: false,
   );
   final match = regex.firstMatch(trimmed);
@@ -54,7 +59,7 @@ String? extractLieNetUrl(String text) {
     }
   }
   final noProtoRegex = RegExp(
-    r'(?:^|[\s<(\[])((?:[a-zA-Z0-9-]+\.)*lie2srvv\.com(?::\d+)?[^\s>)\],]*)',
+    '(?:^|[\\s<(\\[])((?:[a-zA-Z0-9-]+\\.)*(?:$domainPattern)(?::\\d+)?[^\\s>)\\],]*)',
     caseSensitive: false,
   );
   final noProtoMatch = noProtoRegex.firstMatch(trimmed);
@@ -139,8 +144,8 @@ SubscriptionExpiryStatus getSubscriptionExpiryStatus(Profile? profile) {
     final hourSuffix = (mod10 == 1 && mod100 != 11)
         ? 'час'
         : ([2, 3, 4].contains(mod10) && ![12, 13, 14].contains(mod100))
-            ? 'часа'
-            : 'часов';
+        ? 'часа'
+        : 'часов';
     timeText = '$hours $hourSuffix';
   } else if (minutes > 0) {
     timeText = '$minutes мин.';

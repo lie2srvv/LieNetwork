@@ -38,7 +38,7 @@ android {
         applicationId = "com.lie2srvv.network"
         minSdk = flutter.minSdkVersion
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 2009
+        versionCode = 2010
         versionName = flutter.versionName
     }
 
