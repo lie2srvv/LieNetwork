@@ -233,13 +233,15 @@ class CheckIpNum extends _$CheckIpNum with AutoDisposeNotifierMixin {
 }
 
 @Riverpod(keepAlive: true)
-class CurrentServerPing extends _$CurrentServerPing with AutoDisposeNotifierMixin {
+class CurrentServerPing extends _$CurrentServerPing
+    with AutoDisposeNotifierMixin {
   @override
   int build() {
     return 0;
   }
 
   void updatePing(int ping) {
+    if (state == ping) return;
     state = ping;
   }
 }
