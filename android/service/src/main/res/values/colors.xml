@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="notification_card_bg_start">#232A29</color>
-    <color name="notification_card_bg_end">#141918</color>
-    <color name="notification_card_stroke">#331FBD72</color>
-    <color name="notification_card_text">#F2FFF8</color>
-    <color name="notification_card_muted">#9FB8AD</color>
-    <color name="notification_card_accent">#2BD98A</color>
-    <color name="notification_card_ping_bg">#261FBD72</color>
-    <color name="notification_card_ping_text">#6EF0AE</color>
+    <color name="notification_card_stroke">#591FBD72</color>
+    <color name="notification_card_text">#0B1511</color>
+    <color name="notification_card_muted">#4E6258</color>
+    <color name="notification_card_accent">#0E9F5B</color>
+    <color name="notification_card_ping_bg">#1A1FBD72</color>
+    <color name="notification_card_ping_text">#0B7A48</color>
 </resources>
