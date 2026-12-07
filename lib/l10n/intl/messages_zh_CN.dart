@@ -590,6 +590,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "这不是 LieNetwork 订阅",
     ),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage("当前代理组无法选中"),
+    "notificationCard": MessageLookupByLibrary.simpleMessage("品牌卡片"),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "在自定义通知卡片中显示速度、服务器和延迟",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage("没有配置文件,请先添加配置文件"),
     "nullTip": m23,
     "numberTip": m24,

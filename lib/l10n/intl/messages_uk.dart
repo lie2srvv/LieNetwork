@@ -872,6 +872,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "Текущую группу прокзі нельзя вібраті",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage("Брендова картка"),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "Показувати швидкість, сервер і пінг у кастомній картці",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "Немає активного профілю",
     ),

@@ -737,6 +737,14 @@
   "aboutForkDesc": "Open original FlClash repository",
   "liveNotification": "Live notification",
   "liveNotificationDesc": "Display username and real-time speed in notification",
+  "notificationCard": "Branded card",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "Show speed, server and ping in a custom notification card",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "LieNetwork Settings",
   "lieNetSettingsDesc": "Notification and personalization options",
   "liveNotificationType": "Live Notification Display",

@@ -737,6 +737,14 @@
   "aboutForkDesc": "Открыть оригинальный репозиторий FlClash",
   "liveNotification": "Live уведомление",
   "liveNotificationDesc": "Отображать ник подписки и скорость в шторке",
+  "notificationCard": "Брендовая карточка",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "Показывать скорость, сервер и пинг в кастомной карточке",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "Настройки LieNetwork",
   "lieNetSettingsDesc": "Параметры уведомлений и персонализации",
   "liveNotificationType": "Отображение в Live-уведомлении",

@@ -99,6 +99,7 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default(true) bool showTrayTitle,
     @Default(true) bool checkCertificate,
     @Default('') String customUserAgent,
+    @Default(true) bool notificationCard,
     @Default(false) bool liveNotification,
     @Default(0) int liveNotificationType,
     @Default('') String liveNotificationCustomText,

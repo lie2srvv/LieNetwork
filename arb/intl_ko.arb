@@ -737,6 +737,14 @@
   "aboutForkDesc": "Open original FlClash repository",
   "liveNotification": "실시간 알림 (Live)",
   "liveNotificationDesc": "상태 표시줄에 연결 상태 표시",
+  "notificationCard": "브랜드 카드",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "사용자 지정 알림 카드에 속도, 서버 및 핑 표시",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "LieNetwork 설정",
   "lieNetSettingsDesc": "Notification and personalization options",
   "liveNotificationType": "실시간 알림 표시 항목",

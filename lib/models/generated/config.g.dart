@@ -37,6 +37,7 @@ _AppSettingProps _$AppSettingPropsFromJson(
   showTrayTitle: json['showTrayTitle'] as bool? ?? true,
   checkCertificate: json['checkCertificate'] as bool? ?? true,
   customUserAgent: json['customUserAgent'] as String? ?? '',
+  notificationCard: json['notificationCard'] as bool? ?? true,
   liveNotification: json['liveNotification'] as bool? ?? false,
   liveNotificationType: (json['liveNotificationType'] as num?)?.toInt() ?? 0,
   liveNotificationCustomText:
@@ -70,6 +71,7 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'showTrayTitle': instance.showTrayTitle,
       'checkCertificate': instance.checkCertificate,
       'customUserAgent': instance.customUserAgent,
+      'notificationCard': instance.notificationCard,
       'liveNotification': instance.liveNotification,
       'liveNotificationType': instance.liveNotificationType,
       'liveNotificationCustomText': instance.liveNotificationCustomText,

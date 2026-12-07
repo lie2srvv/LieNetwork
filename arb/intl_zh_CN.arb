@@ -737,6 +737,14 @@
   "aboutForkDesc": "打开原版 FlClash 仓库",
   "liveNotification": "Live 通知",
   "liveNotificationDesc": "在通知栏显示订阅昵称和实时速率",
+  "notificationCard": "品牌卡片",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "在自定义通知卡片中显示速度、服务器和延迟",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "LieNetwork 设置",
   "lieNetSettingsDesc": "通知与个性化设置",
   "liveNotificationType": "Live 通知显示内容",

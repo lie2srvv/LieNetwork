@@ -737,6 +737,14 @@
   "aboutForkDesc": "オリジナルのFlClashリポジトリを開く",
   "liveNotification": "Live通知",
   "liveNotificationDesc": "通知バーにサブスクリプション名と通信速度を表示",
+  "notificationCard": "ブランドカード",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "カスタム通知カードに速度、サーバー、Pingを表示",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "LieNetwork 設定",
   "lieNetSettingsDesc": "通知とカスタマイズの設定",
   "liveNotificationType": "Live通知の表示内容",

@@ -20,6 +20,7 @@ _SharedState _$SharedStateFromJson(Map<String, dynamic> json) => _SharedState(
   onlyStatisticsProxy: json['onlyStatisticsProxy'] as bool,
   showStopAction: json['showStopAction'] as bool? ?? true,
   crashlytics: json['crashlytics'] as bool,
+  notificationCard: json['notificationCard'] as bool? ?? true,
   liveNotification: json['liveNotification'] as bool? ?? false,
   liveNotificationType: (json['liveNotificationType'] as num?)?.toInt() ?? 0,
   liveNotificationCustomText:
@@ -40,6 +41,7 @@ Map<String, dynamic> _$SharedStateToJson(_SharedState instance) =>
       'onlyStatisticsProxy': instance.onlyStatisticsProxy,
       'showStopAction': instance.showStopAction,
       'crashlytics': instance.crashlytics,
+      'notificationCard': instance.notificationCard,
       'liveNotification': instance.liveNotification,
       'liveNotificationType': instance.liveNotificationType,
       'liveNotificationCustomText': instance.liveNotificationCustomText,

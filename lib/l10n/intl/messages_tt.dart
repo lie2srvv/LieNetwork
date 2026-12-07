@@ -880,6 +880,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "Текущую группу прокси нельзя зацепить",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage(
+      "Брендлы карточка",
+    ),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "Тизлек, сервер һәм пингны кастом карточкада күрсәтү",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "Конфигов нет, ты в тильте",
     ),

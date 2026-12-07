@@ -28,7 +28,12 @@ val Application.sharedState: SharedState
     get() = try {
         val preferences = getSharedPreferences("FlutterSharedPreferences", MODE_PRIVATE)
         val json = preferences.getString("flutter.sharedState", null)
-        Gson().fromJson(json, SharedState::class.java) ?: SharedState()
+        val state = Gson().fromJson(json, SharedState::class.java) ?: SharedState()
+        if (json == null || !json.contains("\"notificationCard\"")) {
+            state.copy(notificationCard = true)
+        } else {
+            state
+        }
     } catch (_: Exception) {
         SharedState()
     }

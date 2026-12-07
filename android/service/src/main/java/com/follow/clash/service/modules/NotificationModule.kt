@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
 import android.os.Build
 import android.os.PowerManager
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
 import com.follow.clash.common.Components
@@ -39,7 +40,15 @@ private data class NotificationDisplayData(
     val stopText: String,
     val showStopAction: Boolean,
     val isLive: Boolean,
+    val cardEnabled: Boolean,
     val shortCriticalText: String,
+    val downText: String,
+    val upText: String,
+    val downCompact: String,
+    val upCompact: String,
+    val serverText: String,
+    val serverCompact: String,
+    val pingText: String,
 )
 
 fun getMarqueeTitle(title: String, tick: Int, maxLength: Int = 16): String {
@@ -62,27 +71,7 @@ internal class NotificationModule(
     override fun start() {
         val initialParams = ServiceConfig.notificationParams.value
         val initialTraffic = Core.getTrafficData(initialParams.onlyStatisticsProxy)
-        val initialSpeed = initialTraffic?.fullSpeedText ?: "↓ 0 B/s  ↑ 0 B/s"
-        val serverDisplay = CountryHelper.getDisplayServerText(initialParams.currentServerName)
-        val userTitle = initialParams.title.ifEmpty { "LieNetwork" }
-        val content = "$initialSpeed · $serverDisplay"
-        val big = """
-            |👤 $userTitle
-            |⚡ $initialSpeed
-            |$serverDisplay
-        """.trimMargin()
-
-        update(
-            NotificationDisplayData(
-                title = userTitle,
-                contentText = content,
-                bigText = big,
-                stopText = initialParams.stopText,
-                showStopAction = initialParams.showStopAction,
-                isLive = initialParams.liveNotification,
-                shortCriticalText = userTitle.take(8),
-            )
-        )
+        update(buildDisplayData(initialParams, initialTraffic))
 
         scope.launch {
             val screenFlow = service.receiveBroadcastFlow {
@@ -110,53 +99,70 @@ internal class NotificationModule(
                 if (traffic != null) {
                     sessionTotalBytes += traffic.up + traffic.down
                 }
-                val speedDisplay = traffic?.fullSpeedText ?: "↓ 0 B/s  ↑ 0 B/s"
-                val usedTrafficText = sessionTotalBytes.formatBytes
-                val userTitle = params.title.ifEmpty { "LieNetwork" }
-                val serverDisplay = CountryHelper.getDisplayServerText(params.currentServerName)
-
-                // liveNotificationType:
-                // 0: Username
-                // 1: Data used
-                // 2: Network speed (both)
-                // 3: Download speed
-                // 4: Upload speed
-                // 5: Current server (country)
-                // 6: Server ping
-                // 7: Custom text
-                val shortText = when (params.liveNotificationType) {
-                    1 -> usedTrafficText.take(8)
-                    2 -> traffic?.compactBothSpeedText ?: "↓0B ↑0B"
-                    3 -> traffic?.downloadChipSpeedText ?: "↓0B"
-                    4 -> traffic?.uploadChipSpeedText ?: "↑0B"
-                    5 -> CountryHelper.getChipServerText(params.currentServerName)
-                    6 -> CountryHelper.getChipPingText(params.currentServerName, params.currentServerPing)
-                    7 -> params.liveNotificationCustomText.ifEmpty { "LieNetwork" }.take(8)
-                    8 -> "🔥 ${params.streakCount}".take(8)
-                    else -> userTitle.take(8)
-                }
-
-                // In the notification shade: show all (user, speed, server)
-                val content = "$speedDisplay · $serverDisplay"
-                val big = """
-                    |👤 $userTitle
-                    |⚡ $speedDisplay
-                    |$serverDisplay
-                """.trimMargin()
-
-                NotificationDisplayData(
-                    title = userTitle,
-                    contentText = content,
-                    bigText = big,
-                    stopText = params.stopText,
-                    showStopAction = params.showStopAction,
-                    isLive = params.liveNotification,
-                    shortCriticalText = shortText,
-                )
+                buildDisplayData(params, traffic)
             }.filterNotNull()
                 .distinctUntilChanged()
                 .collect(::update)
         }
+    }
+
+    private fun buildDisplayData(
+        params: NotificationParams,
+        traffic: Traffic?,
+    ): NotificationDisplayData {
+        val userTitle = params.title.ifEmpty { "LieNetwork" }
+        val speedDisplay = traffic?.fullSpeedText ?: "↓ 0 B/s  ↑ 0 B/s"
+        val serverDisplay = CountryHelper.getDisplayServerText(params.currentServerName)
+        val downText = traffic?.let { "↓ ${it.down.formatBytes}/s" } ?: "↓ 0 B/s"
+        val upText = traffic?.let { "↑ ${it.up.formatBytes}/s" } ?: "↑ 0 B/s"
+        val downCompact = traffic?.let { "↓${it.down.formatCompact}" } ?: "↓0B"
+        val upCompact = traffic?.let { "↑${it.up.formatCompact}" } ?: "↑0B"
+        val serverCompact = CountryHelper.getChipServerText(params.currentServerName)
+        val pingText = if (params.currentServerPing > 0) {
+            "${params.currentServerPing} ms"
+        } else {
+            "—"
+        }
+        val usedTrafficText = sessionTotalBytes.formatBytes
+
+        // liveNotificationType:
+        // 0: Username
+        // 1: Data used
+        // 2: Network speed (both)
+        // 3: Download speed
+        // 4: Upload speed
+        // 5: Current server (country)
+        // 6: Server ping
+        // 7: Custom text
+        val shortText = when (params.liveNotificationType) {
+            1 -> usedTrafficText.take(8)
+            2 -> traffic?.compactBothSpeedText ?: "↓0B ↑0B"
+            3 -> traffic?.downloadChipSpeedText ?: "↓0B"
+            4 -> traffic?.uploadChipSpeedText ?: "↑0B"
+            5 -> serverCompact
+            6 -> CountryHelper.getChipPingText(params.currentServerName, params.currentServerPing)
+            7 -> params.liveNotificationCustomText.ifEmpty { "LieNetwork" }.take(8)
+            8 -> "🔥 ${params.streakCount}".take(8)
+            else -> userTitle.take(8)
+        }
+
+        return NotificationDisplayData(
+            title = userTitle,
+            contentText = "$speedDisplay · $serverDisplay",
+            bigText = "$downText  $upText\n$serverDisplay",
+            stopText = params.stopText,
+            showStopAction = params.showStopAction,
+            isLive = params.liveNotification,
+            cardEnabled = params.notificationCard,
+            shortCriticalText = shortText,
+            downText = downText,
+            upText = upText,
+            downCompact = downCompact,
+            upCompact = upCompact,
+            serverText = serverDisplay,
+            serverCompact = serverCompact,
+            pingText = pingText,
+        )
     }
 
     private fun isScreenOn() =
@@ -171,26 +177,25 @@ internal class NotificationModule(
             var channel = manager?.getNotificationChannel(channelId)
             if (channel == null) {
                 channel = NotificationChannel(channelId, channelName, importance).apply {
-                    description = if (displayData.isLive) "Live updates and traffic status" else "VPN service status"
+                    description = if (displayData.isLive) "Live updates and traffic status" else "LieNetwork service status"
                 }
                 manager?.createNotificationChannel(channel)
             }
         }
 
+        val useCustomCard = displayData.cardEnabled && !canPromoteLiveUpdate(displayData)
         val intent = Intent().setComponent(Components.mainActivity)
         val builder = NotificationCompat.Builder(service, channelId).apply {
             setSmallIcon(R.drawable.ic_service)
             setContentTitle(displayData.title)
             setContentText(displayData.contentText)
-            if (displayData.bigText != null) {
-                setStyle(NotificationCompat.BigTextStyle().bigText(displayData.bigText))
-            }
             setContentIntent(intent.toPendingIntent)
             setOngoing(true)
             setOnlyAlertOnce(true)
-            setShowWhen(true)
+            setShowWhen(!useCustomCard)
             setPriority(if (displayData.isLive) NotificationCompat.PRIORITY_DEFAULT else NotificationCompat.PRIORITY_LOW)
             setCategory(if (displayData.isLive) NotificationCompat.CATEGORY_STATUS else NotificationCompat.CATEGORY_SERVICE)
+            setColor(0xFF10B981.toInt())
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 foregroundServiceBehavior = FOREGROUND_SERVICE_IMMEDIATE
             }
@@ -211,6 +216,17 @@ internal class NotificationModule(
             }
         }
 
+        if (useCustomCard) {
+            builder.setStyle(NotificationCompat.DecoratedCustomViewStyle())
+            builder.setCustomContentView(buildCompactViews(displayData))
+            builder.setCustomBigContentView(buildExpandedViews(displayData))
+            builder.setColorized(false)
+            builder.setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            builder.setPublicVersion(buildPublicVersion(channelId, intent, displayData))
+        } else if (displayData.bigText != null) {
+            builder.setStyle(NotificationCompat.BigTextStyle().bigText(displayData.bigText))
+        }
+
         val notification = builder.build()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             service.startForeground(
@@ -221,6 +237,56 @@ internal class NotificationModule(
         } else {
             service.startForeground(GlobalState.NOTIFICATION_ID, notification)
         }
+    }
+
+    private fun canPromoteLiveUpdate(displayData: NotificationDisplayData): Boolean {
+        if (!displayData.isLive || Build.VERSION.SDK_INT < 36) return false
+        return runCatching {
+            service.getSystemService(NotificationManager::class.java)
+                ?.canPostPromotedNotifications() == true
+        }.getOrDefault(false)
+    }
+
+    private fun buildCompactViews(displayData: NotificationDisplayData): RemoteViews {
+        return RemoteViews(service.packageName, R.layout.notification_lienet_compact).apply {
+            setTextViewText(R.id.notif_down_compact, displayData.downCompact)
+            setTextViewText(R.id.notif_up_compact, displayData.upCompact)
+            setTextViewText(R.id.notif_server_compact, displayData.serverCompact)
+        }
+    }
+
+    private fun buildExpandedViews(displayData: NotificationDisplayData): RemoteViews {
+        return RemoteViews(service.packageName, R.layout.notification_lienet_expanded).apply {
+            setTextViewText(R.id.notif_down, displayData.downText)
+            setTextViewText(R.id.notif_up, displayData.upText)
+            setTextViewText(R.id.notif_server, displayData.serverText)
+            setTextViewText(R.id.notif_ping, displayData.pingText)
+        }
+    }
+
+    private fun buildPublicVersion(
+        channelId: String,
+        intent: Intent,
+        displayData: NotificationDisplayData,
+    ): android.app.Notification {
+        return NotificationCompat.Builder(service, channelId).apply {
+            setSmallIcon(R.drawable.ic_service)
+            setContentTitle("LieNetwork")
+            setContentIntent(intent.toPendingIntent)
+            setOngoing(true)
+            setOnlyAlertOnce(true)
+            setShowWhen(false)
+            setPriority(NotificationCompat.PRIORITY_LOW)
+            setCategory(NotificationCompat.CATEGORY_SERVICE)
+            setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            if (displayData.showStopAction) {
+                addAction(
+                    0,
+                    displayData.stopText,
+                    QuickAction.STOP.quickIntent.toPendingIntent,
+                )
+            }
+        }.build()
     }
 
     @Suppress("DEPRECATION")

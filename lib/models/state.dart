@@ -320,6 +320,7 @@ abstract class SharedState with _$SharedState {
     required bool onlyStatisticsProxy,
     @Default(true) bool showStopAction,
     required bool crashlytics,
+    @Default(true) bool notificationCard,
     @Default(false) bool liveNotification,
     @Default(0) int liveNotificationType,
     @Default('') String liveNotificationCustomText,

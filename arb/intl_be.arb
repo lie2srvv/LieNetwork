@@ -737,6 +737,14 @@
   "aboutForkDesc": "Адкрыть орігінальный репозіторій FlClash",
   "liveNotification": "Live-апавяшчэнне",
   "liveNotificationDesc": "Паказваць статус у радку стану (Android)",
+  "notificationCard": "Брэндавая картка",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "Паказваць хуткасць, сервер і пінг у кастомнай картцы",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "Налады LieNetwork",
   "lieNetSettingsDesc": "Параметры апавяшчэнняў і персоналізаціі",
   "liveNotificationType": "Адлюстраванне ў Live-апавяшчэнні",

@@ -26,6 +26,9 @@ class LieNetSettingsView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final notificationCard = ref.watch(
+      appSettingProvider.select((state) => state.notificationCard),
+    );
     final liveNotification = ref.watch(
       appSettingProvider.select((state) => state.liveNotification),
     );
@@ -38,6 +41,16 @@ class LieNetSettingsView extends ConsumerWidget {
 
     final items = <Widget>[
       if (system.isAndroid) ...[
+        ListItem.toggle(
+          title: Text(context.appLocalizations.notificationCard),
+          subtitle: Text(context.appLocalizations.notificationCardDesc),
+          value: notificationCard,
+          onChanged: (value) {
+            ref
+                .read(appSettingProvider.notifier)
+                .update((state) => state.copyWith(notificationCard: value));
+          },
+        ),
         ListItem.toggle(
           title: Text(context.appLocalizations.liveNotification),
           subtitle: Text(context.appLocalizations.liveNotificationDesc),

@@ -818,6 +818,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "The current proxy group cannot be selected",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage("브랜드 카드"),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "사용자 지정 알림 카드에 속도, 서버 및 핑 표시",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "No profiles yet, please add one first",
     ),

@@ -928,6 +928,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "Текущую группу проксжәне нельзя таңдау",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage("Брендті карта"),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "Жылдамдық, сервер және пингті кастомдық картада көрсету",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "Белсенді профиль жоқ",
     ),

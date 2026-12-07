@@ -694,6 +694,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "現在のプロキシグループは選択できません",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage("ブランドカード"),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "カスタム通知カードに速度、サーバー、Pingを表示",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "プロファイルがありません。先にプロファイルを追加してください",
     ),

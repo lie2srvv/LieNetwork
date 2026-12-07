@@ -5,6 +5,7 @@ data class NotificationParams(
     val stopText: String = "STOP",
     val onlyStatisticsProxy: Boolean = false,
     val showStopAction: Boolean = true,
+    val notificationCard: Boolean = true,
     val liveNotification: Boolean = false,
     val liveNotificationType: Int = 0,
     val liveNotificationCustomText: String = "",

@@ -6100,6 +6100,26 @@ class AppLocalizations {
     );
   }
 
+  /// `Branded card`
+  String get notificationCard {
+    return Intl.message(
+      'Branded card',
+      name: 'notificationCard',
+      desc: 'notificationCard',
+      args: [],
+    );
+  }
+
+  /// `Show speed, server and ping in a custom notification card`
+  String get notificationCardDesc {
+    return Intl.message(
+      'Show speed, server and ping in a custom notification card',
+      name: 'notificationCardDesc',
+      desc: 'notificationCardDesc',
+      args: [],
+    );
+  }
+
   /// `LieNetwork Settings`
   String get lieNetSettings {
     return Intl.message(

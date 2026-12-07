@@ -737,6 +737,14 @@
   "aboutForkDesc": "Бастапкрыть оржәнегжәненальный репозжәнеторжәней FlClash",
   "liveNotification": "Live-хабарлама",
   "liveNotificationDesc": "Күй жолағында күйді көрсету (Android)",
+  "notificationCard": "Брендті карта",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "Жылдамдық, сервер және пингті кастомдық картада көрсету",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "LieNetwork баптаулары",
   "lieNetSettingsDesc": "Параметрлер уведейінмленжәней және персоналжәнезацжәнежәне",
   "liveNotificationType": "Live-хабарламада көрсету",

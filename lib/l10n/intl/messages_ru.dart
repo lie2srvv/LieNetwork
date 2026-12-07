@@ -864,6 +864,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "Текущую группу прокси нельзя выбрать",
     ),
+    "notificationCard": MessageLookupByLibrary.simpleMessage(
+      "Брендовая карточка",
+    ),
+    "notificationCardDesc": MessageLookupByLibrary.simpleMessage(
+      "Показывать скорость, сервер и пинг в кастомной карточке",
+    ),
     "nullProfileDesc": MessageLookupByLibrary.simpleMessage(
       "Профилей пока нет. Сначала добавьте профиль",
     ),

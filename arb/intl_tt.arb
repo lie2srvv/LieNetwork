@@ -737,6 +737,14 @@
   "aboutForkDesc": "Открыть оригинальный репозиторий FlClash",
   "liveNotification": "Live-уведомление (чип сигмы)",
   "liveNotificationDesc": "Вывести статус в шторку и статус-бар",
+  "notificationCard": "Брендлы карточка",
+  "@notificationCard": {
+    "description": "notificationCard"
+  },
+  "notificationCardDesc": "Тизлек, сервер һәм пингны кастом карточкада күрсәтү",
+  "@notificationCardDesc": {
+    "description": "notificationCardDesc"
+  },
   "lieNetSettings": "Тюнинг вайба LieNetwork",
   "lieNetSettingsDesc": "Параметры уведомлений и персонализации",
   "liveNotificationType": "Чо показывать в чипе",
