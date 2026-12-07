@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
 import android.os.Build
 import android.os.PowerManager
+import android.view.View
 import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.content.getSystemService
@@ -121,7 +122,7 @@ internal class NotificationModule(
         val pingText = if (params.currentServerPing > 0) {
             "${params.currentServerPing} ms"
         } else {
-            "—"
+            ""
         }
         val usedTrafficText = sessionTotalBytes.formatBytes
 
@@ -195,7 +196,7 @@ internal class NotificationModule(
             setShowWhen(!useCustomCard)
             setPriority(if (displayData.isLive) NotificationCompat.PRIORITY_DEFAULT else NotificationCompat.PRIORITY_LOW)
             setCategory(if (displayData.isLive) NotificationCompat.CATEGORY_STATUS else NotificationCompat.CATEGORY_SERVICE)
-            setColor(0xFF10B981.toInt())
+            setColor(0xFF1FBD72.toInt())
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 foregroundServiceBehavior = FOREGROUND_SERVICE_IMMEDIATE
             }
@@ -261,6 +262,10 @@ internal class NotificationModule(
             setTextViewText(R.id.notif_up, displayData.upText)
             setTextViewText(R.id.notif_server, displayData.serverText)
             setTextViewText(R.id.notif_ping, displayData.pingText)
+            setViewVisibility(
+                R.id.notif_ping,
+                if (displayData.pingText.isEmpty()) View.GONE else View.VISIBLE,
+            )
         }
     }
 
