@@ -301,7 +301,7 @@ class _PersonalAccountSheetState extends ConsumerState<_PersonalAccountSheet> {
     final expireText = (info != null && info.expire > 0)
         ? DateTime.fromMillisecondsSinceEpoch(info.expire * 1000).show
         : l.noExpiration;
-    final statusColor = isExpired ? colorScheme.error : colorScheme.success;
+    final statusColor = isExpired ? colorScheme.error : colorScheme.primary;
     final statusValue = isExpired ? l.statusExpired : l.statusActive;
 
     return Scaffold(

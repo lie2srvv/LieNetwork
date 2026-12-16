@@ -32,7 +32,7 @@ class SubscriptionStatusCard extends ConsumerWidget {
       currentProfile,
     );
     final isExpired = expiryStatus.isExpired;
-    final accent = isExpired ? colorScheme.error : colorScheme.success;
+    final accent = isExpired ? colorScheme.error : colorScheme.primary;
     final hasExpire = info != null && info.expire > 0;
     String expireText = '';
     if (hasExpire) {

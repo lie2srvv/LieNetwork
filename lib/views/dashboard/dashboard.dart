@@ -74,7 +74,7 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
     return Scaffold(
       backgroundColor: DashboardColors.of(context).page,
       title: appLocalizations.dashboard,
-      statusActions: const [LiveStatusButton()],
+      statusActions: const [LiveStatusButton(), DashboardFlameFab()],
       iconActions: [
         IconButtonData(
           glyph: AppGlyphs.listAdd,
@@ -83,37 +83,24 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
         ),
       ],
       // The providers learn a resize a frame late, too late for the cards.
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final room = constraints.biggest / scale;
-              final shown = _Layout.of(room);
-              return DashboardDensityScope(
-                density: DashboardDensity.of(room),
-                scale: scale,
-                child: switch (shown) {
-                  _Layout.phone => _MobileDashboard(
-                    controller: _controller,
-                    platform: platform,
-                    gap: gap,
-                  ),
-                  _Layout.flow => _FlowDashboard(platform: platform, gap: gap),
-                  _Layout.grid => _DesktopDashboard(
-                    platform: platform,
-                    gap: gap,
-                  ),
-                },
-              );
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final room = constraints.biggest / scale;
+          final shown = _Layout.of(room);
+          return DashboardDensityScope(
+            density: DashboardDensity.of(room),
+            scale: scale,
+            child: switch (shown) {
+              _Layout.phone => _MobileDashboard(
+                controller: _controller,
+                platform: platform,
+                gap: gap,
+              ),
+              _Layout.flow => _FlowDashboard(platform: platform, gap: gap),
+              _Layout.grid => _DesktopDashboard(platform: platform, gap: gap),
             },
-          ),
-          PositionedDirectional(
-            end: 20,
-            bottom: 20 + MediaQuery.paddingOf(context).bottom,
-            child: const DashboardFlameFab(),
-          ),
-        ],
+          );
+        },
       ),
     );
   }
@@ -300,12 +287,7 @@ class _MobileDashboard extends ConsumerWidget {
           builder: (context, constraints) {
             final side = dashboardMobileSideOf(constraints.crossAxisExtent);
             return SliverPadding(
-              padding: EdgeInsetsDirectional.fromSTEB(
-                side,
-                top,
-                side,
-                bottom,
-              ),
+              padding: EdgeInsetsDirectional.fromSTEB(side, top, side, bottom),
               // A lazy list estimates the cards it has not laid out from the
               // ones it has; cards this uneven move the scroll end as it goes.
               sliver: SliverToBoxAdapter(

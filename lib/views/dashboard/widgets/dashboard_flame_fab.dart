@@ -25,6 +25,8 @@ class _DashboardFlameFabState extends State<DashboardFlameFab>
   Timer? _milestoneDismissTimer;
   late final AnimationController _pulseController;
   late final Animation<double> _pulseAnimation;
+  final _milestonePortal = OverlayPortalController();
+  final _milestoneLink = LayerLink();
 
   @override
   void initState() {
@@ -39,6 +41,11 @@ class _DashboardFlameFabState extends State<DashboardFlameFab>
     StreakManager.instance.pendingMilestoneNotifier.addListener(
       _onMilestoneChanged,
     );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _milestonePortal.show();
+      }
+    });
   }
 
   @override
@@ -80,98 +87,101 @@ class _DashboardFlameFabState extends State<DashboardFlameFab>
         final isActive = streakState.isActiveToday;
         final count = streakState.count;
         final colorScheme = context.colorScheme;
-        return ValueListenableBuilder<int?>(
-          valueListenable: StreakManager.instance.pendingMilestoneNotifier,
-          builder: (context, milestone, _) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                if (milestone != null)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 10, right: 8),
-                    child: _MilestoneBanner(milestone: milestone),
-                  ),
-                GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => _showStreakSheet(context),
-                  child: Semantics(
-                    button: true,
-                    label: context.appLocalizations.streakFlameTitle,
-                    child: Container(
-                      height: 56,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 6,
-                      ),
-                      decoration: ShapeDecoration(
-                        color: isActive
-                            ? _flameBackground
-                            : colorScheme.surfaceContainerHighest.withValues(
-                                alpha: 0.92,
-                              ),
-                        shape: AppShape.all(28).copyWith(
-                          side: BorderSide(
-                            color: isActive
-                                ? _flameGlow.withValues(alpha: 0.8)
-                                : colorScheme.outline.withValues(alpha: 0.2),
-                            width: isActive ? 1.8 : 1.0,
-                          ),
-                        ),
-                        shadows: [
-                          const BoxShadow(
-                            color: Color(0x66000000),
-                            blurRadius: 12,
-                            offset: Offset(0, 4),
-                          ),
-                          if (isActive)
-                            BoxShadow(
-                              color: _flameGlow.withValues(alpha: 0.35),
-                              blurRadius: 12,
-                              spreadRadius: 1,
-                              offset: const Offset(0, 2),
-                            ),
-                        ],
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            '$count',
-                            style:
-                                AppTextStyle.custom(
-                                  context,
-                                  size: 16,
-                                  leading: 16,
-                                  weight: FontWeight.w800,
-                                ).copyWith(
-                                  color: isActive
-                                      ? _flameLight
-                                      : colorScheme.onSurfaceVariant.withValues(
-                                          alpha: 0.6,
-                                        ),
-                                ),
-                          ),
-                          const SizedBox(width: 5),
-                          AnimatedBuilder(
-                            animation: _pulseAnimation,
-                            builder: (_, child) => Transform.scale(
-                              scale: isActive ? _pulseAnimation.value : 1,
-                              child: child,
-                            ),
-                            child: CustomPaint(
-                              size: const Size.square(26),
-                              painter: FlamePainter(active: isActive),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+        return OverlayPortal(
+          controller: _milestonePortal,
+          overlayChildBuilder: (context) {
+            return ValueListenableBuilder<int?>(
+              valueListenable: StreakManager.instance.pendingMilestoneNotifier,
+              builder: (context, milestone, _) {
+                if (milestone == null) {
+                  return const SizedBox.shrink();
+                }
+                return CompositedTransformFollower(
+                  link: _milestoneLink,
+                  showWhenUnlinked: false,
+                  targetAnchor: Alignment.bottomRight,
+                  followerAnchor: Alignment.topRight,
+                  offset: const Offset(0, 10),
+                  child: _MilestoneBanner(milestone: milestone),
+                );
+              },
             );
           },
+          child: CompositedTransformTarget(
+            link: _milestoneLink,
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => _showStreakSheet(context),
+              child: Semantics(
+                button: true,
+                label: context.appLocalizations.streakFlameTitle,
+                child: Container(
+                  height: 44,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: ShapeDecoration(
+                    color: isActive
+                        ? _flameBackground
+                        : colorScheme.surfaceContainerHighest.withValues(
+                            alpha: 0.92,
+                          ),
+                    shape: AppShape.all(22).copyWith(
+                      side: BorderSide(
+                        color: isActive
+                            ? _flameGlow.withValues(alpha: 0.8)
+                            : colorScheme.outline.withValues(alpha: 0.2),
+                        width: isActive ? 1.8 : 1.0,
+                      ),
+                    ),
+                    shadows: [
+                      if (isActive)
+                        BoxShadow(
+                          color: _flameGlow.withValues(alpha: 0.35),
+                          blurRadius: 10,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 2),
+                        ),
+                    ],
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '$count',
+                        style:
+                            AppTextStyle.custom(
+                              context,
+                              size: 15,
+                              leading: 15,
+                              weight: FontWeight.w800,
+                            ).copyWith(
+                              color: isActive
+                                  ? _flameLight
+                                  : colorScheme.onSurfaceVariant.withValues(
+                                      alpha: 0.6,
+                                    ),
+                            ),
+                      ),
+                      const SizedBox(width: 4),
+                      AnimatedBuilder(
+                        animation: _pulseAnimation,
+                        builder: (_, child) => Transform.scale(
+                          scale: isActive ? _pulseAnimation.value : 1,
+                          child: child,
+                        ),
+                        child: CustomPaint(
+                          size: const Size.square(22),
+                          painter: FlamePainter(active: isActive),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         );
       },
     );

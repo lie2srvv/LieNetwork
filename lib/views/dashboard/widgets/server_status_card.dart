@@ -164,7 +164,7 @@ class _ServerStatusCardState extends ConsumerState<ServerStatusCard> {
                     child: Container(
                       height: 5,
                       decoration: ShapeDecoration(
-                        color: isUp ? colorScheme.success : colorScheme.error,
+                        color: isUp ? colorScheme.primary : colorScheme.error,
                         shape: AppShape.full,
                       ),
                     ),
@@ -207,7 +207,7 @@ class _ServerStatusCardState extends ConsumerState<ServerStatusCard> {
     }
     if (_totalCount > 0) {
       return (
-        statusColor: colorScheme.success,
+        statusColor: colorScheme.primary,
         glyph: AppGlyphs.checkCircle,
         statusTitle: l.statusAllAvailable(_totalCount),
       );

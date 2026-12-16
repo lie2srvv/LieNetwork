@@ -302,7 +302,7 @@ class _ServerStatusViewState extends State<ServerStatusView> {
         state.monitors.length,
       );
     } else {
-      statusColor = colorScheme.success;
+      statusColor = colorScheme.primary;
       glyph = AppGlyphs.checkCircle;
       title = appLocalizations.statusAllSystemsOperational;
       subtitle = appLocalizations.statusAllSystemsOperationalDesc;
@@ -386,14 +386,14 @@ class _ServerStatusViewState extends State<ServerStatusView> {
     final appLocalizations = context.appLocalizations;
     final colorScheme = context.colorScheme;
     final isUp = data.isUp;
-    final dotColor = isUp ? colorScheme.success : colorScheme.error;
+    final dotColor = isUp ? colorScheme.primary : colorScheme.error;
     final badgeText = isUp
         ? appLocalizations.statusOperational
         : appLocalizations.statusDown;
 
     final uptimeVal = data.uptime24h;
     final Color uptimeColor = uptimeVal != null && uptimeVal >= 0.99
-        ? colorScheme.success
+        ? colorScheme.primary
         : (uptimeVal != null && uptimeVal >= 0.95
               ? colorScheme.warning
               : colorScheme.error);
@@ -495,7 +495,7 @@ class _ServerStatusViewState extends State<ServerStatusView> {
             child: Row(
               children: recentBeats.map((b) {
                 final barColor = b.isUp
-                    ? colorScheme.success
+                    ? colorScheme.primary
                     : colorScheme.error;
                 return Expanded(
                   child: Container(
