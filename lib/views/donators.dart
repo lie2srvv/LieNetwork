@@ -249,7 +249,6 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
   }
 
   Widget _buildTop1Card(BuildContext context, DonatorItem item) {
-    final colorScheme = context.colorScheme;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -328,15 +327,6 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
               weight: FontWeight.w700,
             ).copyWith(color: const Color(0xFFFDE68A)),
           ),
-          if (item.title != null) ...[
-            const SizedBox(height: 4),
-            Text(
-              item.title!,
-              style: AppTextStyle.caption1
-                  .of(context)
-                  .copyWith(color: colorScheme.onSurfaceVariant),
-            ),
-          ],
         ],
       ),
     );

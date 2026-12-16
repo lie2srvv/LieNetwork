@@ -122,6 +122,13 @@ class App extends AppIconSource {
         false;
   }
 
+  Future<bool> requestNotificationsPermission() async {
+    return await methodChannel.invokeMethod<bool>(
+          'requestNotificationsPermission',
+        ) ??
+        false;
+  }
+
   /// Android 17 drops traffic between the app and the local network until the
   /// user grants this; earlier versions answer true.
   Future<bool> requestLocalNetworkPermission() async {

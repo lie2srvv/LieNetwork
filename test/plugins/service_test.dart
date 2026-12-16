@@ -326,6 +326,13 @@ void main() {
         currentProfileName: 'profile',
         stopText: 'stop',
         onlyStatisticsProxy: true,
+        notificationCard: false,
+        liveNotification: true,
+        liveNotificationType: 7,
+        liveNotificationCustomText: 'LieNetwork',
+        currentServerName: 'node-a',
+        currentServerPing: 42,
+        streakCount: 7,
       );
 
       expect(await Service().syncState(state), 'ok');
@@ -333,6 +340,13 @@ void main() {
       final sent = json.decode(calls.single.arguments as String);
       expect(sent['currentProfileName'], 'profile');
       expect(sent['onlyStatisticsProxy'], isTrue);
+      expect(sent['notificationCard'], isFalse);
+      expect(sent['liveNotification'], isTrue);
+      expect(sent['liveNotificationType'], 7);
+      expect(sent['liveNotificationCustomText'], 'LieNetwork');
+      expect(sent['currentServerName'], 'node-a');
+      expect(sent['currentServerPing'], 42);
+      expect(sent['streakCount'], 7);
     });
   });
 

@@ -192,6 +192,27 @@ void main() {
       expect(restored.restoreStrategy, RestoreStrategy.compatible);
       expect(restored.userAgents, defaultUserAgents);
       expect(restored.filters, defaultFilters);
+      expect(restored.notificationCard, true);
+      expect(restored.liveNotification, false);
+      expect(restored.liveNotificationType, 0);
+      expect(restored.liveNotificationCustomText, '');
+    });
+
+    test('live notification settings survive round-trip', () {
+      const props = AppSettingProps(
+        notificationCard: false,
+        liveNotification: true,
+        liveNotificationType: 7,
+        liveNotificationCustomText: 'LieNetwork',
+      );
+      final restored = roundTrip(
+        () => props.toJson(),
+        AppSettingProps.fromJson,
+      );
+      expect(restored.notificationCard, false);
+      expect(restored.liveNotification, true);
+      expect(restored.liveNotificationType, 7);
+      expect(restored.liveNotificationCustomText, 'LieNetwork');
     });
 
     test('saved outboundMode and outboundModeV2 cards are dropped', () {
@@ -293,28 +314,31 @@ void main() {
       expect(restored.dashboardWidgets, defaultDashboardWidgets);
     });
 
-    test('the cells of the wide grid are always the four fixed LieNet cards', () {
-      expect(
-        AppSettingProps.fromJson({}).dashboardSlots,
-        dashboardSlotWidgets,
-      );
-      for (final saved in [
-        ['intranetIp', 'profiles', 'serviceStatus', 'memoryInfo'],
-        ['usageToday', 'usageToday', 'proxyGroups', 'nonsense', 'memoryInfo'],
-      ]) {
-        final restored = AppSettingProps.fromJson({'dashboardSlots': saved});
-        expect(restored.dashboardSlots, [
-          DashboardWidget.subscriptionStatus,
-          DashboardWidget.serverStatus,
-          DashboardWidget.profiles,
-          DashboardWidget.intranetIp,
-        ]);
+    test(
+      'the cells of the wide grid are always the four fixed LieNet cards',
+      () {
         expect(
-          roundTrip(restored.toJson, AppSettingProps.fromJson).dashboardSlots,
-          restored.dashboardSlots,
+          AppSettingProps.fromJson({}).dashboardSlots,
+          dashboardSlotWidgets,
         );
-      }
-    });
+        for (final saved in [
+          ['intranetIp', 'profiles', 'serviceStatus', 'memoryInfo'],
+          ['usageToday', 'usageToday', 'proxyGroups', 'nonsense', 'memoryInfo'],
+        ]) {
+          final restored = AppSettingProps.fromJson({'dashboardSlots': saved});
+          expect(restored.dashboardSlots, [
+            DashboardWidget.subscriptionStatus,
+            DashboardWidget.serverStatus,
+            DashboardWidget.profiles,
+            DashboardWidget.intranetIp,
+          ]);
+          expect(
+            roundTrip(restored.toJson, AppSettingProps.fromJson).dashboardSlots,
+            restored.dashboardSlots,
+          );
+        }
+      },
+    );
 
     test('saved dashboard cards are normalized to the fixed LieNet order', () {
       final restored = AppSettingProps.fromJson({

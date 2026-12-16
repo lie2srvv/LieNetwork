@@ -561,7 +561,7 @@ final class _PatchClashConfigProvider
   }
 }
 
-String _$_patchClashConfigHash() => r'e9aa4d9fc05a451921a756e5246c5947e8b5b820';
+String _$_patchClashConfigHash() => r'45af051d8b7ec6af67b09424c6f57658f795a634';
 
 abstract class _$PatchClashConfig extends $Notifier<PatchClashConfig> {
   PatchClashConfig build();

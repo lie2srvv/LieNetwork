@@ -176,6 +176,13 @@ abstract class SharedState with _$SharedState {
     required bool onlyStatisticsProxy,
     @Default(true) bool showStopAction,
     @Default(false) bool mitm,
+    @Default(true) bool notificationCard,
+    @Default(false) bool liveNotification,
+    @Default(0) int liveNotificationType,
+    @Default('') String liveNotificationCustomText,
+    @Default('') String currentServerName,
+    @Default(0) int currentServerPing,
+    @Default(0) int streakCount,
   }) = _SharedState;
 
   factory SharedState.fromJson(Map<String, Object?> json) =>

@@ -214,6 +214,87 @@ void main() {
     });
   });
 
+  group('resolveConnectedServerName', () {
+    test('returns empty when there are no groups', () {
+      expect(resolveConnectedServerName(groups: [], selectedMap: {}), '');
+    });
+
+    test('follows selector chains to the selected leaf proxy', () {
+      final groups = [
+        const Group(
+          name: 'PROXY',
+          type: GroupType.Selector,
+          all: [
+            Proxy(name: 'nested', type: 'Selector'),
+            Proxy(name: 'node-direct', type: 'ss'),
+          ],
+        ),
+        const Group(
+          name: 'nested',
+          type: GroupType.Selector,
+          all: [
+            Proxy(name: 'node-a', type: 'ss'),
+            Proxy(name: 'node-b', type: 'ss'),
+          ],
+        ),
+      ];
+      expect(
+        resolveConnectedServerName(
+          groups: groups,
+          selectedMap: {'PROXY': 'nested', 'nested': 'node-b'},
+        ),
+        'node-b',
+      );
+    });
+
+    test('ignores internal groups and DIRECT selections', () {
+      final groups = [
+        const Group(
+          name: 'GLOBAL',
+          type: GroupType.Selector,
+          all: [Proxy(name: 'node-global', type: 'ss')],
+        ),
+        const Group(
+          name: 'PROXY',
+          type: GroupType.Selector,
+          hidden: true,
+          all: [Proxy(name: 'node-hidden', type: 'ss')],
+        ),
+        const Group(
+          name: 'auto',
+          type: GroupType.URLTest,
+          now: 'node-fast',
+          all: [Proxy(name: 'node-fast', type: 'ss')],
+        ),
+      ];
+      expect(
+        resolveConnectedServerName(groups: groups, selectedMap: {}),
+        'node-fast',
+      );
+    });
+
+    test('falls back to a valid proxy when selection is DIRECT', () {
+      final groups = [
+        const Group(
+          name: 'PROXY',
+          type: GroupType.Selector,
+          now: 'DIRECT',
+          all: [
+            Proxy(name: 'DIRECT', type: 'Direct'),
+            Proxy(name: 'node-a', type: 'ss'),
+          ],
+        ),
+      ];
+      expect(
+        resolveConnectedServerName(
+          groups: groups,
+          selectedMap: {'PROXY': 'DIRECT'},
+        ),
+        'node-a',
+      );
+    });
+  });
+
   group('computeSort', () {
     late List<Group> groups;
     late DelayMap delayMap;

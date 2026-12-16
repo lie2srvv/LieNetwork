@@ -144,7 +144,7 @@ class _LiePaymentSheetState extends ConsumerState<_LiePaymentSheet> {
     try {
       final isNumeric = RegExp(r'^\d+$').hasMatch(cleanId);
       final resp = await _dio.post(
-        'https://pay.lie2srvv.com/api/check-user',
+        'https://pay.liesub.link/api/check-user',
         data: {'user_id': isNumeric ? cleanId : '', 'username': cleanId},
       );
       if (resp.statusCode == 200 && resp.data is Map && mounted) {
@@ -212,7 +212,7 @@ class _LiePaymentSheetState extends ConsumerState<_LiePaymentSheet> {
 
     try {
       final response = await _dio.post(
-        'https://pay.lie2srvv.com/api/check-promo',
+        'https://pay.liesub.link/api/check-promo',
         data: {'code': code, 'plan_id': _selectedPlanId, 'username': rawUser},
       );
       if (!mounted) return;
@@ -292,7 +292,7 @@ class _LiePaymentSheetState extends ConsumerState<_LiePaymentSheet> {
     try {
       final isNumeric = RegExp(r'^\d+$').hasMatch(rawUser);
       final checkResp = await _dio.post(
-        'https://pay.lie2srvv.com/api/check-user',
+        'https://pay.liesub.link/api/check-user',
         data: {
           'user_id': isNumeric ? rawUser : '',
           'username': isNumeric ? '' : rawUser,
@@ -338,7 +338,7 @@ class _LiePaymentSheetState extends ConsumerState<_LiePaymentSheet> {
 
     try {
       final response = await _dio.post(
-        'https://pay.lie2srvv.com/api/create-order',
+        'https://pay.liesub.link/api/create-order',
         data: {
           'plan_id': _selectedPlanId,
           'username': rawUser,
@@ -410,7 +410,7 @@ class _LiePaymentSheetState extends ConsumerState<_LiePaymentSheet> {
 
       try {
         final resp = await _dio.get(
-          'https://pay.lie2srvv.com/api/check-order',
+          'https://pay.liesub.link/api/check-order',
           queryParameters: {
             'order_id': targetOrderId,
             if (targetSecret.isNotEmpty) 'client_secret': targetSecret,

@@ -275,21 +275,50 @@ SetupParams setupParams(Ref ref) {
 @riverpod
 SharedState sharedState(Ref ref) {
   ref.watch(loadedLocaleProvider);
-  final currentProfileName = ref.watch(
-    currentProfileProvider.select((state) => state?.label ?? ''),
-  );
+  final currentProfile = ref.watch(currentProfileProvider);
+  final currentProfileName = currentProfile?.label ?? '';
+  final selectedMap = ref.watch(selectedMapProvider);
   final appSetting = ref.watch(
     appSettingProvider.select(
       (state) => (
         onlyStatisticsProxy: state.onlyStatisticsProxy,
         showStopAction: state.showNotificationStopAction,
+        notificationCard: state.notificationCard,
+        liveNotification: state.liveNotification,
+        liveNotificationType: state.liveNotificationType,
+        liveNotificationCustomText: state.liveNotificationCustomText,
       ),
     ),
   );
+  final groups = ref.watch(groupsProvider);
+  final currentServerName = resolveConnectedServerName(
+    groups: groups,
+    selectedMap: selectedMap,
+  );
+  final delayMap = ref.watch(delayDataSourceProvider);
+  final testUrl = ref.watch(
+    patchClashConfigProvider.select((state) => state.testUrl),
+  );
+  final currentServerPing = currentServerName.isEmpty
+      ? 0
+      : computeProxyDelayState(
+          proxyName: currentServerName,
+          testUrl: testUrl,
+          groups: groups,
+          selectedMap: selectedMap,
+          delayMap: delayMap,
+        ).delay;
   return SharedState(
     currentProfileName: currentProfileName,
     onlyStatisticsProxy: appSetting.onlyStatisticsProxy,
     showStopAction: appSetting.showStopAction,
+    notificationCard: appSetting.notificationCard,
+    liveNotification: appSetting.liveNotification,
+    liveNotificationType: appSetting.liveNotificationType,
+    liveNotificationCustomText: appSetting.liveNotificationCustomText,
+    currentServerName: currentServerName,
+    currentServerPing: currentServerPing,
+    streakCount: StreakManager.instance.streakNotifier.value.count,
     stopText: currentAppLocalizations.stop,
     stopTip: currentAppLocalizations.stopVpn,
     startTip: currentAppLocalizations.startVpn,

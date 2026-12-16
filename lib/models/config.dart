@@ -218,6 +218,10 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default(defaultUserAgents)
     @JsonKey(readValue: _readUserAgents)
     List<String> userAgents,
+    @Default(true) bool notificationCard,
+    @Default(false) bool liveNotification,
+    @Default(0) int liveNotificationType,
+    @Default('') String liveNotificationCustomText,
     @Default(defaultFilters) List<Filter> filters,
     @Default(false) bool hideIp,
     @Default(false) bool editorLineWrap,

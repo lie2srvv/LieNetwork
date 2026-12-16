@@ -69,6 +69,11 @@ _AppSettingProps _$AppSettingPropsFromJson(
           ?.map((e) => e as String)
           .toList() ??
       defaultUserAgents,
+  notificationCard: json['notificationCard'] as bool? ?? true,
+  liveNotification: json['liveNotification'] as bool? ?? false,
+  liveNotificationType: (json['liveNotificationType'] as num?)?.toInt() ?? 0,
+  liveNotificationCustomText:
+      json['liveNotificationCustomText'] as String? ?? '',
   filters:
       (json['filters'] as List<dynamic>?)
           ?.map((e) => Filter.fromJson(e as Map<String, dynamic>))
@@ -144,6 +149,10 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'monochromeTrayIcon': instance.monochromeTrayIcon,
       'checkCertificate': instance.checkCertificate,
       'userAgents': instance.userAgents,
+      'notificationCard': instance.notificationCard,
+      'liveNotification': instance.liveNotification,
+      'liveNotificationType': instance.liveNotificationType,
+      'liveNotificationCustomText': instance.liveNotificationCustomText,
       'filters': instance.filters,
       'hideIp': instance.hideIp,
       'editorLineWrap': instance.editorLineWrap,
@@ -190,8 +199,6 @@ const _$UsagePeriodEnumMap = {
 const _$DashboardWidgetEnumMap = {
   DashboardWidget.currentOutbound: 'currentOutbound',
   DashboardWidget.networkSpeed: 'networkSpeed',
-  DashboardWidget.subscriptionStatus: 'subscriptionStatus',
-  DashboardWidget.serverStatus: 'serverStatus',
   DashboardWidget.outboundMode: 'outboundMode',
   DashboardWidget.vpnButton: 'vpnButton',
   DashboardWidget.networkTakeover: 'networkTakeover',
@@ -202,6 +209,8 @@ const _$DashboardWidgetEnumMap = {
   DashboardWidget.intranetIp: 'intranetIp',
   DashboardWidget.memoryInfo: 'memoryInfo',
   DashboardWidget.usageToday: 'usageToday',
+  DashboardWidget.subscriptionStatus: 'subscriptionStatus',
+  DashboardWidget.serverStatus: 'serverStatus',
 };
 
 _RequestsViewProps _$RequestsViewPropsFromJson(Map<String, dynamic> json) =>

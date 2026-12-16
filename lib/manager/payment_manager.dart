@@ -41,7 +41,7 @@ class LiePaymentManager {
       );
 
       final resp = await dio.get(
-        'https://pay.lie2srvv.com/api/check-order',
+        'https://pay.liesub.link/api/check-order',
         queryParameters: {
           'order_id': orderId,
           if (clientSecret.isNotEmpty) 'client_secret': clientSecret,

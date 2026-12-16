@@ -56,7 +56,7 @@ class _LieBotVerificationDialogState extends State<_LieBotVerificationDialog> {
       final clean = widget.username.trim().replaceAll('@', '');
       final isNumeric = RegExp(r'^\d+$').hasMatch(clean);
       final resp = await _dio.post(
-        'https://pay.lie2srvv.com/api/check-user',
+        'https://pay.liesub.link/api/check-user',
         data: {
           'user_id': isNumeric ? clean : '',
           'username': isNumeric ? '' : clean,
