@@ -75,7 +75,7 @@ jobs:
           flutter pub get
 
       - name: Build Windows package
-        run: dart tool/package.dart windows --env stable --tag v1.4.0 --targets exe,zip --arch amd64 -v
+        run: dart tool/package.dart windows --env stable --tag v1.4.1 --targets exe,zip --arch amd64 -v
 
       - name: Prepare LieNetwork updater name
         shell: bash

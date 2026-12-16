@@ -79,6 +79,7 @@ class ApplicationState extends ConsumerState<Application> {
     });
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       if (globalState.navigatorKey.currentContext != null) {
+        unawaited(StreakManager.instance.init());
         await bootstrap.attach();
       } else {
         exit(0);
@@ -89,7 +90,6 @@ class ApplicationState extends ConsumerState<Application> {
           ref.read(currentProfileProvider),
         ),
       );
-      unawaited(StreakManager.instance.init());
       unawaited(LiePaymentManager.checkPendingPayment(ref));
       unawaited(AppUpdateManager.autoCheckUpdate(ref));
       _initLink();

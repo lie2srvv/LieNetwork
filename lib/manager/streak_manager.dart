@@ -101,8 +101,13 @@ class StreakState {
     }
 
     final isActiveToday = lastActiveDateMsk == todayMsk;
-    // Streak is restorable if it was broken (count > 0 or previously active, but not active today and not yesterday)
-    final canRestore = !isActiveToday && restoresUsed < 3 && count > 0;
+    final yesterday = _previousDate(todayMsk);
+    final isBroken =
+        lastActiveDateMsk.isNotEmpty &&
+        !isActiveToday &&
+        lastActiveDateMsk != yesterday;
+    // Streak is restorable only after a missed day, not on the next day.
+    final canRestore = isBroken && restoresUsed < 3 && count > 0;
 
     return StreakState(
       count: count,
@@ -128,6 +133,18 @@ class StreakState {
   );
 }
 
+String _previousDate(String date) {
+  final parts = date.split('-');
+  if (parts.length != 3) return '';
+  final parsed = DateTime.tryParse(date);
+  if (parsed == null) return '';
+  final previous = parsed.subtract(const Duration(days: 1));
+  final y = previous.year.toString().padLeft(4, '0');
+  final m = previous.month.toString().padLeft(2, '0');
+  final d = previous.day.toString().padLeft(2, '0');
+  return '$y-$m-$d';
+}
+
 /// Global manager for Streak calculation, tamper-evident storage, and MSK synchronization.
 class StreakManager {
   static StreakManager? _instance;
@@ -139,7 +156,7 @@ class StreakManager {
   final ValueNotifier<int?> pendingMilestoneNotifier = ValueNotifier(null);
 
   Duration _networkTimeOffset = Duration.zero;
-  bool _isInitialized = false;
+  Future<void>? _initFuture;
   Timer? _midnightCheckTimer;
   Timer? _reminderTimer;
   String _deviceSalt = '';
@@ -169,10 +186,9 @@ class StreakManager {
   }
 
   /// Initialize manager, sync time, load and verify streak data.
-  Future<void> init() async {
-    if (_isInitialized) return;
-    _isInitialized = true;
+  Future<void> init() => _initFuture ??= _initialize();
 
+  Future<void> _initialize() async {
     await _initDeviceSalt();
     await _syncNetworkTime();
     await _loadStreakData();
@@ -230,50 +246,75 @@ class StreakManager {
     return hmac.convert(utf8.encode(payload)).toString();
   }
 
+  StreakState? _decodeStreakState(String raw, {required String today}) {
+    try {
+      final decodedJson =
+          json.decode(utf8.decode(base64.decode(raw))) as Map<String, dynamic>;
+      final signature = decodedJson['sig'] as String?;
+      final expectedSig = _computeSignature(decodedJson);
+      if (signature == null || signature != expectedSig) {
+        return null;
+      }
+      return StreakState.fromJson(decodedJson, todayMsk: today);
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Load and cryptographically verify data
   Future<void> _loadStreakData() async {
     try {
       final file = await _getStorageFile();
       final today = todayMskDateString;
-
-      if (!await file.exists()) {
-        final initial = StreakState.fromJson({}, todayMsk: today);
-        streakNotifier.value = initial;
-        await _saveStreakData(initial);
-        return;
+      String? raw;
+      if (await file.exists()) {
+        try {
+          raw = await file.readAsString();
+        } catch (_) {
+          raw = null;
+        }
       }
 
-      final raw = await file.readAsString();
-      final decodedJson =
-          json.decode(utf8.decode(base64.decode(raw))) as Map<String, dynamic>;
+      var loaded = raw == null ? null : _decodeStreakState(raw, today: today);
+      var shouldPersist = false;
+      if (loaded == null) {
+        try {
+          final sp = await preferences.sharedPreferences;
+          final backup = sp?.getString('lie_streak_backup');
+          if (backup != null && backup.isNotEmpty) {
+            loaded = _decodeStreakState(backup, today: today);
+            if (loaded != null) {
+              shouldPersist = true;
+            }
+          }
+        } catch (_) {
+          loaded = null;
+        }
+      }
 
-      final signature = decodedJson['sig'] as String?;
-      final expectedSig = _computeSignature(decodedJson);
-
-      if (signature == null || signature != expectedSig) {
-        // Tampered file detected: reset to zero
+      if (loaded == null) {
         final resetState = StreakState.fromJson({}, todayMsk: today);
         streakNotifier.value = resetState;
         await _saveStreakData(resetState);
         return;
       }
 
-      var loaded = StreakState.fromJson(decodedJson, todayMsk: today);
-
       // Check if streak was broken (missed yesterday)
       if (loaded.count > 0 && !loaded.isActiveToday) {
         final yesterday = yesterdayMskDateString;
-        if (loaded.lastActiveDateMsk != yesterday &&
-            loaded.lastActiveDateMsk != today) {
-          // Streak broke: keep count display for restoration prompt, or mark inactive
-          loaded = loaded.copyWith(
-            isActiveToday: false,
-            canRestore: loaded.restoresUsedThisMonth < 3,
-          );
-        }
+        final isBroken =
+            loaded.lastActiveDateMsk != yesterday &&
+            loaded.lastActiveDateMsk != today;
+        loaded = loaded.copyWith(
+          isActiveToday: false,
+          canRestore: isBroken && loaded.restoresUsedThisMonth < 3,
+        );
       }
 
       streakNotifier.value = loaded;
+      if (shouldPersist) {
+        await _saveStreakData(loaded);
+      }
       _checkMilestones(loaded);
     } catch (e) {
       final today = todayMskDateString;
@@ -299,6 +340,7 @@ class StreakManager {
 
   /// Triggered whenever VPN connects successfully (connected state with real traffic)
   Future<void> onSuccessfulConnection() async {
+    await init();
     await _syncNetworkTime();
     final today = todayMskDateString;
     final yesterday = yesterdayMskDateString;
@@ -334,6 +376,7 @@ class StreakManager {
 
   /// Manual restore (up to 3 times per calendar month)
   Future<bool> restoreStreak() async {
+    await init();
     final today = todayMskDateString;
     final current = streakNotifier.value;
 
