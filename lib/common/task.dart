@@ -465,7 +465,7 @@ void _applyDnsAndNtp(
       ? directDns.where((item) => item.toString() != systemDns).toList()
       : <dynamic>[];
   dnsMap['direct-nameserver'] = directList.isEmpty
-      ? const ['77.88.8.8', '1.1.1.1']
+      ? const ['114.114.114.114', '223.5.5.5', '9.9.9.9']
       : directList;
 }
 

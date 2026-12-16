@@ -173,14 +173,205 @@ void main() {
       });
     });
 
+    test('the baseline and defaults avoid Chinese resolvers', () {
+      expect(
+        baselineDns.nameserver,
+        contains('https://94.140.15.15/dns-query'),
+      );
+      expect(
+        baselineDns.nameserver.any(
+          (server) =>
+              server.contains('doh.pub') || server.contains('alidns.com'),
+        ),
+        isFalse,
+      );
+      expect(baselineDns.nameserver, [
+        'https://94.140.15.15/dns-query',
+        'https://dns.adguard-dns.com/dns-query',
+      ]);
+    });
+
+    test('old Chinese or LieNet DNS migrates to safe resolvers', () {
+      for (final json in [
+        <String, Object?>{
+          'nameserver': [
+            'https://doh.pub/dns-query',
+            'https://dns.alidns.com/dns-query',
+          ],
+          'default-nameserver': ['223.5.5.5'],
+          'proxy-server-nameserver': ['https://doh.pub/dns-query'],
+          'fallback': ['tls://8.8.4.4', 'tls://1.1.1.1'],
+        },
+        <String, Object?>{
+          'nameserver': [
+            '77.88.8.8',
+            '1.1.1.1',
+            'https://dns.google/dns-query',
+            'https://1.1.1.1/dns-query',
+          ],
+          'default-nameserver': ['77.88.8.8', '1.1.1.1', '8.8.8.8'],
+          'proxy-server-nameserver': ['77.88.8.8', '1.1.1.1'],
+          'fallback': ['tls://8.8.4.4', 'tls://1.1.1.1'],
+          'direct-nameserver': ['77.88.8.8', '1.1.1.1'],
+        },
+      ]) {
+        final dns = Dns.safeDnsFromJson(json);
+        expect(dns.nameserver, baselineDns.nameserver);
+        expect(dns.defaultNameserver, [
+          '114.114.114.114',
+          '223.5.5.5',
+          '9.9.9.9',
+        ]);
+        expect(dns.proxyServerNameserver, baselineDns.nameserver);
+        expect(dns.fallback, isEmpty);
+        expect(dns.directNameserver, [
+          '114.114.114.114',
+          '223.5.5.5',
+          '9.9.9.9',
+        ]);
+      }
+    });
+
+    test('a custom DNS without legacy resolvers is kept', () {
+      final dns = Dns.safeDnsFromJson({
+        'nameserver': ['https://192.0.2.53/dns-query'],
+        'default-nameserver': ['192.0.2.1'],
+        'fallback': ['192.0.2.2'],
+        'proxy-server-nameserver': ['192.0.2.3'],
+        'direct-nameserver': ['192.0.2.4'],
+      });
+      expect(dns.nameserver, ['https://192.0.2.53/dns-query']);
+      expect(dns.defaultNameserver, ['192.0.2.1']);
+      expect(dns.fallback, ['192.0.2.2']);
+      expect(dns.proxyServerNameserver, ['192.0.2.3']);
+      expect(dns.directNameserver, ['192.0.2.4']);
+    });
+
+    test('mixed legacy and custom DNS keeps the custom resolvers', () {
+      final mixed = Dns.safeDnsFromJson({
+        'nameserver': [
+          'https://doh.pub/dns-query',
+          'https://dns.example/dns-query#Proxy 2',
+        ],
+        'default-nameserver': ['77.88.8.8', '192.0.2.1'],
+        'proxy-server-nameserver': ['192.0.2.3'],
+        'fallback': ['tls://8.8.4.4', '192.0.2.4'],
+        'direct-nameserver': ['77.88.8.8', '192.0.2.5'],
+      });
+      expect(mixed.nameserver, [
+        'https://dns.example/dns-query#Proxy 2',
+        ...baselineDns.nameserver,
+      ]);
+      expect(mixed.defaultNameserver, [
+        '192.0.2.1',
+        '114.114.114.114',
+        '223.5.5.5',
+        '9.9.9.9',
+      ]);
+      expect(mixed.proxyServerNameserver, ['192.0.2.3']);
+      expect(mixed.fallback, ['192.0.2.4']);
+      expect(mixed.directNameserver, [
+        '192.0.2.5',
+        ...['114.114.114.114', '223.5.5.5', '9.9.9.9'],
+      ]);
+    });
+
+    test('core default nameserver with legacy fields still migrates', () {
+      final dns = Dns.safeDnsFromJson({
+        'nameserver': ['https://doh.pub/dns-query', 'tls://223.5.5.5:853'],
+        'fallback': ['tls://8.8.4.4'],
+        'direct-nameserver': ['77.88.8.8'],
+      });
+      expect(dns.nameserver, baselineDns.nameserver);
+      expect(dns.fallback, isEmpty);
+      expect(dns.directNameserver, ['114.114.114.114', '223.5.5.5', '9.9.9.9']);
+    });
+
+    test('custom ports and legacy AliDNS DoT are classified precisely', () {
+      final custom = Dns.safeDnsFromJson({
+        'nameserver': ['https://1.1.1.1:8443/dns-query', 'udp://8.8.8.8:5353'],
+      });
+      expect(custom.nameserver, [
+        'https://1.1.1.1:8443/dns-query',
+        'udp://8.8.8.8:5353',
+      ]);
+
+      final alidns = Dns.safeDnsFromJson({
+        'nameserver': ['tls://223.5.5.5', 'https://223.5.5.5/dns-query'],
+      });
+      expect(alidns.nameserver, baselineDns.nameserver);
+
+      final legacyV4 = Dns.safeDnsFromJson({
+        'nameserver': ['https://1.0.0.1/dns-query', '8.8.8.8'],
+      });
+      expect(legacyV4.nameserver, baselineDns.nameserver);
+
+      final mixedPort = Dns.safeDnsFromJson({
+        'nameserver': [
+          'https://1.1.1.1:8443/dns-query',
+          'https://doh.pub/dns-query',
+        ],
+      });
+      expect(mixedPort.nameserver, [
+        'https://1.1.1.1:8443/dns-query',
+        ...baselineDns.nameserver,
+      ]);
+
+      final mixedBootstrap = Dns.safeDnsFromJson({
+        'nameserver': ['https://doh.pub/dns-query'],
+        'default-nameserver': ['8.8.8.8', '77.88.8.8', '192.0.2.1'],
+      });
+      expect(mixedBootstrap.defaultNameserver, [
+        '8.8.8.8',
+        '192.0.2.1',
+        '114.114.114.114',
+        '223.5.5.5',
+        '9.9.9.9',
+      ]);
+    });
+
+    test('proxy-suffixed and default DNS are kept unchanged', () {
+      final custom = Dns.safeDnsFromJson({
+        'nameserver': [
+          'https://dns.example/dns-query#Renamed',
+          'tls://1.1.1.1#Proxy 2',
+        ],
+      });
+      expect(custom.nameserver, [
+        'https://dns.example/dns-query#Renamed',
+        'tls://1.1.1.1#Proxy 2',
+      ]);
+      expect(custom.defaultNameserver, defaultDns.defaultNameserver);
+
+      final proxied = Dns.safeDnsFromJson({
+        'nameserver': ['1.1.1.1#Proxy 1'],
+      });
+      expect(proxied.nameserver, ['1.1.1.1#Proxy 1']);
+
+      final defaults = Dns.safeDnsFromJson(defaultDns.toJson());
+      expect(defaults, defaultDns);
+    });
+
     test('a config saved before the key set keeps the keys it overrode', () {
       final json = const PatchClashConfig().toJson()
         ..remove('dns-override-keys');
-      final keys = _decode(json).dnsOverrideKeys;
+      final config = _decode(json);
 
-      expect(keys, hasLength(20));
-      expect(keys, contains(DnsOverrideKey.fallbackFilterDomain));
-      expect(keys, isNot(contains(DnsOverrideKey.directNameserver)));
+      expect(config.dnsOverrideKeys, hasLength(20));
+      expect(
+        config.dnsOverrideKeys,
+        contains(DnsOverrideKey.fallbackFilterDomain),
+      );
+      expect(
+        config.dnsOverrideKeys,
+        isNot(contains(DnsOverrideKey.directNameserver)),
+      );
+      expect(config.dns.nameserver, baselineDns.nameserver);
+      expect(config.dns.defaultNameserver, [
+        '114.114.114.114',
+        '223.5.5.5',
+        '9.9.9.9',
+      ]);
     });
 
     test('a saved empty key set wins over edited values', () {

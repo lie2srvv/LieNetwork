@@ -85,10 +85,23 @@ void main() {
         'nameserver': ['1.1.1.1'],
         'ipv6': true,
         'fallback-filter': {'geoip': true},
-        'direct-nameserver': ['77.88.8.8', '1.1.1.1'],
+        'direct-nameserver': ['114.114.114.114', '223.5.5.5', '9.9.9.9'],
       });
     },
   );
+
+  test('a profile without DNS receives the safe baseline resolvers', () async {
+    final dns = await _dnsOf(rawConfig: {}, dns: const Dns(), keys: const {});
+
+    expect(dns['enable'], true);
+    expect(dns['enhanced-mode'], 'fake-ip');
+    expect(dns['nameserver'], baselineDns.nameserver);
+    expect(dns['direct-nameserver'], [
+      '114.114.114.114',
+      '223.5.5.5',
+      '9.9.9.9',
+    ]);
+  });
 
   test('an app entry emptied over a subscription clears its value', () async {
     final dns = await _dnsOf(

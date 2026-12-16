@@ -12,6 +12,81 @@ part 'generated/clash_config.g.dart';
 
 const defaultClashConfig = PatchClashConfig();
 
+// Resolvers that work from LieNetwork's target region: AdGuard DoH answers
+// over a direct IP, while the hostname is kept as a second endpoint. Plain
+// bootstrap and DIRECT addresses stay reachable where Chinese DoH/DoT fail.
+const _safeDnsNameserver = [
+  'https://94.140.15.15/dns-query',
+  'https://dns.adguard-dns.com/dns-query',
+];
+const _safeDnsDefaultNameserver = ['114.114.114.114', '223.5.5.5', '9.9.9.9'];
+const _safeDnsDirectNameserver = ['114.114.114.114', '223.5.5.5', '9.9.9.9'];
+
+const _knownOldDnsHosts = {
+  'doh.pub',
+  'dns.alidns.com',
+  'dns.google',
+  '114.114.114.114',
+  '223.5.5.5',
+  '77.88.8.8',
+  '1.1.1.1',
+  '1.0.0.1',
+  '8.8.8.8',
+  '8.8.4.4',
+};
+
+({String scheme, String host, bool standardPort})? _dnsEndpoint(String raw) {
+  final server = raw.trim().toLowerCase();
+  if (server.isEmpty || server.contains('#')) return null;
+  final uri = Uri.tryParse(server.contains('://') ? server : 'udp://$server');
+  if (uri == null || uri.host.isEmpty) return null;
+  final port = uri.hasPort
+      ? uri.port
+      : switch (uri.scheme) {
+          'https' => 443,
+          'tls' || 'quic' => 853,
+          _ => 53,
+        };
+  final standardPort = switch (uri.scheme) {
+    'https' => port == 443,
+    'tls' || 'quic' => port == 853,
+    'udp' || 'tcp' => port == 53,
+    _ => false,
+  };
+  return (scheme: uri.scheme, host: uri.host, standardPort: standardPort);
+}
+
+bool _isKnownOldDnsServer(String raw) {
+  final endpoint = _dnsEndpoint(raw);
+  return endpoint != null &&
+      endpoint.standardPort &&
+      _knownOldDnsHosts.contains(endpoint.host);
+}
+
+/// Old DoH/DoT endpoints that fail or answer with poisoned records here.
+bool _isLegacyDnsServer(String raw, {bool bootstrap = false}) {
+  final endpoint = _dnsEndpoint(raw);
+  if (endpoint == null || !endpoint.standardPort) return false;
+  if (const {
+    'doh.pub',
+    'dns.alidns.com',
+    'dns.google',
+  }.contains(endpoint.host)) {
+    return true;
+  }
+  if (endpoint.host == '223.5.5.5') {
+    return endpoint.scheme == 'tls' ||
+        endpoint.scheme == 'quic' ||
+        endpoint.scheme == 'https';
+  }
+  const legacyIps = {'1.1.1.1', '1.0.0.1', '8.8.8.8', '8.8.4.4', '77.88.8.8'};
+  // 8.8.8.8 and 1.0.0.1 stay in the core's fresh default-nameserver list.
+  if (bootstrap && (endpoint.host == '8.8.8.8' || endpoint.host == '1.0.0.1')) {
+    return false;
+  }
+  return legacyIps.contains(endpoint.host);
+}
+
 const defaultTun = Tun();
 const defaultDns = Dns();
 const defaultNtp = Ntp();
@@ -29,7 +104,7 @@ const baselineDnsOverrideKeys = {
 const baselineDns = Dns(
   enable: true,
   enhancedMode: DnsMode.fakeIp,
-  nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'],
+  nameserver: _safeDnsNameserver,
 );
 const defaultGeoXUrl = {
   GeoResource.MMDB:
@@ -1638,7 +1713,83 @@ abstract class Dns with _$Dns {
   factory Dns.fromJson(Map<String, Object?> json) => _$DnsFromJson(json);
 
   factory Dns.safeDnsFromJson(Map<String, Object?> json) {
-    return decodeSalvaging('dns config', json, Dns.fromJson);
+    final parsed = decodeSalvaging('dns config', json, Dns.fromJson);
+    if (parsed == defaultDns) return parsed;
+
+    bool legacy(String server) => _isLegacyDnsServer(server);
+    bool bootstrapLegacy(String server) =>
+        _isLegacyDnsServer(server, bootstrap: true);
+    bool anyLegacy(List<String> servers, [bool Function(String)? test]) =>
+        servers.any(test ?? legacy);
+    bool allKnownOld(List<String> servers) =>
+        servers.isNotEmpty && servers.every(_isKnownOldDnsServer);
+    List<String> replaceLegacy(
+      List<String> servers,
+      List<String> safe, [
+      bool Function(String)? isLegacy,
+    ]) {
+      final drop = isLegacy ?? legacy;
+      final result = [
+        for (final server in servers)
+          if (!drop(server)) server,
+      ];
+      for (final server in safe) {
+        if (!result.contains(server)) result.add(server);
+      }
+      return result;
+    }
+
+    final nameserverLegacy = anyLegacy(parsed.nameserver);
+    final defaultLegacy =
+        anyLegacy(parsed.defaultNameserver, bootstrapLegacy) ||
+        (nameserverLegacy &&
+            (parsed.defaultNameserver.isEmpty ||
+                parsed.defaultNameserver.every(_isKnownOldDnsServer)));
+    final proxyLegacy = anyLegacy(parsed.proxyServerNameserver);
+    final fallbackLegacy = anyLegacy(parsed.fallback);
+    final directLegacy =
+        anyLegacy(parsed.directNameserver) ||
+        (nameserverLegacy && parsed.directNameserver.isEmpty);
+    if (!nameserverLegacy &&
+        !defaultLegacy &&
+        !proxyLegacy &&
+        !fallbackLegacy &&
+        !directLegacy) {
+      return parsed;
+    }
+
+    return parsed.copyWith(
+      nameserver: !nameserverLegacy
+          ? parsed.nameserver
+          : allKnownOld(parsed.nameserver)
+          ? _safeDnsNameserver
+          : replaceLegacy(parsed.nameserver, _safeDnsNameserver),
+      defaultNameserver: !defaultLegacy
+          ? parsed.defaultNameserver
+          : allKnownOld(parsed.defaultNameserver)
+          ? _safeDnsDefaultNameserver
+          : replaceLegacy(
+              parsed.defaultNameserver,
+              _safeDnsDefaultNameserver,
+              bootstrapLegacy,
+            ),
+      proxyServerNameserver: !proxyLegacy
+          ? parsed.proxyServerNameserver
+          : allKnownOld(parsed.proxyServerNameserver)
+          ? _safeDnsNameserver
+          : replaceLegacy(parsed.proxyServerNameserver, _safeDnsNameserver),
+      fallback: !fallbackLegacy
+          ? parsed.fallback
+          : [
+              for (final server in parsed.fallback)
+                if (!legacy(server)) server,
+            ],
+      directNameserver: !directLegacy
+          ? parsed.directNameserver
+          : allKnownOld(parsed.directNameserver)
+          ? _safeDnsDirectNameserver
+          : replaceLegacy(parsed.directNameserver, _safeDnsDirectNameserver),
+    );
   }
 }
 
@@ -1678,8 +1829,23 @@ Map<String, Object?> _withLegacyDnsOverrideKeys(Map<String, Object?> json) {
   if (json.containsKey(_dnsOverrideKeysJsonKey) || !json.containsKey('dns')) {
     return json;
   }
+  var dns = json['dns'];
+  if (dns is Map) {
+    final parsed = Dns.safeDnsFromJson(Map<String, Object?>.from(dns));
+    if (parsed == defaultDns) {
+      dns = const Dns(
+        enable: true,
+        enhancedMode: DnsMode.fakeIp,
+        nameserver: _safeDnsNameserver,
+        defaultNameserver: _safeDnsDefaultNameserver,
+        proxyServerNameserver: _safeDnsNameserver,
+        directNameserver: _safeDnsDirectNameserver,
+      ).toJson();
+    }
+  }
   return {
     ...json,
+    'dns': dns,
     _dnsOverrideKeysJsonKey: [
       for (final key in _legacyDnsOverrideKeys) key.path,
     ],
