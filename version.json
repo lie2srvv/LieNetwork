@@ -1,25 +1,25 @@
 {
-  "version": "1.4.0",
-  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.apk",
-  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.exe",
-  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.AppImage",
-  "releaseNotes": "LieNetwork 1.4.0:\n• «Царь Доната» показывается один раз сверху карточки\n• В настройках LieNetwork возвращены Live-уведомления из 1.3.3\n• Исправлено продление подписки и оплата через pay.liesub.link\n• Обновление до FlClash 0.9.6 для Android, Windows и Linux",
+  "version": "1.4.1",
+  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.apk",
+  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.exe",
+  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.AppImage",
+  "releaseNotes": "LieNetwork 1.4.1:\n• Фикс UI/UX",
   "android": {
-    "version": "1.4.0",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.apk",
-    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.apk",
-    "releaseNotes": "LieNetwork 1.4.0 для Android:\n• «Царь Доната» показывается один раз сверху карточки\n• В настройках LieNetwork возвращены Live-уведомления из 1.3.3\n• Исправлено продление подписки и оплата через pay.liesub.link\n• Возвращена иконка Quick Settings, обновлены данные сервера, пинга и стрика\n• Ставится поверх 1.3.x с сохранением профиля и настроек"
+    "version": "1.4.1",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.apk",
+    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.apk",
+    "releaseNotes": "LieNetwork 1.4.1 для Android:\n• Фикс UI/UX"
   },
   "windows": {
-    "version": "1.4.0",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.exe",
-    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.exe",
-    "releaseNotes": "LieNetwork 1.4.0 для Windows:\n• «Царь Доната» показывается один раз сверху карточки\n• Исправлено продление подписки и оплата через pay.liesub.link\n• Обновление до FlClash 0.9.6 с сохранением профиля и настроек"
+    "version": "1.4.1",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.exe",
+    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.exe",
+    "releaseNotes": "LieNetwork 1.4.1 для Windows:\n• Фикс UI/UX"
   },
   "linux": {
-    "version": "1.4.0",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.AppImage",
-    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.0/LieNetwork.AppImage",
-    "releaseNotes": "LieNetwork 1.4.0 для Linux:\n• «Царь Доната» показывается один раз сверху карточки\n• Исправлено продление подписки и оплата через pay.liesub.link\n• Обновление до FlClash 0.9.6 с сохранением профиля и настроек"
+    "version": "1.4.1",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.AppImage",
+    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.1/LieNetwork.AppImage",
+    "releaseNotes": "LieNetwork 1.4.1 для Linux:\n• Фикс UI/UX"
   }
 }
