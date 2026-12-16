@@ -156,6 +156,19 @@ class SharedStateTest {
     }
 
     @Test
+    fun `notification fields default on for an older payload`() {
+        val state = gson.fromJson("{}", SharedState::class.java)
+
+        assertEquals(true, state.notificationCard)
+        assertEquals(false, state.liveNotification)
+        assertEquals(0, state.liveNotificationType)
+        assertEquals("", state.liveNotificationCustomText)
+        assertEquals("", state.currentServerName)
+        assertEquals(0, state.currentServerPing)
+        assertEquals(0, state.streakCount)
+    }
+
+    @Test
     fun `a null json document decodes to null so the caller can fall back`() {
         assertNull(gson.fromJson("null", SharedState::class.java))
         assertNull(gson.fromJson(null as String?, SharedState::class.java))

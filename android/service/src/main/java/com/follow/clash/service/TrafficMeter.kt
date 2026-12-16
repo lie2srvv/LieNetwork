@@ -14,9 +14,29 @@ import java.util.concurrent.atomic.AtomicReference
 
 private const val REOPEN_DELAY_MILLIS = 1_000L
 
-internal val idleSpeedText = Traffic(up = 0, down = 0).speedText
+internal val idleTraffic = Traffic(up = 0, down = 0)
+internal val idleSpeedText = idleTraffic.speedText
 
 private class WatchLost : Exception()
+
+internal fun trafficRates(
+    onlyStatisticsProxy: Boolean,
+    watchTraffic: (Boolean, () -> Unit, (Long, Long) -> Unit) -> AutoCloseable = Core::watchTraffic,
+): Flow<Traffic> =
+    callbackFlow {
+        val shown = AtomicReference<Traffic?>(null)
+        val watch = watchTraffic(onlyStatisticsProxy, { close(WatchLost()) }) { up, down ->
+            val traffic = Traffic(up, down)
+            if (shown.getAndSet(traffic) != traffic) trySend(traffic)
+        }
+        awaitClose { watch.close() }
+    }.retryWhen { error, _ ->
+        if (error !is WatchLost) GlobalState.log("Unable to read traffic: $error")
+        delay(REOPEN_DELAY_MILLIS)
+        true
+    }.onStart {
+        emit(idleTraffic)
+    }
 
 /** Emits only when the text changes; the Core sends only changed samples, so an idle tunnel wakes neither side. */
 internal fun speedTexts(

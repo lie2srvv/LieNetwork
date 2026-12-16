@@ -29,6 +29,7 @@
     <uses-permission android:name="com.android.permission.GET_INSTALLED_APPS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
@@ -76,8 +77,35 @@
                 <data android:scheme="clash" />
                 <data android:scheme="clashmeta" />
                 <data android:scheme="flclash" />
+                <data android:scheme="lienet" />
 
                 <data android:host="install-config" />
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="*.lie2srvv.com" />
+                <data android:host="vpn.lie2srvv.com" />
+                <data android:host="lie2srvv.com" />
+                <data android:host="*.liesub.link" />
+                <data android:host="connect.liesub.link" />
+                <data android:host="liesub.link" />
+                <data android:pathPrefix="/sub" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http" />
+                <data android:host="*.lie2srvv.com" />
+                <data android:host="vpn.lie2srvv.com" />
+                <data android:host="lie2srvv.com" />
+                <data android:host="*.liesub.link" />
+                <data android:host="connect.liesub.link" />
+                <data android:host="liesub.link" />
+                <data android:pathPrefix="/sub" />
             </intent-filter>
         </activity>
 
@@ -113,6 +141,19 @@
                 android:name="android.service.quicksettings.TOGGLEABLE_TILE"
                 android:value="true" />
         </service>
+
+        <!-- LieNet 1x1 Minimalist Toggle Widget -->
+        <receiver
+            android:name=".LieNetToggleWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_toggle_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_toggle_icon_info" />
+        </receiver>
 
         <receiver
             android:name=".ServiceBroadcastReceiver"

@@ -33,6 +33,8 @@ export 'network.dart';
 export 'num.dart';
 export 'package.dart';
 export 'path.dart';
+export 'subscription_reminder.dart';
+export 'subscription.dart';
 export 'picker.dart';
 export 'preferences.dart';
 export 'print.dart';

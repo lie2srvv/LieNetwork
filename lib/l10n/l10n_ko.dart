@@ -412,10 +412,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
+      '휴대폰에서 링크를 받으려면 LieNetwork가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
 
   @override
-  String get sendFromPhonePageTitle => 'FlClash로 링크 보내기';
+  String get sendFromPhonePageTitle => 'LieNetwork로 링크 보내기';
 
   @override
   String get sendFromPhonePageHint => '구독 링크 또는 프록시 공유 링크';
@@ -430,7 +430,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '휴대폰에서 받은 링크를 가져올까요?';
 
   @override
-  String get shareQrcodeTip => '다른 기기의 FlClash로 스캔하면 이 프로필을 가져올 수 있습니다.';
+  String get shareQrcodeTip => '다른 기기의 LieNetwork로 스캔하면 이 프로필을 가져올 수 있습니다.';
 
   @override
   String get qrcodeTooLongTip => '이 링크는 너무 길어 QR 코드로 만들 수 없습니다. 링크 복사를 사용하세요.';
@@ -1333,7 +1333,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'FlClash(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
+      'LieNetwork(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
 
   @override
   String get disclaimerSoftwareTitle => '소프트웨어의 성격';
@@ -2476,7 +2476,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. FlClash를 다시 설치하여 복구하세요.';
+      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. LieNetwork를 다시 설치하여 복구하세요.';
 
   @override
   String get helperInsecureDirTip =>
@@ -2490,12 +2490,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 FlClash를 허용하거나 정책을 끈 후 다시 시도하세요.';
+    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 LieNetwork를 허용하거나 정책을 끈 후 다시 시도하세요.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 FlClash를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
+      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 LieNetwork를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
 
   @override
   String get hideFromList => '목록에서 숨기기';
@@ -3321,7 +3321,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
+      'LieNetwork를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
 
   @override
   String get errorDetails => '오류 세부 정보';
@@ -4140,7 +4140,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '켜면 FlClash가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
+      '켜면 LieNetwork가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
 
   @override
   String get generateCertificate => '인증서 생성';
@@ -4150,7 +4150,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '새 인증서가 현재 인증서를 대체하며, FlClash는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
+      '새 인증서가 현재 인증서를 대체하며, LieNetwork는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
 
   @override
   String get exportCertificate => '인증서 내보내기';
@@ -4232,7 +4232,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"FlClash MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
+      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"LieNetwork MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4258,7 +4258,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'FlClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
+    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 LieNetwork의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'LieNetwork MITM CA\' 모듈을 제거하고 다시 시작하세요.';
   }
 
   @override
@@ -4284,14 +4284,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '인증서는 루트 모듈 \'FlClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
+      '인증서는 루트 모듈 \'LieNetwork MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 LieNetwork의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
 
   @override
   String get mitmDecryptHost => '이 호스트 복호화';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '$host을(를) 호스트 이름 목록에 추가할까요? FlClash가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
+    return '$host을(를) 호스트 이름 목록에 추가할까요? LieNetwork가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
   }
 
   @override
@@ -4438,22 +4438,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      '이 규칙에는 FlClash가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
+      '이 규칙에는 LieNetwork가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
 
   @override
   String get mitmSkipRequirement => '이 기기는 이 줄의 사용 조건을 충족하지 않습니다';
 
   @override
-  String get mitmSkipManagedCa => 'CA 인증서는 FlClash가 관리하며 모듈이 변경할 수 없습니다';
+  String get mitmSkipManagedCa => 'CA 인증서는 LieNetwork가 관리하며 모듈이 변경할 수 없습니다';
 
   @override
   String get mitmSkipProxies => '모듈은 프록시와 프록시 그룹을 변경할 수 없습니다';
 
   @override
-  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, FlClash에는 대응하는 항목이 없습니다';
+  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, LieNetwork에는 대응하는 항목이 없습니다';
 
   @override
-  String get mitmSkipReflect => 'FlClash는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
+  String get mitmSkipReflect => 'LieNetwork는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
 
   @override
   String get mitmSkipSkipVerifyAll => '모든 호스트에 대해 인증서 검증을 끌 수는 없습니다';
@@ -4656,7 +4656,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateNotVerified => '다운로드한 업데이트를 확인할 수 없습니다.';
 
   @override
-  String get updateRestartTip => '업데이트를 설치하기 위해 FlClash가 종료되며, 완료되면 다시 열립니다.';
+  String get updateRestartTip =>
+      '업데이트를 설치하기 위해 LieNetwork가 종료되며, 완료되면 다시 열립니다.';
 
   @override
   String get updateDownloadFailed => '업데이트를 다운로드할 수 없습니다.';
@@ -4921,7 +4922,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tailnetNewLink => '새 링크 받기';
 
   @override
-  String get tailnetStartHint => 'FlClash 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
+  String get tailnetStartHint => 'LieNetwork 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
 
   @override
   String get tailnetRetryHint => '다시 시도하면 재연결 없이 Tailscale 상태만 다시 확인합니다.';
@@ -5053,7 +5054,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 FlClash를 거치지 않습니다.';
+      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 LieNetwork를 거치지 않습니다.';
 
   @override
   String get deviceName => '기기 이름';
@@ -5177,4 +5178,1009 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subExpiredNotice =>
+      'Your subscription has expired. If you have already renewed, please update your subscription.';
+
+  @override
+  String get matchTargetTitle => 'Match target';
+
+  @override
+  String get batteryOptimizationStatusTip =>
+      'Due to system limitations, the battery optimization status cannot be read correctly while running';
+
+  @override
+  String get personalAccount => 'Personal Account';
+
+  @override
+  String get tsarOfDonations => '도네이션의 제왕';
+
+  @override
+  String get addressHelp => 'WebDAV server address';
+
+  @override
+  String get proxyGroupNameEmpty => 'Proxy group name cannot be empty';
+
+  @override
+  String get statusMonitors => '// MONITORS';
+
+  @override
+  String get appendSystemDnsTip =>
+      'Force-append the system DNS to the configuration';
+
+  @override
+  String get scanQrCode => 'Scan QR Code';
+
+  @override
+  String get connectionsDesc => 'View current connection data';
+
+  @override
+  String get notificationCard => '브랜드 카드';
+
+  @override
+  String get liveNotificationTypeCustom => '사용자 정의 텍스트';
+
+  @override
+  String get notLieNetSubscription => 'This is not a LieNetwork subscription';
+
+  @override
+  String get renew => '갱신';
+
+  @override
+  String get changeSubscription => 'Change subscription';
+
+  @override
+  String get advancedConfigDesc => 'Provides diverse configuration options';
+
+  @override
+  String get statusUpdated => 'Updated';
+
+  @override
+  String get overrideMode => 'Override mode';
+
+  @override
+  String get networkDetection => 'Pub. IP';
+
+  @override
+  String get fidelityScheme => 'Fidelity';
+
+  @override
+  String get ruleApp => 'App';
+
+  @override
+  String get crashlytics => 'Crash analytics';
+
+  @override
+  String get noAddedRulesYet =>
+      'No rules added yet. Add a domain or app above.';
+
+  @override
+  String get proxyGroupDetectedAbnormal =>
+      'The current proxy group is abnormal';
+
+  @override
+  String get checkUpdates => 'Check for updates';
+
+  @override
+  String get routeModeConfig => 'Use config';
+
+  @override
+  String get ruleSelectAppTooltip => 'Select app or process';
+
+  @override
+  String get hotkeyManagementDesc => 'Control the app with the keyboard';
+
+  @override
+  String get statusAllSystemsOperational => 'All systems operational';
+
+  @override
+  String statusAllAvailable(Object count) {
+    return 'All servers operational ($count)';
+  }
+
+  @override
+  String get ruleAddedSuccess => 'Rule added successfully';
+
+  @override
+  String get speedtestTestingPing => 'Measuring latency (Ping)...';
+
+  @override
+  String get liveNotificationTypeSpeedUp => '업로드 속도';
+
+  @override
+  String get speedtestPing => 'Ping';
+
+  @override
+  String get dataLimit => 'DATA LIMIT';
+
+  @override
+  String get vpnTip => 'Changes take effect after restarting the VPN';
+
+  @override
+  String subscriptionExpiringIn(String time) {
+    return '구독이 $time 후에 만료됩니다';
+  }
+
+  @override
+  String get speedtestCompleted => 'Test completed successfully';
+
+  @override
+  String get selectProxies => 'Select proxies';
+
+  @override
+  String get autoSetSystemDns => 'Auto-set system DNS';
+
+  @override
+  String get interfaceNameDesc =>
+      'Network interface used for outbound connections';
+
+  @override
+  String get restartCoreTip => 'Are you sure you want to restart the core?';
+
+  @override
+  String get addRulesDesc => '사용자 지정 라우팅 규칙 관리';
+
+  @override
+  String get speedtestTestingDownload => 'Testing download speed...';
+
+  @override
+  String get subscriptionExpiredWarning => '구독이 만료되었습니다';
+
+  @override
+  String get tonalSpotScheme => 'Tonal spot';
+
+  @override
+  String get quickFill => 'Quick fill';
+
+  @override
+  String get ruleInputEmpty => 'Input field cannot be empty';
+
+  @override
+  String get checkUpdatesDesc => 'Check if a newer version is available';
+
+  @override
+  String get excludeType => 'Exclude type';
+
+  @override
+  String get colorSchemes => 'Color schemes';
+
+  @override
+  String get selectSubRule => 'Please select a sub-rule';
+
+  @override
+  String get liveNotificationTypeServer => '현재 서버 (국가)';
+
+  @override
+  String get speedtestStop => 'Stop';
+
+  @override
+  String get ruleAlreadyExists => 'This rule already exists';
+
+  @override
+  String get tapToInsertSubscription => 'Tap to paste subscription';
+
+  @override
+  String get shrink => 'Compact';
+
+  @override
+  String get subExpiringTitle => 'Subscription expiring soon';
+
+  @override
+  String get proxiesEmpty => 'Proxies are empty';
+
+  @override
+  String get sourceIp => 'Source IP';
+
+  @override
+  String get statusNoMonitors => 'No monitor data';
+
+  @override
+  String get routeModeBypassPrivate => 'Bypass private addresses';
+
+  @override
+  String get enterSubscriptionUrl => 'Enter LieNetwork subscription URL';
+
+  @override
+  String get subscriptionInvalidOrEmpty =>
+      'Subscription contains no servers or is invalid';
+
+  @override
+  String get routeAddressDesc => 'Configure the listened route addresses';
+
+  @override
+  String get backupAndRestoreDesc => 'Sync data via WebDAV or files';
+
+  @override
+  String get basicConfigDesc => 'Modify the basic configuration globally';
+
+  @override
+  String get inputCorrectHotkey => 'Please enter a valid hotkey';
+
+  @override
+  String get ruleName => 'Rule name';
+
+  @override
+  String get ruleDomainHint => 'example.com (DOMAIN-SUFFIX)';
+
+  @override
+  String get neutralScheme => 'Neutral';
+
+  @override
+  String get subscriptionRequiredDesc =>
+      'An active LieNetwork subscription is required to use the application. Activate access via URL or QR code.';
+
+  @override
+  String get speedtestDownload => 'Download';
+
+  @override
+  String get application => 'Application';
+
+  @override
+  String get notificationCardDesc => '사용자 지정 알림 카드에 속도, 서버 및 핑 표시';
+
+  @override
+  String get insertSubscriptionUrl => 'Paste URL';
+
+  @override
+  String get restoreFromFileDesc => 'Restore data from a file';
+
+  @override
+  String get proxyDetectedAbnormal => 'The selected proxies are abnormal';
+
+  @override
+  String get latestVersionInstalled => 'You are using the latest version';
+
+  @override
+  String get onlyIcon => 'Icon only';
+
+  @override
+  String get basicConfig => 'Basic configuration';
+
+  @override
+  String get geoAutoUpdateInterval => 'Auto-update interval';
+
+  @override
+  String get silentLaunchDesc => 'Start in the background';
+
+  @override
+  String get liveNotificationTypeUsername => '사용자 이름';
+
+  @override
+  String get scriptModeDesc =>
+      'Script mode: uses external extension scripts to override the configuration in one click';
+
+  @override
+  String get supportMessengerMaxSubtitle => 'Contact on MAX';
+
+  @override
+  String get includeAllProxies => 'Include all proxies';
+
+  @override
+  String get subExpiredTitle => 'Subscription expired';
+
+  @override
+  String get updateCheckError => 'Failed to check for updates';
+
+  @override
+  String get proxyProvidersNotEmpty => 'Proxy providers cannot be empty';
+
+  @override
+  String get overrideAction => 'Override';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get subscriptionActivating =>
+      'Activating subscription from clipboard...';
+
+  @override
+  String get selected => 'Selected';
+
+  @override
+  String get proxyNameserver => 'Proxy nameserver';
+
+  @override
+  String get renewSubscription => '구독 갱신';
+
+  @override
+  String get subscriptionFoundInClipboard => 'Subscription found in clipboard';
+
+  @override
+  String get proxyProviderDetectedAbnormal =>
+      'The selected proxy providers are abnormal';
+
+  @override
+  String get hotkeyConflict => 'Hotkey conflict';
+
+  @override
+  String get ipv6InboundDesc => 'Allow IPv6 inbound';
+
+  @override
+  String get systemProxyDesc => '시스템 프록시 설정';
+
+  @override
+  String get streakRuleTitle => '불꽃 스트릭 규칙';
+
+  @override
+  String get autoCloseConnectionsDesc =>
+      'Close connections automatically after switching nodes';
+
+  @override
+  String get crashlyticsTip =>
+      'When enabled, crash logs without sensitive information are uploaded automatically when the app crashes';
+
+  @override
+  String get preferH3Desc => 'Prefer HTTP/3 for DoH';
+
+  @override
+  String get searchAppHint => 'Search app or process...';
+
+  @override
+  String get addSubscription => 'Add subscription';
+
+  @override
+  String get tt => 'ТікТок / Мемы ⚡';
+
+  @override
+  String get logsDesc => 'Captured log records';
+
+  @override
+  String get streakRestoredSuccess => '스트릭이 성공적으로 복구되었습니다!';
+
+  @override
+  String get supportLieNetTitle => 'LieNetwork Customer Support';
+
+  @override
+  String get aboutForkDesc => 'Open original FlClash repository';
+
+  @override
+  String get readyToTest => 'Ready to test';
+
+  @override
+  String get ruleContent => 'Rule';
+
+  @override
+  String get vpnConnected => 'VPN Connected';
+
+  @override
+  String get streakRestoreButton => '스트릭 복구';
+
+  @override
+  String get selectProxyProviders => 'Select proxy providers';
+
+  @override
+  String get speedtestTestingUpload => 'Testing upload speed...';
+
+  @override
+  String get aboutAppDesc =>
+      'Private VPN for data security and internet anonymity based on VLESS and Hysteria2 protocols.';
+
+  @override
+  String get lieNetSettingsDesc => 'Notification and personalization options';
+
+  @override
+  String get liveNotificationCustomTextDesc => '실시간 알림에 표시할 텍스트';
+
+  @override
+  String get liveNotificationCustomText => '사용자 정의 텍스트';
+
+  @override
+  String get statusDown => 'Down';
+
+  @override
+  String get streakFlameTitle => '연속 스트릭';
+
+  @override
+  String get dataUsed => 'USED';
+
+  @override
+  String get showNotificationStopActionDesc =>
+      'Show a stop button on the persistent notification. Turn it off if your system keeps the notification expanded because of it';
+
+  @override
+  String streakMilestoneCongrats(Object count) {
+    return '축하합니다! $count일 연속 스트릭 달성!';
+  }
+
+  @override
+  String get restoreException => 'Restore error';
+
+  @override
+  String get subRuleEmpty => 'Sub-rule is empty';
+
+  @override
+  String get contentScheme => 'Content';
+
+  @override
+  String get dataCollectionTip => 'Data collection notice';
+
+  @override
+  String get accountUsername => 'USERNAME';
+
+  @override
+  String get importFromURL => 'Import from URL';
+
+  @override
+  String get subscriptionFromClipboardHint => 'From clipboard, URL or QR code';
+
+  @override
+  String get speedtestStart => 'Start Test';
+
+  @override
+  String get statusAllDown => 'All servers down';
+
+  @override
+  String get liveNotification => '실시간 알림 (Live)';
+
+  @override
+  String get vibrantScheme => 'Vibrant';
+
+  @override
+  String get speedtestUpload => 'Upload';
+
+  @override
+  String get streakRuleTime =>
+      '• 스트릭은 매일 모스크바 시간 00:00(12:00 AM UTC+3)에 갱신됩니다.';
+
+  @override
+  String get streakInactiveToday =>
+      '불꽃이 꺼졌습니다. 모스크바 시간 00:00(UTC+3 12:00 AM) 전에 연결하여 켜세요!';
+
+  @override
+  String streakRestoresLeft(Object count) {
+    return '이번 달 남은 복구 횟수: $count/3';
+  }
+
+  @override
+  String get findProcessMode => 'Find process';
+
+  @override
+  String get proxyProvidersEmpty => 'Proxy providers are empty';
+
+  @override
+  String get liveNotificationTypePing => '서버 핑';
+
+  @override
+  String get routeMode => 'Route mode';
+
+  @override
+  String get ruleType => 'Type';
+
+  @override
+  String get excludeProxyFilter => 'Exclude proxy filter';
+
+  @override
+  String get stackMode => 'Stack mode';
+
+  @override
+  String get blockConnection => 'Block connection';
+
+  @override
+  String get overrideDns => 'Override DNS';
+
+  @override
+  String get accessControlDesc => 'Control which apps use the proxy';
+
+  @override
+  String get subExpireReminder3d =>
+      'Subscription expires in 3 days. If you have already renewed, please update your subscription.';
+
+  @override
+  String get closeConnections => '연결 닫기';
+
+  @override
+  String get streakNotificationTitle => '🔥 연속 불꽃이 곧 꺼집니다!';
+
+  @override
+  String get statusActive => 'Active';
+
+  @override
+  String get geoipCode => 'GeoIP code';
+
+  @override
+  String get vpnEnableDesc =>
+      'Route all system traffic through VpnService automatically';
+
+  @override
+  String get speedtestUnitMs => 'ms';
+
+  @override
+  String get accessControlSettings => 'Access control settings';
+
+  @override
+  String get supportMessengerMax => 'MAX Messenger';
+
+  @override
+  String get donators => '후원자';
+
+  @override
+  String get rainbowScheme => 'Rainbow';
+
+  @override
+  String get urlDesc => 'Obtain a profile from a URL';
+
+  @override
+  String get noRecords => 'No records';
+
+  @override
+  String get liveNotificationTypeSpeedDown => '다운로드 속도';
+
+  @override
+  String get statusAllSystemsOperationalDesc =>
+      'All servers are in \"Operational\" status';
+
+  @override
+  String get accountStatus => 'STATUS';
+
+  @override
+  String get geoAutoUpdate => 'Auto update';
+
+  @override
+  String get overrideDnsDesc =>
+      'When enabled, the DNS options in the profile are overridden';
+
+  @override
+  String get minimizeOnExitDesc => 'Override the default system exit behavior';
+
+  @override
+  String get requestsDesc => 'View recent request records';
+
+  @override
+  String get subscriptionRequired => 'Subscription Required';
+
+  @override
+  String get remoteBackupDesc => 'Back up data to WebDAV';
+
+  @override
+  String get subscriptionNoChanges => 'Subscription is up to date';
+
+  @override
+  String get overrideScript => 'Override script';
+
+  @override
+  String get autoCheckUpdateDesc =>
+      'Check for updates automatically when the app starts';
+
+  @override
+  String get speedtestNoDataError => '속도를 측정하지 못했습니다: 서버 응답 없음';
+
+  @override
+  String get subRuleNotEmpty => 'Sub-rule cannot be empty';
+
+  @override
+  String get addRules => '규칙 추가';
+
+  @override
+  String get liveNotificationTypeStreak => '연속 불꽃';
+
+  @override
+  String get unlimited => '∞ Unlimited';
+
+  @override
+  String get hallOfFameHeader => '// Hall of Fame — Total Donations';
+
+  @override
+  String get subExpireReminder1d =>
+      'Subscription expires in 1 day. If you have already renewed, please update your subscription.';
+
+  @override
+  String get allowLanDesc => 'Allow proxy access over the LAN';
+
+  @override
+  String get matchTarget => 'MATCH-TARGET';
+
+  @override
+  String get tabAnimationDesc => 'Only effective in mobile view';
+
+  @override
+  String get findProcessModeDesc => 'Enabling causes some performance loss';
+
+  @override
+  String get defaultNameserver => 'Default nameserver';
+
+  @override
+  String get proxyNameserverDesc => 'Used to resolve proxy node domains';
+
+  @override
+  String get noExpiration => '∞ Unlimited';
+
+  @override
+  String get addProxyProviders => 'Add proxy providers';
+
+  @override
+  String get buyInTelegram => 'Get via Telegram';
+
+  @override
+  String get liveNotificationTypeTraffic => '사용된 데이터';
+
+  @override
+  String get serverStatusDesc => '서버의 가용성을 모니터링합니다';
+
+  @override
+  String get expand => 'Standard';
+
+  @override
+  String get toggleLabel => 'Toggle labels';
+
+  @override
+  String get subExpireReminder1h =>
+      'Subscription expires in 1 hour. If you have already renewed, please update your subscription.';
+
+  @override
+  String get speedtest => '속도 측정';
+
+  @override
+  String get geodataLoader => 'Geo low-memory mode';
+
+  @override
+  String get onlyStatisticsProxyDesc =>
+      'When enabled, only proxy traffic is counted';
+
+  @override
+  String get liveNotificationTypeDesc => '상태 표시줄 칩 및 알림에 표시할 항목 선택';
+
+  @override
+  String get dataChangedSave => 'Data changes detected. Save them?';
+
+  @override
+  String get overwriteTypeCustomDesc =>
+      'Custom mode: fully customize proxy groups and rules';
+
+  @override
+  String get ruleDomain => 'Domain';
+
+  @override
+  String get proxyFilter => 'Proxy filter';
+
+  @override
+  String get followProfile => 'Follow profile';
+
+  @override
+  String get checkUpdateStatus => 'Check Renewal';
+
+  @override
+  String streakDaysCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count일',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addProxies => 'Add proxies';
+
+  @override
+  String get dataCollectionContent =>
+      'This app uses Firebase Crashlytics to collect crash information to improve stability.\nThe collected data includes device information and crash details, and contains no personally sensitive data.\nYou can turn this off in settings.';
+
+  @override
+  String get themeDesc => 'Set dark mode and adjust colors';
+
+  @override
+  String get statusPartialOutages => 'Partial outages';
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get expressiveScheme => 'Expressive';
+
+  @override
+  String get hostsDesc => 'Append hosts';
+
+  @override
+  String get lieNetSettings => 'LieNetwork 설정';
+
+  @override
+  String get networkException => '네트워크 오류';
+
+  @override
+  String get noSubscriptionFound => 'No subscription added';
+
+  @override
+  String get excludeDesc =>
+      'Hide the app from recent tasks while it is in the background';
+
+  @override
+  String get allowBypassDesc => 'When enabled, some apps can bypass the VPN';
+
+  @override
+  String get loopbackDesc => 'Used for UWP loopback exemption';
+
+  @override
+  String get be => 'Беларуская';
+
+  @override
+  String get multipleValuesTip => 'Separate multiple values with commas';
+
+  @override
+  String get tcpConcurrentDesc => 'Allow concurrent TCP connections';
+
+  @override
+  String get uk => 'Українська';
+
+  @override
+  String get geodataLoaderDesc => 'Use the low-memory Geo loader';
+
+  @override
+  String get liveNotificationType => '실시간 알림 표시 항목';
+
+  @override
+  String get fileDesc => 'Upload a profile file directly';
+
+  @override
+  String get fallback => 'Fallback';
+
+  @override
+  String get restoreFromWebDAVDesc => 'Restore data from WebDAV';
+
+  @override
+  String get aboutFork => 'FlClash Fork';
+
+  @override
+  String get selectAppTitle => 'Select App / Process';
+
+  @override
+  String get matchTargetDesc =>
+      'Where rules targeting MATCH-TARGET go. Defaults to the target of the final MATCH rule in this profile.';
+
+  @override
+  String newVersionAvailable(String version) {
+    return 'Update $version available';
+  }
+
+  @override
+  String get selectMatchTarget => 'Select MATCH-TARGET';
+
+  @override
+  String hoursCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours',
+      one: '1 hour',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusExpired => 'Expired';
+
+  @override
+  String get streakNoRestoresLeft => '이번 달 복구 한도를 모두 사용했습니다(최대 3회).';
+
+  @override
+  String get batteryOptimizationDesc =>
+      'To keep the app running in the background, disable battery optimization for it. Tap to open settings.';
+
+  @override
+  String get createProfile => 'Create profile';
+
+  @override
+  String streakNotificationBody(Object count) {
+    return '오늘 아직 LieNetwork에 연결하지 않았습니다. $count일 연속 스트릭을 유지하려면 00:00 MSK 전에 연결하세요!';
+  }
+
+  @override
+  String get liveNotificationTypeSpeed => '네트워크 속도 (다운로드 + 업로드)';
+
+  @override
+  String get speedtestRunAgain => 'Test Again';
+
+  @override
+  String get networkDesc => 'Adjust network-related settings';
+
+  @override
+  String get ruleProcessHint => 'Process or package name (PROCESS-NAME)';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
+  String get userProfileHeader => '// USER';
+
+  @override
+  String get dnsDesc => 'Update DNS-related settings';
+
+  @override
+  String get geoOptions => 'Geo options';
+
+  @override
+  String get kk => 'Қазақша';
+
+  @override
+  String get streakRuleStorage => '• 스트릭은 기기에 로컬로 저장되며 앱을 삭제할 때만 초기화됩니다.';
+
+  @override
+  String get serverStatus => '서버 상태';
+
+  @override
+  String get speedtestError => 'Connection error';
+
+  @override
+  String get streakRuleRestore => '• 하루를 놓쳤을 경우 한 달에 최대 3회까지 스트릭을 복구할 수 있습니다.';
+
+  @override
+  String get localBackupDesc => 'Back up data locally';
+
+  @override
+  String get subscriptionExpiredDesc =>
+      'Your LieNetwork subscription has expired. Renew it in the Telegram bot or activate a new key.';
+
+  @override
+  String get confirmOverwriteTip => 'Confirming will overwrite existing data';
+
+  @override
+  String get palette => 'Palette';
+
+  @override
+  String get configDataDetected => 'Data detected in the configuration';
+
+  @override
+  String get streakActiveToday => '불꽃이 타오르고 있습니다! 오늘 연결 완료.';
+
+  @override
+  String get subscriptionInactive => 'Subscription Inactive';
+
+  @override
+  String get standardModeDesc =>
+      'Standard mode: overrides the basic configuration and offers simple rule additions';
+
+  @override
+  String get speedtestUnitMbps => 'Mbps';
+
+  @override
+  String get noHotKey => 'No hotkeys yet';
+
+  @override
+  String get autoLaunchDesc => 'Launch automatically at system startup';
+
+  @override
+  String get nameserver => 'Nameserver';
+
+  @override
+  String get includeAllProxiesTip =>
+      'Imports all proxies outside proxy groups; extra proxy groups can be added below';
+
+  @override
+  String get includeAllProxyProvidersTip =>
+      'When enabled, the imported proxy providers are overridden';
+
+  @override
+  String get proxyGroupNameDuplicate => 'Duplicate proxy group name';
+
+  @override
+  String get unifiedDelayDesc => 'Remove extra delays such as handshakes';
+
+  @override
+  String selectedCountTitle(Object count) {
+    return '$count selected';
+  }
+
+  @override
+  String get liveNotificationDesc => '상태 표시줄에 연결 상태 표시';
+
+  @override
+  String get nameserverPolicy => 'Nameserver policy';
+
+  @override
+  String statusPartialOutagesDesc(Object up, Object total) {
+    return '$up of $total operational';
+  }
+
+  @override
+  String get serverNotRespondingReconnecting => '서버가 응답하지 않습니다. 다시 연결 중...';
+
+  @override
+  String get overwriteTypeCustom => 'Custom';
+
+  @override
+  String get statusOperational => 'Operational';
+
+  @override
+  String get statusCheckHistory => 'Check history';
+
+  @override
+  String get fruitSaladScheme => 'Fruit salad';
+
+  @override
+  String get supportProject => 'Support project';
+
+  @override
+  String get applicationDesc => 'Adjust application settings';
+
+  @override
+  String get updateSubscription => 'Update subscription';
+
+  @override
+  String get ruleTargetDirect => 'DIRECT';
+
+  @override
+  String get forceRestartCoreTip =>
+      'Are you sure you want to force restart the core?';
+
+  @override
+  String entriesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusAllDownDesc => 'All monitors report an error';
+
+  @override
+  String get ipcidr => 'IP/CIDR';
+
+  @override
+  String get dashboardLieNet => 'LieNetwork Dashboard';
+
+  @override
+  String get supportEmail => 'Email Support';
+
+  @override
+  String get ruleActionDirectBadge => 'DIRECT';
+
+  @override
+  String get onDemandDesc =>
+      'Configure the app\'s running state for specific scenarios';
+
+  @override
+  String get authenticationDesc =>
+      'Require credentials on the local proxy port to keep other local apps from using it';
+
+  @override
+  String get speedtestDisclaimer =>
+      '속도 측정은 서드파티 서비스를 통해 진행됩니다. 실제 속도는 다를 수 있으며 측정 결과가 부정확할 수 있습니다.';
+
+  @override
+  String get supportLieNet => 'LieNetwork Support';
+
+  @override
+  String get geoAutoUpdateIntervalTip =>
+      'The auto-update interval must be greater than 0';
+
+  @override
+  String get subscriptionUpdated => 'Subscription updated';
+
+  @override
+  String get addWidget => 'Add widget';
+
+  @override
+  String get vpnDisconnected => 'VPN Disconnected';
+
+  @override
+  String get resourcesDesc => 'Information about external resources';
+
+  @override
+  String get speedtestDesc => '네트워크 속도를 측정합니다';
+
+  @override
+  String get statusChecking => 'Checking servers...';
+
+  @override
+  String get externalFetch => 'External fetch';
+
+  @override
+  String get includeAllProxyProviders => 'Include all proxy providers';
+
+  @override
+  String get speedtestGaugeUnit => 'MBPS';
+
+  @override
+  String get expirationDate => 'EXPIRATION DATE';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get clear => 'Clear';
 }

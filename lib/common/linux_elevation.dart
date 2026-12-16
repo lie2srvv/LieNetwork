@@ -6,8 +6,40 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'app_localizations.dart';
 import 'app_ports.dart';
 import 'dialog.dart';
+import 'linux_paths.dart';
 import 'print.dart';
 import 'system.dart';
+
+bool isLinuxRoot() {
+  if (!Platform.isLinux) return true;
+  try {
+    final result = Process.runSync('id', ['-u']);
+    return result.exitCode == 0 && result.stdout.toString().trim() == '0';
+  } catch (_) {
+    return false;
+  }
+}
+
+String getLinuxCurrentExecutable() {
+  final envAppImage = Platform.environment['APPIMAGE'];
+  if (envAppImage != null && envAppImage.isNotEmpty) {
+    return envAppImage;
+  }
+  return Platform.resolvedExecutable;
+}
+
+Future<bool> canSudoWithoutPassword() async {
+  try {
+    final result = await Process.run('sudo', [
+      '-n',
+      resolveLinuxWrapperPath(),
+      '--check',
+    ]);
+    return result.exitCode == 0;
+  } catch (_) {
+    return false;
+  }
+}
 
 typedef InputProcessRunner =
     Future<ProcessResult> Function(

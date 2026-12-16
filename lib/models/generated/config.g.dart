@@ -190,6 +190,8 @@ const _$UsagePeriodEnumMap = {
 const _$DashboardWidgetEnumMap = {
   DashboardWidget.currentOutbound: 'currentOutbound',
   DashboardWidget.networkSpeed: 'networkSpeed',
+  DashboardWidget.subscriptionStatus: 'subscriptionStatus',
+  DashboardWidget.serverStatus: 'serverStatus',
   DashboardWidget.outboundMode: 'outboundMode',
   DashboardWidget.vpnButton: 'vpnButton',
   DashboardWidget.networkTakeover: 'networkTakeover',

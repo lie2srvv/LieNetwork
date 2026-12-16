@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../helpers/glyph_finders.dart';
+import '../helpers/subscription.dart';
 import '../helpers/test_app.dart';
 
 void main() {
@@ -84,6 +85,7 @@ void main() {
     var closeCount = 0;
     final container = ProviderContainer(
       overrides: [
+        activeSubscriptionOverride(),
         navigationItemsStateProvider.overrideWithValue(
           NavigationItemsState(
             value: [

@@ -13,7 +13,7 @@ import 'system.dart';
 
 /// Subscription servers match it in the User-Agent and the Helper accepts a
 /// Core socket only under a directory of this name.
-const appName = 'FlClash';
+const appName = 'LieNetwork';
 
 /// The status card's glow while su is granted stays off until the card shows
 /// something that needs root again.
@@ -23,7 +23,7 @@ const appHelperService = 'FlClashHelperService';
 const coreManifestName = 'manifest.json';
 const browserUa =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-const packageName = 'com.follow.clash';
+const packageName = 'com.lie2srvv.network';
 final unixSocketPath = _privateSocketPath();
 final windowsPipeName = '\\\\.\\pipe\\FlClashCore_${_randomId()}';
 const helperPort = 47890;
@@ -184,7 +184,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
 const profilesStoreKey = PageStorageKey<String>('profiles');
 
-const defaultPrimaryColor = 0xFFF04D13;
+const defaultPrimaryColor = 0xFF10B981;
 
 const maxLogsLength = 1024;
 const maxRequestsLength = 2000;
@@ -194,7 +194,7 @@ const pausedMaxDnsQueriesLength = maxDnsQueriesLength * 2;
 
 const trafficSampleLength = 30;
 
-// The app's own orange-red, then iOS 27's system colors but the deeper blue of
+// LieNetwork's own green, then iOS 27's system colors but the deeper blue of
 // earlier iOS, in the order of the macOS accent colors.
 const defaultPrimaryColors = [
   defaultPrimaryColor,

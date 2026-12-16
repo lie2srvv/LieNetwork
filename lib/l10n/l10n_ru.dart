@@ -420,10 +420,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
+      'Чтобы получить ссылку с телефона, LieNetwork нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
 
   @override
-  String get sendFromPhonePageTitle => 'Отправить ссылку в FlClash';
+  String get sendFromPhonePageTitle => 'Отправить ссылку в LieNetwork';
 
   @override
   String get sendFromPhonePageHint => 'Ссылка на подписку или ссылка на прокси';
@@ -440,7 +440,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Отсканируйте в FlClash на другом устройстве, чтобы импортировать этот профиль.';
+      'Отсканируйте в LieNetwork на другом устройстве, чтобы импортировать этот профиль.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -1369,7 +1369,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Перед использованием FlClash («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
+      'Перед использованием LieNetwork («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
 
   @override
   String get disclaimerSoftwareTitle => 'Характер программы';
@@ -2529,7 +2529,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите FlClash.';
+      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите LieNetwork.';
 
   @override
   String get helperInsecureDirTip =>
@@ -2544,12 +2544,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows отказалась запускать FlClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите FlClash в этой политике или отключите её и повторите попытку.';
+    return 'Windows отказалась запускать FlClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите LieNetwork в этой политике или отключите её и повторите попытку.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите FlClash. Повторно включить Smart App Control без переустановки Windows нельзя.';
+      'Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите LieNetwork. Повторно включить Smart App Control без переустановки Windows нельзя.';
 
   @override
   String get hideFromList => 'Скрыть из списка';
@@ -3415,7 +3415,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'При запуске FlClash произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
+      'При запуске LieNetwork произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
 
   @override
   String get errorDetails => 'Подробности ошибки';
@@ -4244,7 +4244,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
+      'LieNetwork сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
 
   @override
   String get generateCertificate => 'Создать сертификат';
@@ -4254,7 +4254,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'Новый сертификат заменит текущий; FlClash по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
+      'Новый сертификат заменит текущий; LieNetwork по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
 
   @override
   String get exportCertificate => 'Экспортировать сертификат';
@@ -4341,7 +4341,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «FlClash MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
+      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «LieNetwork MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4367,7 +4367,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите FlClash доступ root в менеджере root и создайте сертификат заново или удалите там модуль «FlClash MITM CA» и перезагрузите устройство.';
+    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите LieNetwork доступ root в менеджере root и создайте сертификат заново или удалите там модуль «LieNetwork MITM CA» и перезагрузите устройство.';
   }
 
   @override
@@ -4393,14 +4393,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'Сертификат добавлен в систему root-модулем «FlClash MITM CA». Разрешите FlClash доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
+      'Сертификат добавлен в систему root-модулем «LieNetwork MITM CA». Разрешите LieNetwork доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
 
   @override
   String get mitmDecryptHost => 'Расшифровывать этот хост';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Добавить $host в список имён хостов? FlClash сможет читать всё, что на него отправляется, включая cookie и пароли.';
+    return 'Добавить $host в список имён хостов? LieNetwork сможет читать всё, что на него отправляется, включая cookie и пароли.';
   }
 
   @override
@@ -4549,7 +4549,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'Этому правилу нужны сведения об устройстве или сети, которые FlClash не может получить';
+      'Этому правилу нужны сведения об устройстве или сети, которые LieNetwork не может получить';
 
   @override
   String get mitmSkipRequirement =>
@@ -4557,7 +4557,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'Сертификатом ЦС управляет FlClash; модуль не может его изменить';
+      'Сертификатом ЦС управляет LieNetwork; модуль не может его изменить';
 
   @override
   String get mitmSkipProxies =>
@@ -4565,11 +4565,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Это функция исходного приложения, которой нет в FlClash';
+      'Это функция исходного приложения, которой нет в LieNetwork';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash не может отправить пакеты обратно отправителю';
+      'LieNetwork не может отправить пакеты обратно отправителю';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -4783,7 +4783,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash закроется для установки обновления и снова откроется после завершения.';
+      'LieNetwork закроется для установки обновления и снова откроется после завершения.';
 
   @override
   String get updateDownloadFailed => 'Не удалось загрузить обновление.';
@@ -5065,7 +5065,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tailnetStartHint =>
-      'Tailscale подключится автоматически после запуска службы FlClash.';
+      'Tailscale подключится автоматически после запуска службы LieNetwork.';
 
   @override
   String get tailnetRetryHint =>
@@ -5203,7 +5203,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.';
+      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через LieNetwork.';
 
   @override
   String get deviceName => 'Имя устройства';
@@ -5337,4 +5337,1039 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subExpiredNotice =>
+      'Срок действия вашей подписки истёк. Если вы уже продлили, то обновите подписку.';
+
+  @override
+  String get matchTargetTitle => 'Цель MATCH';
+
+  @override
+  String get batteryOptimizationStatusTip =>
+      'Из-за системных ограничений во время работы невозможно корректно получить статус оптимизации батареи';
+
+  @override
+  String get personalAccount => 'Личный кабинет';
+
+  @override
+  String get tsarOfDonations => 'Царь Доната';
+
+  @override
+  String get addressHelp => 'Адрес сервера WebDAV';
+
+  @override
+  String get proxyGroupNameEmpty =>
+      'Название группы прокси не может быть пустым';
+
+  @override
+  String get statusMonitors => '// МОНИТОРЫ';
+
+  @override
+  String get appendSystemDnsTip =>
+      'Принудительно добавлять системный DNS в конфигурацию';
+
+  @override
+  String get scanQrCode => 'Сканировать QR-код';
+
+  @override
+  String get connectionsDesc => 'Просмотр данных о текущих соединениях';
+
+  @override
+  String get notificationCard => 'Брендовая карточка';
+
+  @override
+  String get liveNotificationTypeCustom => 'Кастомный текст';
+
+  @override
+  String get notLieNetSubscription => 'Это не подписка LieSub';
+
+  @override
+  String get renew => 'Продлить';
+
+  @override
+  String get changeSubscription => 'Сменить подписку';
+
+  @override
+  String get advancedConfigDesc => 'Разнообразные параметры конфигурации';
+
+  @override
+  String get statusUpdated => 'Обновлено';
+
+  @override
+  String get overrideMode => 'Режим переопределения';
+
+  @override
+  String get networkDetection => 'Пуб. IP';
+
+  @override
+  String get fidelityScheme => 'Точная передача';
+
+  @override
+  String get ruleApp => 'Приложение';
+
+  @override
+  String get crashlytics => 'Аналитика сбоев';
+
+  @override
+  String get noAddedRulesYet =>
+      'Правил пока нет. Добавьте домен или приложение выше.';
+
+  @override
+  String get proxyGroupDetectedAbnormal =>
+      'Обнаружены отклонения в текущей группе прокси';
+
+  @override
+  String get checkUpdates => 'Проверить обновления';
+
+  @override
+  String get routeModeConfig => 'Использовать конфигурацию';
+
+  @override
+  String get ruleSelectAppTooltip => 'Выбрать приложение или процесс';
+
+  @override
+  String get hotkeyManagementDesc => 'Управление приложением с клавиатуры';
+
+  @override
+  String get statusAllSystemsOperational => 'Все системы работают нормально';
+
+  @override
+  String statusAllAvailable(Object count) {
+    return 'Все серверы доступны ($count)';
+  }
+
+  @override
+  String get ruleAddedSuccess => 'Правило успешно добавлено';
+
+  @override
+  String get speedtestTestingPing => 'Измерение задержки (Ping)...';
+
+  @override
+  String get liveNotificationTypeSpeedUp => 'Скорость отдачи (Upload)';
+
+  @override
+  String get speedtestPing => 'Ping';
+
+  @override
+  String get dataLimit => 'ЛИМИТ ДАННЫХ';
+
+  @override
+  String get vpnTip => 'Изменения вступят в силу после перезапуска соединения';
+
+  @override
+  String subscriptionExpiringIn(String time) {
+    return 'Подписка заканчивается через $time';
+  }
+
+  @override
+  String get speedtestCompleted => 'Тест успешно завершён';
+
+  @override
+  String get selectProxies => 'Выбрать прокси';
+
+  @override
+  String get autoSetSystemDns => 'Автонастройка системного DNS';
+
+  @override
+  String get interfaceNameDesc => 'Сетевой интерфейс для исходящих соединений';
+
+  @override
+  String get restartCoreTip => 'Вы уверены, что хотите перезапустить ядро?';
+
+  @override
+  String get addRulesDesc =>
+      'Пользовательские правила прямого подключения (DIRECT)';
+
+  @override
+  String get speedtestTestingDownload => 'Загрузка (Download)...';
+
+  @override
+  String get subscriptionExpiredWarning => 'Срок действия подписки истек';
+
+  @override
+  String get tonalSpotScheme => 'Тональный акцент';
+
+  @override
+  String get quickFill => 'Быстрое заполнение';
+
+  @override
+  String get ruleInputEmpty => 'Поле ввода не может быть пустым';
+
+  @override
+  String get checkUpdatesDesc => 'Проверить наличие новой версии';
+
+  @override
+  String get excludeType => 'Исключаемые типы';
+
+  @override
+  String get colorSchemes => 'Цветовые схемы';
+
+  @override
+  String get selectSubRule => 'Выберите подправило';
+
+  @override
+  String get liveNotificationTypeServer => 'Текущий сервер (страна)';
+
+  @override
+  String get speedtestStop => 'Остановить';
+
+  @override
+  String get ruleAlreadyExists => 'Такое правило уже существует';
+
+  @override
+  String get tapToInsertSubscription => 'Нажмите, чтобы вставить подписку';
+
+  @override
+  String get shrink => 'Компактный';
+
+  @override
+  String get subExpiringTitle => 'Подписка скоро закончится';
+
+  @override
+  String get proxiesEmpty => 'Список прокси пуст';
+
+  @override
+  String get sourceIp => 'IP источника';
+
+  @override
+  String get statusNoMonitors => 'Нет данных о мониторах';
+
+  @override
+  String get routeModeBypassPrivate => 'Обходить частные адреса';
+
+  @override
+  String get enterSubscriptionUrl => 'Введите ссылку на подписку LieSub';
+
+  @override
+  String get subscriptionInvalidOrEmpty =>
+      'Подписка не содержит серверов или недействительна';
+
+  @override
+  String get routeAddressDesc => 'Настроить прослушиваемые адреса маршрутов';
+
+  @override
+  String get backupAndRestoreDesc =>
+      'Синхронизация данных через WebDAV или файлы';
+
+  @override
+  String get basicConfigDesc => 'Глобальное изменение базовой конфигурации';
+
+  @override
+  String get inputCorrectHotkey => 'Введите корректную горячую клавишу';
+
+  @override
+  String get ruleName => 'Название правила';
+
+  @override
+  String get ruleDomainHint => 'example.com (DOMAIN-SUFFIX)';
+
+  @override
+  String get neutralScheme => 'Нейтральная';
+
+  @override
+  String get subscriptionRequiredDesc =>
+      'Для использования приложения необходима активная подписка LieSub. Активируйте доступ по ссылке или QR-коду.';
+
+  @override
+  String get speedtestDownload => 'Download';
+
+  @override
+  String get application => 'Приложение';
+
+  @override
+  String get notificationCardDesc =>
+      'Показывать скорость, сервер и пинг в кастомной карточке';
+
+  @override
+  String get insertSubscriptionUrl => 'Вставить ссылку';
+
+  @override
+  String get restoreFromFileDesc => 'Восстановить данные из файла';
+
+  @override
+  String get proxyDetectedAbnormal =>
+      'Обнаружены отклонения в выбранных прокси';
+
+  @override
+  String get latestVersionInstalled => 'У вас установлена последняя версия';
+
+  @override
+  String get onlyIcon => 'Только значок';
+
+  @override
+  String get basicConfig => 'Базовая конфигурация';
+
+  @override
+  String get geoAutoUpdateInterval => 'Интервал автообновления';
+
+  @override
+  String get silentLaunchDesc => 'Запускаться в фоновом режиме';
+
+  @override
+  String get liveNotificationTypeUsername => 'Имя пользователя';
+
+  @override
+  String get scriptModeDesc =>
+      'Режим скрипта: использует внешние скрипты-расширения для переопределения конфигурации в один клик';
+
+  @override
+  String get supportMessengerMaxSubtitle => 'Написать в MAX';
+
+  @override
+  String get includeAllProxies => 'Включить все прокси';
+
+  @override
+  String get subExpiredTitle => 'Подписка закончилась';
+
+  @override
+  String get updateCheckError => 'Не удалось проверить обновления';
+
+  @override
+  String get proxyProvidersNotEmpty =>
+      'Провайдеры прокси не могут быть пустыми';
+
+  @override
+  String get overrideAction => 'Переопределение';
+
+  @override
+  String get change => 'Сменить';
+
+  @override
+  String get subscriptionActivating => 'Активация подписки из буфера обмена...';
+
+  @override
+  String get selected => 'Выбрано';
+
+  @override
+  String get proxyNameserver => 'DNS-сервер для прокси';
+
+  @override
+  String get renewSubscription => 'Продлить подписку';
+
+  @override
+  String get subscriptionFoundInClipboard => 'Найдена подписка в буфере обмена';
+
+  @override
+  String get proxyProviderDetectedAbnormal =>
+      'Обнаружены отклонения в выбранных провайдерах прокси';
+
+  @override
+  String get hotkeyConflict => 'Конфликт горячих клавиш';
+
+  @override
+  String get ipv6InboundDesc => 'Разрешить входящий IPv6';
+
+  @override
+  String get systemProxyDesc => 'Настроить системный прокси';
+
+  @override
+  String get streakRuleTitle => 'Правила огненного стрика';
+
+  @override
+  String get autoCloseConnectionsDesc =>
+      'Автоматически закрывать соединения после смены узла';
+
+  @override
+  String get crashlyticsTip =>
+      'При включении в случае сбоя приложения автоматически загружаются логи сбоя без конфиденциальной информации';
+
+  @override
+  String get preferH3Desc => 'Предпочитать HTTP/3 для DoH';
+
+  @override
+  String get searchAppHint => 'Поиск приложения или процесса...';
+
+  @override
+  String get addSubscription => 'Добавить подписку';
+
+  @override
+  String get tt => 'ТікТок / Мемы ⚡';
+
+  @override
+  String get logsDesc => 'Записи захваченных логов';
+
+  @override
+  String get streakRestoredSuccess => 'Огонёк успешно восстановлен!';
+
+  @override
+  String get supportLieNetTitle => 'Служба поддержки LieNetwork';
+
+  @override
+  String get aboutForkDesc => 'Открыть оригинальный репозиторий FlClash';
+
+  @override
+  String get readyToTest => 'Готов к тестированию';
+
+  @override
+  String get ruleContent => 'Правило';
+
+  @override
+  String get vpnConnected => 'Защита активна';
+
+  @override
+  String get streakRestoreButton => 'Восстановить огонёк';
+
+  @override
+  String get selectProxyProviders => 'Выбрать провайдеров прокси';
+
+  @override
+  String get speedtestTestingUpload => 'Отдача (Upload)...';
+
+  @override
+  String get aboutAppDesc =>
+      'Защищённая сетевая инфраструктура и скоростные туннели для шифрования персонального трафика по стандарту TLS 1.3.';
+
+  @override
+  String get lieNetSettingsDesc => 'Параметры уведомлений и персонализации';
+
+  @override
+  String get liveNotificationCustomTextDesc =>
+      'Текст, отображаемый в Live-уведомлении';
+
+  @override
+  String get liveNotificationCustomText => 'Свой текст';
+
+  @override
+  String get statusDown => 'Недоступен';
+
+  @override
+  String get streakFlameTitle => 'Огненный стрик';
+
+  @override
+  String get dataUsed => 'ИСПОЛЬЗОВАНО';
+
+  @override
+  String get showNotificationStopActionDesc =>
+      'Показывать кнопку остановки в постоянном уведомлении. Отключите, если из-за неё система всегда разворачивает уведомление';
+
+  @override
+  String streakMilestoneCongrats(Object count) {
+    return 'Ура! $count дней стрика подряд!';
+  }
+
+  @override
+  String get restoreException => 'Ошибка восстановления';
+
+  @override
+  String get subRuleEmpty => 'Подправило пусто';
+
+  @override
+  String get contentScheme => 'Контентная';
+
+  @override
+  String get dataCollectionTip => 'Уведомление о сборе данных';
+
+  @override
+  String get accountUsername => 'ИМЯ ПОЛЬЗОВАТЕЛЯ';
+
+  @override
+  String get importFromURL => 'Импорт из URL';
+
+  @override
+  String get subscriptionFromClipboardHint =>
+      'Из буфера обмена, по ссылке или QR-коду';
+
+  @override
+  String get speedtestStart => 'Запустить тест';
+
+  @override
+  String get statusAllDown => 'Серверы недоступны';
+
+  @override
+  String get liveNotification => 'Live уведомление';
+
+  @override
+  String get vibrantScheme => 'Яркая';
+
+  @override
+  String get speedtestUpload => 'Upload';
+
+  @override
+  String get streakRuleTime =>
+      '• Огонёк обновляется ежедневно в 00:00 по МСК (12:00 AM UTC+3).';
+
+  @override
+  String get streakInactiveToday =>
+      'Огонёк погас. Подключитесь до 00:00 МСК, чтобы зажечь его!';
+
+  @override
+  String streakRestoresLeft(Object count) {
+    return 'Осталось восстановлений в этом месяце: $count из 3';
+  }
+
+  @override
+  String get findProcessMode => 'Поиск процесса';
+
+  @override
+  String get proxyProvidersEmpty => 'Список провайдеров прокси пуст';
+
+  @override
+  String get liveNotificationTypePing => 'Пинг сервера';
+
+  @override
+  String get routeMode => 'Режим маршрутизации';
+
+  @override
+  String get ruleType => 'Тип';
+
+  @override
+  String get excludeProxyFilter => 'Фильтр исключения узлов';
+
+  @override
+  String get stackMode => 'Режим стека';
+
+  @override
+  String get blockConnection => 'Заблокировать соединение';
+
+  @override
+  String get overrideDns => 'Переопределить DNS';
+
+  @override
+  String get accessControlDesc => 'Выбор приложений, использующих прокси';
+
+  @override
+  String get subExpireReminder3d =>
+      'Осталось 3 дня. Если вы уже продлили, то обновите подписку.';
+
+  @override
+  String get closeConnections => 'Закрыть соединения';
+
+  @override
+  String get streakNotificationTitle => '🔥 Огонёк скоро погаснет!';
+
+  @override
+  String get statusActive => 'Активен';
+
+  @override
+  String get geoipCode => 'Код GeoIP';
+
+  @override
+  String get vpnEnableDesc =>
+      'Автоматически направляет трафик системы в защищённый сетевой туннель';
+
+  @override
+  String get speedtestUnitMs => 'мс';
+
+  @override
+  String get accessControlSettings => 'Настройки контроля доступа';
+
+  @override
+  String get supportMessengerMax => 'Мессенджер MAX';
+
+  @override
+  String get donators => 'Донатеры';
+
+  @override
+  String get rainbowScheme => 'Радуга';
+
+  @override
+  String get urlDesc => 'Получить профиль по URL';
+
+  @override
+  String get noRecords => 'Записей пока нет';
+
+  @override
+  String get liveNotificationTypeSpeedDown => 'Скорость загрузки (Download)';
+
+  @override
+  String get statusAllSystemsOperationalDesc =>
+      'Все серверы в статусе «Доступен»';
+
+  @override
+  String get accountStatus => 'СТАТУС';
+
+  @override
+  String get geoAutoUpdate => 'Автообновление';
+
+  @override
+  String get overrideDnsDesc =>
+      'При включении настройки DNS профиля переопределяются';
+
+  @override
+  String get minimizeOnExitDesc => 'Изменяет стандартное поведение при выходе';
+
+  @override
+  String get requestsDesc => 'Просмотр последних запросов';
+
+  @override
+  String get subscriptionRequired => 'Требуется подписка';
+
+  @override
+  String get remoteBackupDesc => 'Резервное копирование данных в WebDAV';
+
+  @override
+  String get subscriptionNoChanges => 'Подписка не изменилась';
+
+  @override
+  String get overrideScript => 'Скрипт переопределения';
+
+  @override
+  String get autoCheckUpdateDesc =>
+      'Автоматически проверять обновления при запуске приложения';
+
+  @override
+  String get speedtestNoDataError =>
+      'Не удалось измерить скорость: нет ответа от сервера';
+
+  @override
+  String get subRuleNotEmpty => 'Подправило не может быть пустым';
+
+  @override
+  String get addRules => 'Добавить правила';
+
+  @override
+  String get liveNotificationTypeStreak => 'Огонёк стрика';
+
+  @override
+  String get unlimited => '∞ Безлимит';
+
+  @override
+  String get hallOfFameHeader => '// Зал Славы — общий донат';
+
+  @override
+  String get subExpireReminder1d =>
+      'Остался 1 день. Если вы уже продлили, то обновите подписку.';
+
+  @override
+  String get allowLanDesc => 'Разрешить доступ к прокси из локальной сети';
+
+  @override
+  String get matchTarget => 'MATCH-TARGET';
+
+  @override
+  String get tabAnimationDesc => 'Действует только в мобильном виде';
+
+  @override
+  String get findProcessModeDesc =>
+      'При включении возможна небольшая потеря производительности';
+
+  @override
+  String get defaultNameserver => 'DNS-сервер по умолчанию';
+
+  @override
+  String get proxyNameserverDesc =>
+      'Используется для разрешения доменов прокси-узлов';
+
+  @override
+  String get noExpiration => '∞ Бессрочно';
+
+  @override
+  String get addProxyProviders => 'Добавить провайдеров прокси';
+
+  @override
+  String get buyInTelegram => 'Купить в Telegram';
+
+  @override
+  String get liveNotificationTypeTraffic => 'Использовано данных';
+
+  @override
+  String get serverStatusDesc => 'Состояние и аптайм серверов LieNetwork';
+
+  @override
+  String get expand => 'Стандартный';
+
+  @override
+  String get toggleLabel => 'Переключить подписи';
+
+  @override
+  String get subExpireReminder1h =>
+      'Остался 1 час. Если вы уже продлили, то обновите подписку.';
+
+  @override
+  String get speedtest => 'Спидтест';
+
+  @override
+  String get geodataLoader => 'Geo: экономия памяти';
+
+  @override
+  String get onlyStatisticsProxyDesc =>
+      'При включении учитывается только трафик через прокси';
+
+  @override
+  String get liveNotificationTypeDesc =>
+      'Выберите, что отображать в строке состояния и чипе';
+
+  @override
+  String get dataChangedSave => 'Обнаружены изменения данных. Сохранить их?';
+
+  @override
+  String get overwriteTypeCustomDesc =>
+      'Пользовательский режим: полная настройка групп прокси и правил';
+
+  @override
+  String get ruleDomain => 'Домен';
+
+  @override
+  String get proxyFilter => 'Фильтр узлов';
+
+  @override
+  String get followProfile => 'Как в профиле';
+
+  @override
+  String get checkUpdateStatus => 'Проверить продление';
+
+  @override
+  String streakDaysCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дней',
+      many: '$count дней',
+      few: '$count дня',
+      one: '$count день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addProxies => 'Добавить прокси';
+
+  @override
+  String get dataCollectionContent =>
+      'Это приложение использует Firebase Crashlytics для сбора информации о сбоях, чтобы повысить стабильность.\nСобираемые данные включают сведения об устройстве и подробности сбоя и не содержат личных конфиденциальных данных.\nЭту функцию можно отключить в настройках.';
+
+  @override
+  String get themeDesc => 'Тёмный режим и настройка цветов';
+
+  @override
+  String get statusPartialOutages => 'Частичные проблемы';
+
+  @override
+  String get updateNow => 'Обновить';
+
+  @override
+  String get expressiveScheme => 'Экспрессивная';
+
+  @override
+  String get hostsDesc => 'Добавить записи hosts';
+
+  @override
+  String get lieNetSettings => 'Настройки LieNetwork';
+
+  @override
+  String get networkException =>
+      'Ошибка сети. Проверьте подключение и повторите попытку';
+
+  @override
+  String get noSubscriptionFound => 'Подписка не добавлена';
+
+  @override
+  String get excludeDesc =>
+      'Скрывать приложение из недавних задач, когда оно в фоне';
+
+  @override
+  String get allowBypassDesc =>
+      'При включении некоторые приложения направляют трафик напрямую';
+
+  @override
+  String get loopbackDesc => 'Для снятия ограничения loopback у UWP-приложений';
+
+  @override
+  String get be => 'Беларуская';
+
+  @override
+  String get multipleValuesTip => 'Разделяйте несколько значений запятыми';
+
+  @override
+  String get tcpConcurrentDesc =>
+      'При включении разрешает параллельные TCP-подключения';
+
+  @override
+  String get uk => 'Українська';
+
+  @override
+  String get geodataLoaderDesc =>
+      'При включении используется Geo-загрузчик с низким потреблением памяти';
+
+  @override
+  String get liveNotificationType => 'Отображение в Live-уведомлении';
+
+  @override
+  String get fileDesc => 'Загрузить файл профиля напрямую';
+
+  @override
+  String get fallback => 'Fallback';
+
+  @override
+  String get restoreFromWebDAVDesc => 'Восстановить данные из WebDAV';
+
+  @override
+  String get aboutFork => 'Форк FlClash';
+
+  @override
+  String get selectAppTitle => 'Выбрать приложение / процесс';
+
+  @override
+  String get matchTargetDesc =>
+      'Куда направляются правила с целью MATCH-TARGET. По умолчанию — цель последнего правила MATCH этого профиля.';
+
+  @override
+  String newVersionAvailable(String version) {
+    return 'Доступно обновление $version';
+  }
+
+  @override
+  String get selectMatchTarget => 'Выбрать MATCH-TARGET';
+
+  @override
+  String hoursCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count часа',
+      many: '$count часов',
+      few: '$count часа',
+      one: '$count час',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusExpired => 'Истекла';
+
+  @override
+  String get streakNoRestoresLeft =>
+      'Лимит восстановлений на этот месяц исчерпан (максимум 3).';
+
+  @override
+  String get batteryOptimizationDesc =>
+      'Чтобы приложение работало в фоне, отключите для него оптимизацию батареи. Нажмите, чтобы перейти к настройкам.';
+
+  @override
+  String get createProfile => 'Создать профиль';
+
+  @override
+  String streakNotificationBody(Object count) {
+    return 'Вы ещё не заходили в LieNetwork сегодня. Подключитесь до 00:00 МСК, чтобы сохранить стрик в $count дн.!';
+  }
+
+  @override
+  String get liveNotificationTypeSpeed => 'Скорость сети (Download + Upload)';
+
+  @override
+  String get speedtestRunAgain => 'Измерить ещё раз';
+
+  @override
+  String get networkDesc => 'Настройки, связанные с сетью';
+
+  @override
+  String get ruleProcessHint => 'Имя процесса или пакета (PROCESS-NAME)';
+
+  @override
+  String get updateLater => 'Позже';
+
+  @override
+  String get userProfileHeader => '// ПОЛЬЗОВАТЕЛЬ';
+
+  @override
+  String get dnsDesc => 'Настройки, связанные с DNS';
+
+  @override
+  String get geoOptions => 'Настройки Geo';
+
+  @override
+  String get kk => 'Қазақша';
+
+  @override
+  String get streakRuleStorage =>
+      '• Огонёк хранится локально на вашем устройстве и удалится только при удалении приложения.';
+
+  @override
+  String get serverStatus => 'Статус серверов';
+
+  @override
+  String get speedtestError => 'Ошибка соединения';
+
+  @override
+  String get streakRuleRestore =>
+      '• За один календарный месяц стрик можно восстановить до 3 раз в случае пропуска дня.';
+
+  @override
+  String get localBackupDesc => 'Резервное копирование данных локально';
+
+  @override
+  String get subscriptionExpiredDesc =>
+      'Срок действия вашей подписки LieSub истёк. Продлите её в Telegram-боте или активируйте новую.';
+
+  @override
+  String get confirmOverwriteTip =>
+      'После подтверждения существующие данные будут перезаписаны';
+
+  @override
+  String get palette => 'Палитра';
+
+  @override
+  String get configDataDetected => 'В конфигурации обнаружены данные';
+
+  @override
+  String get streakActiveToday =>
+      'Огонёк горит! Подключение сегодня выполнено.';
+
+  @override
+  String get subscriptionInactive => 'Подписка не активна';
+
+  @override
+  String get standardModeDesc =>
+      'Стандартный режим: переопределяет базовую конфигурацию и позволяет просто добавлять правила';
+
+  @override
+  String get speedtestUnitMbps => 'Мбит/с';
+
+  @override
+  String get noHotKey => 'Горячих клавиш пока нет';
+
+  @override
+  String get autoLaunchDesc => 'Запускаться автоматически при старте системы';
+
+  @override
+  String get nameserver => 'DNS-сервер';
+
+  @override
+  String get includeAllProxiesTip =>
+      'Подключает все прокси вне групп; ниже можно добавить дополнительные группы прокси';
+
+  @override
+  String get includeAllProxyProvidersTip =>
+      'При включении переопределяет подключённых провайдеров прокси';
+
+  @override
+  String get proxyGroupNameDuplicate =>
+      'Название группы прокси уже используется';
+
+  @override
+  String get unifiedDelayDesc =>
+      'Убирает лишние задержки, например рукопожатие';
+
+  @override
+  String selectedCountTitle(Object count) {
+    return 'Выбрано: $count';
+  }
+
+  @override
+  String get liveNotificationDesc =>
+      'Отображать ник подписки и скорость в шторке';
+
+  @override
+  String get nameserverPolicy => 'Политика DNS-серверов';
+
+  @override
+  String statusPartialOutagesDesc(Object up, Object total) {
+    return 'Работают $up из $total';
+  }
+
+  @override
+  String get serverNotRespondingReconnecting =>
+      'Сервер перестал отвечать. Переподключение...';
+
+  @override
+  String get overwriteTypeCustom => 'Пользовательский';
+
+  @override
+  String get statusOperational => 'Доступен';
+
+  @override
+  String get statusCheckHistory => 'История проверок';
+
+  @override
+  String get fruitSaladScheme => 'Фруктовый микс';
+
+  @override
+  String get supportProject => 'Поддержать проект';
+
+  @override
+  String get applicationDesc => 'Настройки, связанные с приложением';
+
+  @override
+  String get updateSubscription => 'Обновить подписку';
+
+  @override
+  String get ruleTargetDirect => 'DIRECT';
+
+  @override
+  String get forceRestartCoreTip =>
+      'Вы уверены, что хотите принудительно перезапустить ядро?';
+
+  @override
+  String entriesCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count записи',
+      many: '$count записей',
+      few: '$count записи',
+      one: '$count запись',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get statusAllDownDesc => 'Все мониторы сообщают об ошибке';
+
+  @override
+  String get ipcidr => 'IP/CIDR';
+
+  @override
+  String get dashboardLieNet => 'Панель LieNetwork';
+
+  @override
+  String get supportEmail => 'Электронная почта';
+
+  @override
+  String get ruleActionDirectBadge => 'DIRECT';
+
+  @override
+  String get onDemandDesc =>
+      'Настройте состояние работы приложения для определённых сценариев';
+
+  @override
+  String get authenticationDesc =>
+      'Требовать учётные данные для локального порта прокси, чтобы другие приложения не могли использовать его';
+
+  @override
+  String get speedtestDisclaimer =>
+      'Проверка скорости выполняется через сторонние сервисы. Реальная скорость может отличаться или быть измерена неточно.';
+
+  @override
+  String get supportLieNet => 'Поддержка LieNetwork';
+
+  @override
+  String get geoAutoUpdateIntervalTip =>
+      'Интервал автообновления должен быть больше 0';
+
+  @override
+  String get subscriptionUpdated => 'Подписка обновлена';
+
+  @override
+  String get addWidget => 'Добавить виджет';
+
+  @override
+  String get vpnDisconnected => 'Защита отключена';
+
+  @override
+  String get resourcesDesc => 'Сведения о внешних ресурсах';
+
+  @override
+  String get speedtestDesc => 'Тест скорости соединения';
+
+  @override
+  String get statusChecking => 'Проверка серверов...';
+
+  @override
+  String get externalFetch => 'Внешнее получение';
+
+  @override
+  String get includeAllProxyProviders => 'Включить всех провайдеров прокси';
+
+  @override
+  String get speedtestGaugeUnit => 'МБИТ/С';
+
+  @override
+  String get expirationDate => 'ДАТА ОКОНЧАНИЯ';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get clear => 'Clear';
 }

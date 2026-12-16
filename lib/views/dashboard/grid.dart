@@ -8,14 +8,12 @@ import 'layout.dart';
 import 'widgets/card.dart';
 import 'widgets/widgets.dart';
 
-// Narrower columns leave a pair of service cells too tight for a status, so
-// the card stacks them in one.
-const _servicePairColumnMin = 290.0;
-
 extension DashboardWidgetGrid on DashboardWidget {
   bool get fillsRow => switch (this) {
     DashboardWidget.currentOutbound ||
     DashboardWidget.networkSpeed ||
+    DashboardWidget.subscriptionStatus ||
+    DashboardWidget.serverStatus ||
     DashboardWidget.outboundMode ||
     DashboardWidget.vpnButton ||
     DashboardWidget.networkTakeover => true,
@@ -34,6 +32,8 @@ extension DashboardWidgetGrid on DashboardWidget {
     DashboardWidget.outboundMode ||
     DashboardWidget.vpnButton ||
     DashboardWidget.networkTakeover => heights.control,
+    DashboardWidget.subscriptionStatus ||
+    DashboardWidget.serverStatus ||
     DashboardWidget.serviceStatus ||
     DashboardWidget.profiles ||
     DashboardWidget.intranetIp ||
@@ -49,6 +49,8 @@ extension DashboardWidgetGrid on DashboardWidget {
     DashboardWidget.vpnButton ||
     DashboardWidget.networkTakeover => false,
     DashboardWidget.currentOutbound ||
+    DashboardWidget.subscriptionStatus ||
+    DashboardWidget.serverStatus ||
     DashboardWidget.serviceStatus ||
     DashboardWidget.profiles ||
     DashboardWidget.proxyGroups ||
@@ -77,26 +79,21 @@ extension DashboardWidgetGrid on DashboardWidget {
         const SpeedCard(direction: TrafficDirection.upload),
         const SpeedCard(direction: TrafficDirection.download),
       ),
+      DashboardWidget.subscriptionStatus => const SubscriptionStatusCard(),
+      DashboardWidget.serverStatus => const ServerStatusCard(),
       DashboardWidget.outboundMode => const OutboundModeBar(),
       DashboardWidget.vpnButton => const VpnTile(),
       DashboardWidget.networkTakeover => pair(
         const NetworkTakeoverTile(TakeoverSwitch.systemProxy),
         const NetworkTakeoverTile(TakeoverSwitch.tun),
       ),
-      DashboardWidget.serviceStatus => WidthBuilder(
-        builder: (context, width) {
-          final scale = DashboardDensityScope.scaleOf(context);
-          return ServiceStatusCard(
-            columns: width >= _servicePairColumnMin * scale ? 2 : 1,
-          );
-        },
-      ),
+      DashboardWidget.serviceStatus ||
+      DashboardWidget.memoryInfo ||
+      DashboardWidget.usageToday => const SizedBox.shrink(),
       DashboardWidget.profiles => const ProfilesCard(),
       DashboardWidget.proxyGroups => const ProxyGroupsSummaryCard(),
       DashboardWidget.connectionStats => const ConnectionStatsCard(),
       DashboardWidget.intranetIp => const IntranetIpCard(),
-      DashboardWidget.memoryInfo => const MemoryInfo(),
-      DashboardWidget.usageToday => const UsageTodayCard(),
     };
   }
 }

@@ -1935,7 +1935,7 @@ void main() {
     await tester.pump();
 
     expect(container.read(currentProfileProvider)?.selectedMap, {'G': 'B'});
-    expect(container.read(patchClashConfigProvider).mode, Mode.global);
+    expect(container.read(patchClashConfigProvider).mode, Mode.rule);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
@@ -1994,12 +1994,12 @@ void main() {
 
       dashboard(2, generalSettings(mode: 'global'));
       await tester.pump(const Duration(milliseconds: 200));
-      expect(container.read(patchClashConfigProvider).mode, Mode.global);
+      expect(container.read(patchClashConfigProvider).mode, Mode.rule);
       dashboard(3, generalSettings(mode: 'global', logLevel: 'info'));
       await pastDebounce(tester);
 
       final kept = container.read(patchClashConfigProvider);
-      expect((kept.mode, kept.logLevel), (Mode.global, LogLevel.info));
+      expect((kept.mode, kept.logLevel), (Mode.rule, LogLevel.info));
       expect(patches, isEmpty);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -2016,7 +2016,7 @@ void main() {
       await pastDebounce(tester);
 
       expect(patches.map((patch) => (patch.mode, patch.allowLan)), [
-        ('global', true),
+        ('rule', true),
       ]);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -2034,7 +2034,7 @@ void main() {
       await pastDebounce(tester);
 
       expect(patches.map((patch) => (patch.mode, patch.geoUpdateInterval)), [
-        ('global', 12),
+        ('rule', 12),
       ]);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -2048,9 +2048,9 @@ void main() {
       dashboard(2, generalSettings(mode: 'global', mixedPort: 0));
       await pastDebounce(tester);
 
-      expect(container.read(patchClashConfigProvider).mode, Mode.global);
+      expect(container.read(patchClashConfigProvider).mode, Mode.rule);
       expect(patches.map((patch) => (patch.mode, patch.mixedPort)), [
-        ('global', 7890),
+        ('rule', 7890),
       ]);
 
       await tester.pumpWidget(const SizedBox.shrink());
@@ -2697,7 +2697,7 @@ void main() {
         );
         final kept = container.read(patchClashConfigProvider);
         expect(kept.mixedPort, 7890);
-        expect(kept.mode, Mode.global);
+        expect(kept.mode, Mode.rule);
         expect(kept.allowLan, isTrue);
 
         harness.feeds.events.add(const [EventsResynced()]);

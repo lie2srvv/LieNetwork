@@ -6,7 +6,10 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/window.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/l10n/l10n.dart';
+import 'package:fl_clash/manager/app_update_manager.dart';
 import 'package:fl_clash/manager/hotkey_manager.dart';
+import 'package:fl_clash/manager/payment_manager.dart';
+import 'package:fl_clash/manager/streak_manager.dart';
 import 'package:fl_clash/manager/manager.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -69,6 +72,11 @@ class ApplicationState extends ConsumerState<Application> {
   void initState() {
     super.initState();
     SystemNavigator.setFrameworkHandlesBack(true);
+    ref.listenManual(coreStatusProvider, (previous, next) {
+      if (next == CoreStatus.connected) {
+        unawaited(StreakManager.instance.onSuccessfulConnection());
+      }
+    });
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) async {
       if (globalState.navigatorKey.currentContext != null) {
         await bootstrap.attach();
@@ -76,6 +84,14 @@ class ApplicationState extends ConsumerState<Application> {
         exit(0);
       }
       _autoUpdateProfilesTask();
+      unawaited(
+        SubscriptionReminderManager.checkSubscriptionExpiry(
+          ref.read(currentProfileProvider),
+        ),
+      );
+      unawaited(StreakManager.instance.init());
+      unawaited(LiePaymentManager.checkPendingPayment(ref));
+      unawaited(AppUpdateManager.autoCheckUpdate(ref));
       _initLink();
       if (!safeModeBuild) {
         unawaited(app?.initShortcuts());

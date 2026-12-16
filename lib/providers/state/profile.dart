@@ -267,3 +267,22 @@ Map<String, int> profileProviders(Ref ref) {
       if (profile.type != ProfileType.custom) profile.realLabel: profile.id,
   };
 }
+
+/// The LieNetwork subscription that should keep the app unlocked.
+final activeSubscriptionProfileProvider = Provider<Profile?>((ref) {
+  final currentProfile = ref.watch(currentProfileProvider);
+  if (hasActiveLieNetSubscription(currentProfile)) {
+    return currentProfile;
+  }
+  final profiles = ref.watch(profilesProvider);
+  for (final profile in profiles) {
+    if (hasActiveLieNetSubscription(profile)) {
+      return profile;
+    }
+  }
+  return null;
+});
+
+final hasActiveSubscriptionProvider = Provider<bool>((ref) {
+  return ref.watch(activeSubscriptionProfileProvider) != null;
+});

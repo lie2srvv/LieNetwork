@@ -5,12 +5,16 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'l10n_be.dart';
 import 'l10n_en.dart';
 import 'l10n_es.dart';
 import 'l10n_fr.dart';
 import 'l10n_ja.dart';
+import 'l10n_kk.dart';
 import 'l10n_ko.dart';
 import 'l10n_ru.dart';
+import 'l10n_tt.dart';
+import 'l10n_uk.dart';
 import 'l10n_zh.dart';
 
 // ignore_for_file: type=lint
@@ -96,12 +100,16 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('be'),
     Locale('en'),
     Locale('es'),
     Locale('fr'),
     Locale('ja'),
+    Locale('kk'),
     Locale('ko'),
     Locale('ru'),
+    Locale('tt'),
+    Locale('uk'),
     Locale('zh'),
   ];
 
@@ -894,13 +902,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendFromPhonePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.'**
+  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets LieNetwork reach the local network. Turn it on in the app\'s settings.'**
   String get sendFromPhonePermissionDenied;
 
   /// No description provided for @sendFromPhonePageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send a link to FlClash'**
+  /// **'Send a link to LieNetwork'**
   String get sendFromPhonePageTitle;
 
   /// No description provided for @sendFromPhonePageHint.
@@ -930,7 +938,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareQrcodeTip.
   ///
   /// In en, this message translates to:
-  /// **'Scan with FlClash on another device to import this profile.'**
+  /// **'Scan with LieNetwork on another device to import this profile.'**
   String get shareQrcodeTip;
 
   /// No description provided for @qrcodeTooLongTip.
@@ -2676,7 +2684,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
+  /// **'Before using LieNetwork (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
   String get disclaimerDesc;
 
   /// No description provided for @disclaimerSoftwareTitle.
@@ -4662,7 +4670,7 @@ abstract class AppLocalizations {
   /// No description provided for @helperCorruptTip.
   ///
   /// In en, this message translates to:
-  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.'**
+  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall LieNetwork to restore it.'**
   String get helperCorruptTip;
 
   /// No description provided for @helperInsecureDirTip.
@@ -4686,13 +4694,13 @@ abstract class AppLocalizations {
   /// No description provided for @coreBlockedByPolicyTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.'**
+  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow LieNetwork in that policy or turn it off, then try again.'**
   String coreBlockedByPolicyTip(Object code);
 
   /// No description provided for @coreBlockedBySmartAppControlTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.'**
+  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start LieNetwork again. Smart App Control cannot be turned back on without reinstalling Windows.'**
   String get coreBlockedBySmartAppControlTip;
 
   /// No description provided for @hideFromList.
@@ -6150,7 +6158,7 @@ abstract class AppLocalizations {
   /// No description provided for @initFailedTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
+  /// **'LieNetwork ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
   String get initFailedTip;
 
   /// No description provided for @errorDetails.
@@ -7608,7 +7616,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmEnableTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
+  /// **'LieNetwork will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
   String get mitmEnableTip;
 
   /// No description provided for @generateCertificate.
@@ -7626,7 +7634,7 @@ abstract class AppLocalizations {
   /// No description provided for @regenerateCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
+  /// **'The new certificate replaces the current one, which LieNetwork takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
   String get regenerateCertificateTip;
 
   /// No description provided for @exportCertificate.
@@ -7764,7 +7772,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmInstallSystemCaTip.
   ///
   /// In en, this message translates to:
-  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a FlClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
+  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a LieNetwork MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
   String get mitmInstallSystemCaTip;
 
   /// No description provided for @mitmInstallUserCaTip.
@@ -7800,7 +7808,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmOldSystemCertificateLeftTip.
   ///
   /// In en, this message translates to:
-  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.'**
+  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow LieNetwork root access in your root manager and regenerate, or remove the LieNetwork MITM CA module there and restart.'**
   String mitmOldSystemCertificateLeftTip(Object name);
 
   /// No description provided for @removeCertificate.
@@ -7842,7 +7850,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmRemoveSystemCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.'**
+  /// **'The LieNetwork MITM CA root module added the certificate to the system. Allow LieNetwork root access in your root manager and try again, or remove the module there and restart.'**
   String get mitmRemoveSystemCertificateTip;
 
   /// No description provided for @mitmDecryptHost.
@@ -7854,7 +7862,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmDecryptHostTip.
   ///
   /// In en, this message translates to:
-  /// **'Add {host} to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.'**
+  /// **'Add {host} to the hostname list? LieNetwork can then read what is sent to it, cookies and passwords included.'**
   String mitmDecryptHostTip(Object host);
 
   /// No description provided for @mitmClientRefusedCertificate.
@@ -8010,7 +8018,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmClientSourceRisk.
   ///
   /// In en, this message translates to:
-  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.'**
+  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach LieNetwork from the TUN\'s address, so they may be left out.'**
   String mitmClientSourceRisk(Object addresses);
 
   /// No description provided for @mitmClientSourceTunTip.
@@ -8088,7 +8096,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipDeviceRule.
   ///
   /// In en, this message translates to:
-  /// **'This rule needs device or network details FlClash cannot read'**
+  /// **'This rule needs device or network details LieNetwork cannot read'**
   String get mitmSkipDeviceRule;
 
   /// No description provided for @mitmSkipRequirement.
@@ -8100,7 +8108,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipManagedCa.
   ///
   /// In en, this message translates to:
-  /// **'FlClash manages the CA certificate; a module cannot change it'**
+  /// **'LieNetwork manages the CA certificate; a module cannot change it'**
   String get mitmSkipManagedCa;
 
   /// No description provided for @mitmSkipProxies.
@@ -8112,13 +8120,13 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipAppOnly.
   ///
   /// In en, this message translates to:
-  /// **'A feature of the app this was written for that FlClash does not have'**
+  /// **'A feature of the app this was written for that LieNetwork does not have'**
   String get mitmSkipAppOnly;
 
   /// No description provided for @mitmSkipReflect.
   ///
   /// In en, this message translates to:
-  /// **'FlClash cannot send packets back to their sender'**
+  /// **'LieNetwork cannot send packets back to their sender'**
   String get mitmSkipReflect;
 
   /// No description provided for @mitmSkipSkipVerifyAll.
@@ -8484,7 +8492,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRestartTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash closes to install the update and opens again when it is done.'**
+  /// **'LieNetwork closes to install the update and opens again when it is done.'**
   String get updateRestartTip;
 
   /// No description provided for @updateDownloadFailed.
@@ -8916,7 +8924,7 @@ abstract class AppLocalizations {
   /// No description provided for @tailnetStartHint.
   ///
   /// In en, this message translates to:
-  /// **'Tailscale will connect automatically when the FlClash service starts.'**
+  /// **'Tailscale will connect automatically when the LieNetwork service starts.'**
   String get tailnetStartHint;
 
   /// No description provided for @tailnetRetryHint.
@@ -9156,7 +9164,7 @@ abstract class AppLocalizations {
   /// No description provided for @meshSubnetBypassNote.
   ///
   /// In en, this message translates to:
-  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.'**
+  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through LieNetwork.'**
   String get meshSubnetBypassNote;
 
   /// No description provided for @deviceName.
@@ -9356,6 +9364,1860 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @subExpiredNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscription has expired. If you have already renewed, please update your subscription.'**
+  String get subExpiredNotice;
+
+  /// No description provided for @matchTargetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match target'**
+  String get matchTargetTitle;
+
+  /// No description provided for @batteryOptimizationStatusTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Due to system limitations, the battery optimization status cannot be read correctly while running'**
+  String get batteryOptimizationStatusTip;
+
+  /// No description provided for @personalAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Account'**
+  String get personalAccount;
+
+  /// tsarOfDonations
+  ///
+  /// In en, this message translates to:
+  /// **'Tsar of Donations'**
+  String get tsarOfDonations;
+
+  /// No description provided for @addressHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'WebDAV server address'**
+  String get addressHelp;
+
+  /// No description provided for @proxyGroupNameEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy group name cannot be empty'**
+  String get proxyGroupNameEmpty;
+
+  /// No description provided for @statusMonitors.
+  ///
+  /// In en, this message translates to:
+  /// **'// MONITORS'**
+  String get statusMonitors;
+
+  /// No description provided for @appendSystemDnsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Force-append the system DNS to the configuration'**
+  String get appendSystemDnsTip;
+
+  /// No description provided for @scanQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR Code'**
+  String get scanQrCode;
+
+  /// No description provided for @connectionsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View current connection data'**
+  String get connectionsDesc;
+
+  /// notificationCard
+  ///
+  /// In en, this message translates to:
+  /// **'Branded card'**
+  String get notificationCard;
+
+  /// No description provided for @liveNotificationTypeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom text'**
+  String get liveNotificationTypeCustom;
+
+  /// No description provided for @notLieNetSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a LieSub subscription'**
+  String get notLieNetSubscription;
+
+  /// renew
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get renew;
+
+  /// No description provided for @changeSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change subscription'**
+  String get changeSubscription;
+
+  /// No description provided for @advancedConfigDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Provides diverse configuration options'**
+  String get advancedConfigDesc;
+
+  /// No description provided for @statusUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get statusUpdated;
+
+  /// No description provided for @overrideMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Override mode'**
+  String get overrideMode;
+
+  /// No description provided for @networkDetection.
+  ///
+  /// In en, this message translates to:
+  /// **'Pub. IP'**
+  String get networkDetection;
+
+  /// No description provided for @fidelityScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Fidelity'**
+  String get fidelityScheme;
+
+  /// No description provided for @ruleApp.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get ruleApp;
+
+  /// No description provided for @crashlytics.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash analytics'**
+  String get crashlytics;
+
+  /// No description provided for @noAddedRulesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No rules added yet. Add a domain or app above.'**
+  String get noAddedRulesYet;
+
+  /// No description provided for @proxyGroupDetectedAbnormal.
+  ///
+  /// In en, this message translates to:
+  /// **'The current proxy group is abnormal'**
+  String get proxyGroupDetectedAbnormal;
+
+  /// No description provided for @checkUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get checkUpdates;
+
+  /// No description provided for @routeModeConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Use config'**
+  String get routeModeConfig;
+
+  /// No description provided for @ruleSelectAppTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Select app or process'**
+  String get ruleSelectAppTooltip;
+
+  /// No description provided for @hotkeyManagementDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Control the app with the keyboard'**
+  String get hotkeyManagementDesc;
+
+  /// No description provided for @statusAllSystemsOperational.
+  ///
+  /// In en, this message translates to:
+  /// **'All systems operational'**
+  String get statusAllSystemsOperational;
+
+  /// No description provided for @statusAllAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'All servers operational ({count})'**
+  String statusAllAvailable(Object count);
+
+  /// No description provided for @ruleAddedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule added successfully'**
+  String get ruleAddedSuccess;
+
+  /// No description provided for @speedtestTestingPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring latency (Ping)...'**
+  String get speedtestTestingPing;
+
+  /// liveNotificationTypeSpeedUp
+  ///
+  /// In en, this message translates to:
+  /// **'Upload speed'**
+  String get liveNotificationTypeSpeedUp;
+
+  /// No description provided for @speedtestPing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ping'**
+  String get speedtestPing;
+
+  /// No description provided for @dataLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'DATA LIMIT'**
+  String get dataLimit;
+
+  /// No description provided for @vpnTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes take effect after restarting the VPN'**
+  String get vpnTip;
+
+  /// No description provided for @subscriptionExpiringIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expires in {time}'**
+  String subscriptionExpiringIn(String time);
+
+  /// No description provided for @speedtestCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Test completed successfully'**
+  String get speedtestCompleted;
+
+  /// No description provided for @selectProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Select proxies'**
+  String get selectProxies;
+
+  /// No description provided for @autoSetSystemDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-set system DNS'**
+  String get autoSetSystemDns;
+
+  /// No description provided for @interfaceNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Network interface used for outbound connections'**
+  String get interfaceNameDesc;
+
+  /// No description provided for @restartCoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to restart the core?'**
+  String get restartCoreTip;
+
+  /// No description provided for @addRulesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom direct routing rules (DIRECT)'**
+  String get addRulesDesc;
+
+  /// No description provided for @speedtestTestingDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing download speed...'**
+  String get speedtestTestingDownload;
+
+  /// subscriptionExpiredWarning
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription has expired'**
+  String get subscriptionExpiredWarning;
+
+  /// No description provided for @tonalSpotScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Tonal spot'**
+  String get tonalSpotScheme;
+
+  /// No description provided for @quickFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick fill'**
+  String get quickFill;
+
+  /// No description provided for @ruleInputEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Input field cannot be empty'**
+  String get ruleInputEmpty;
+
+  /// No description provided for @checkUpdatesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check if a newer version is available'**
+  String get checkUpdatesDesc;
+
+  /// No description provided for @excludeType.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude type'**
+  String get excludeType;
+
+  /// No description provided for @colorSchemes.
+  ///
+  /// In en, this message translates to:
+  /// **'Color schemes'**
+  String get colorSchemes;
+
+  /// No description provided for @selectSubRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a sub-rule'**
+  String get selectSubRule;
+
+  /// No description provided for @liveNotificationTypeServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Current server (country)'**
+  String get liveNotificationTypeServer;
+
+  /// No description provided for @speedtestStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get speedtestStop;
+
+  /// No description provided for @ruleAlreadyExists.
+  ///
+  /// In en, this message translates to:
+  /// **'This rule already exists'**
+  String get ruleAlreadyExists;
+
+  /// No description provided for @tapToInsertSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to paste subscription'**
+  String get tapToInsertSubscription;
+
+  /// No description provided for @shrink.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get shrink;
+
+  /// No description provided for @subExpiringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expiring soon'**
+  String get subExpiringTitle;
+
+  /// No description provided for @proxiesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxies are empty'**
+  String get proxiesEmpty;
+
+  /// No description provided for @sourceIp.
+  ///
+  /// In en, this message translates to:
+  /// **'Source IP'**
+  String get sourceIp;
+
+  /// No description provided for @statusNoMonitors.
+  ///
+  /// In en, this message translates to:
+  /// **'No monitor data'**
+  String get statusNoMonitors;
+
+  /// No description provided for @routeModeBypassPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Bypass private addresses'**
+  String get routeModeBypassPrivate;
+
+  /// No description provided for @enterSubscriptionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter LieSub subscription URL'**
+  String get enterSubscriptionUrl;
+
+  /// No description provided for @subscriptionInvalidOrEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription contains no servers or is invalid'**
+  String get subscriptionInvalidOrEmpty;
+
+  /// No description provided for @routeAddressDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure the listened route addresses'**
+  String get routeAddressDesc;
+
+  /// No description provided for @backupAndRestoreDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync data via WebDAV or files'**
+  String get backupAndRestoreDesc;
+
+  /// No description provided for @basicConfigDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Modify the basic configuration globally'**
+  String get basicConfigDesc;
+
+  /// No description provided for @inputCorrectHotkey.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid hotkey'**
+  String get inputCorrectHotkey;
+
+  /// No description provided for @ruleName.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule name'**
+  String get ruleName;
+
+  /// No description provided for @ruleDomainHint.
+  ///
+  /// In en, this message translates to:
+  /// **'example.com (DOMAIN-SUFFIX)'**
+  String get ruleDomainHint;
+
+  /// No description provided for @neutralScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get neutralScheme;
+
+  /// No description provided for @subscriptionRequiredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'An active LieSub subscription is required to use the application. Activate access via URL or QR code.'**
+  String get subscriptionRequiredDesc;
+
+  /// No description provided for @speedtestDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get speedtestDownload;
+
+  /// No description provided for @application.
+  ///
+  /// In en, this message translates to:
+  /// **'Application'**
+  String get application;
+
+  /// notificationCardDesc
+  ///
+  /// In en, this message translates to:
+  /// **'Show speed, server and ping in a custom notification card'**
+  String get notificationCardDesc;
+
+  /// No description provided for @insertSubscriptionUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste URL'**
+  String get insertSubscriptionUrl;
+
+  /// No description provided for @restoreFromFileDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore data from a file'**
+  String get restoreFromFileDesc;
+
+  /// No description provided for @proxyDetectedAbnormal.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected proxies are abnormal'**
+  String get proxyDetectedAbnormal;
+
+  /// No description provided for @latestVersionInstalled.
+  ///
+  /// In en, this message translates to:
+  /// **'You are using the latest version'**
+  String get latestVersionInstalled;
+
+  /// No description provided for @onlyIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon only'**
+  String get onlyIcon;
+
+  /// No description provided for @basicConfig.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic configuration'**
+  String get basicConfig;
+
+  /// No description provided for @geoAutoUpdateInterval.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-update interval'**
+  String get geoAutoUpdateInterval;
+
+  /// No description provided for @silentLaunchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start in the background'**
+  String get silentLaunchDesc;
+
+  /// No description provided for @liveNotificationTypeUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get liveNotificationTypeUsername;
+
+  /// No description provided for @scriptModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Script mode: uses external extension scripts to override the configuration in one click'**
+  String get scriptModeDesc;
+
+  /// No description provided for @supportMessengerMaxSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact on MAX'**
+  String get supportMessengerMaxSubtitle;
+
+  /// No description provided for @includeAllProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Include all proxies'**
+  String get includeAllProxies;
+
+  /// No description provided for @subExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expired'**
+  String get subExpiredTitle;
+
+  /// No description provided for @updateCheckError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to check for updates'**
+  String get updateCheckError;
+
+  /// No description provided for @proxyProvidersNotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy providers cannot be empty'**
+  String get proxyProvidersNotEmpty;
+
+  /// No description provided for @overrideAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Override'**
+  String get overrideAction;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @subscriptionActivating.
+  ///
+  /// In en, this message translates to:
+  /// **'Activating subscription from clipboard...'**
+  String get subscriptionActivating;
+
+  /// No description provided for @selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get selected;
+
+  /// No description provided for @proxyNameserver.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy nameserver'**
+  String get proxyNameserver;
+
+  /// renewSubscription
+  ///
+  /// In en, this message translates to:
+  /// **'Renew subscription'**
+  String get renewSubscription;
+
+  /// No description provided for @subscriptionFoundInClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription found in clipboard'**
+  String get subscriptionFoundInClipboard;
+
+  /// No description provided for @proxyProviderDetectedAbnormal.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected proxy providers are abnormal'**
+  String get proxyProviderDetectedAbnormal;
+
+  /// No description provided for @hotkeyConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Hotkey conflict'**
+  String get hotkeyConflict;
+
+  /// No description provided for @ipv6InboundDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow IPv6 inbound'**
+  String get ipv6InboundDesc;
+
+  /// No description provided for @systemProxyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the system proxy'**
+  String get systemProxyDesc;
+
+  /// streakRuleTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Fire Streak Rules'**
+  String get streakRuleTitle;
+
+  /// No description provided for @autoCloseConnectionsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Close connections automatically after switching nodes'**
+  String get autoCloseConnectionsDesc;
+
+  /// No description provided for @crashlyticsTip.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, crash logs without sensitive information are uploaded automatically when the app crashes'**
+  String get crashlyticsTip;
+
+  /// No description provided for @preferH3Desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer HTTP/3 for DoH'**
+  String get preferH3Desc;
+
+  /// No description provided for @searchAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search app or process...'**
+  String get searchAppHint;
+
+  /// No description provided for @addSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Add subscription'**
+  String get addSubscription;
+
+  /// No description provided for @tt.
+  ///
+  /// In en, this message translates to:
+  /// **'TikTok / Memes ⚡'**
+  String get tt;
+
+  /// No description provided for @logsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured log records'**
+  String get logsDesc;
+
+  /// streakRestoredSuccess
+  ///
+  /// In en, this message translates to:
+  /// **'Streak restored successfully!'**
+  String get streakRestoredSuccess;
+
+  /// No description provided for @supportLieNetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'LieNetwork Customer Support'**
+  String get supportLieNetTitle;
+
+  /// No description provided for @aboutForkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Open original FlClash repository'**
+  String get aboutForkDesc;
+
+  /// No description provided for @readyToTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to test'**
+  String get readyToTest;
+
+  /// No description provided for @ruleContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get ruleContent;
+
+  /// No description provided for @vpnConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN Connected'**
+  String get vpnConnected;
+
+  /// streakRestoreButton
+  ///
+  /// In en, this message translates to:
+  /// **'Restore streak'**
+  String get streakRestoreButton;
+
+  /// No description provided for @selectProxyProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Select proxy providers'**
+  String get selectProxyProviders;
+
+  /// No description provided for @speedtestTestingUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Testing upload speed...'**
+  String get speedtestTestingUpload;
+
+  /// No description provided for @aboutAppDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure network infrastructure and high-speed tunnels for personal traffic encryption with TLS 1.3 standard.'**
+  String get aboutAppDesc;
+
+  /// No description provided for @lieNetSettingsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification and personalization options'**
+  String get lieNetSettingsDesc;
+
+  /// No description provided for @liveNotificationCustomTextDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Text displayed in Live notification'**
+  String get liveNotificationCustomTextDesc;
+
+  /// No description provided for @liveNotificationCustomText.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom text'**
+  String get liveNotificationCustomText;
+
+  /// No description provided for @statusDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Down'**
+  String get statusDown;
+
+  /// streakFlameTitle
+  ///
+  /// In en, this message translates to:
+  /// **'Fire Streak'**
+  String get streakFlameTitle;
+
+  /// No description provided for @dataUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'USED'**
+  String get dataUsed;
+
+  /// No description provided for @showNotificationStopActionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Show a stop button on the persistent notification. Turn it off if your system keeps the notification expanded because of it'**
+  String get showNotificationStopActionDesc;
+
+  /// streakMilestoneCongrats
+  ///
+  /// In en, this message translates to:
+  /// **'Awesome! {count} days streak milestone reached!'**
+  String streakMilestoneCongrats(Object count);
+
+  /// No description provided for @restoreException.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore error'**
+  String get restoreException;
+
+  /// No description provided for @subRuleEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-rule is empty'**
+  String get subRuleEmpty;
+
+  /// No description provided for @contentScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Content'**
+  String get contentScheme;
+
+  /// No description provided for @dataCollectionTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Data collection notice'**
+  String get dataCollectionTip;
+
+  /// No description provided for @accountUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'USERNAME'**
+  String get accountUsername;
+
+  /// No description provided for @importFromURL.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from URL'**
+  String get importFromURL;
+
+  /// No description provided for @subscriptionFromClipboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From clipboard, URL or QR code'**
+  String get subscriptionFromClipboardHint;
+
+  /// No description provided for @speedtestStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Test'**
+  String get speedtestStart;
+
+  /// No description provided for @statusAllDown.
+  ///
+  /// In en, this message translates to:
+  /// **'All servers down'**
+  String get statusAllDown;
+
+  /// No description provided for @liveNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'Live notification'**
+  String get liveNotification;
+
+  /// No description provided for @vibrantScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibrant'**
+  String get vibrantScheme;
+
+  /// No description provided for @speedtestUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get speedtestUpload;
+
+  /// streakRuleTime
+  ///
+  /// In en, this message translates to:
+  /// **'• Streak resets daily at 00:00 MSK (12:00 AM UTC+3).'**
+  String get streakRuleTime;
+
+  /// streakInactiveToday
+  ///
+  /// In en, this message translates to:
+  /// **'Streak is out. Connect before 00:00 MSK (12:00 AM UTC+3) to light it up!'**
+  String get streakInactiveToday;
+
+  /// streakRestoresLeft
+  ///
+  /// In en, this message translates to:
+  /// **'Restores remaining this month: {count} of 3'**
+  String streakRestoresLeft(Object count);
+
+  /// No description provided for @findProcessMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Find process'**
+  String get findProcessMode;
+
+  /// No description provided for @proxyProvidersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy providers are empty'**
+  String get proxyProvidersEmpty;
+
+  /// liveNotificationTypePing
+  ///
+  /// In en, this message translates to:
+  /// **'Server ping'**
+  String get liveNotificationTypePing;
+
+  /// No description provided for @routeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Route mode'**
+  String get routeMode;
+
+  /// No description provided for @ruleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get ruleType;
+
+  /// No description provided for @excludeProxyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude proxy filter'**
+  String get excludeProxyFilter;
+
+  /// No description provided for @stackMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Stack mode'**
+  String get stackMode;
+
+  /// No description provided for @blockConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Block connection'**
+  String get blockConnection;
+
+  /// No description provided for @overrideDns.
+  ///
+  /// In en, this message translates to:
+  /// **'Override DNS'**
+  String get overrideDns;
+
+  /// No description provided for @accessControlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Control which apps use the proxy'**
+  String get accessControlDesc;
+
+  /// No description provided for @subExpireReminder3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expires in 3 days. If you have already renewed, please update your subscription.'**
+  String get subExpireReminder3d;
+
+  /// No description provided for @closeConnections.
+  ///
+  /// In en, this message translates to:
+  /// **'Close connections'**
+  String get closeConnections;
+
+  /// streakNotificationTitle
+  ///
+  /// In en, this message translates to:
+  /// **'🔥 Your streak is about to go out!'**
+  String get streakNotificationTitle;
+
+  /// No description provided for @statusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get statusActive;
+
+  /// No description provided for @geoipCode.
+  ///
+  /// In en, this message translates to:
+  /// **'GeoIP code'**
+  String get geoipCode;
+
+  /// No description provided for @vpnEnableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Route all system traffic through VpnService automatically'**
+  String get vpnEnableDesc;
+
+  /// No description provided for @speedtestUnitMs.
+  ///
+  /// In en, this message translates to:
+  /// **'ms'**
+  String get speedtestUnitMs;
+
+  /// No description provided for @accessControlSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Access control settings'**
+  String get accessControlSettings;
+
+  /// No description provided for @supportMessengerMax.
+  ///
+  /// In en, this message translates to:
+  /// **'MAX Messenger'**
+  String get supportMessengerMax;
+
+  /// No description provided for @donators.
+  ///
+  /// In en, this message translates to:
+  /// **'Donators'**
+  String get donators;
+
+  /// No description provided for @rainbowScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainbow'**
+  String get rainbowScheme;
+
+  /// No description provided for @urlDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Obtain a profile from a URL'**
+  String get urlDesc;
+
+  /// No description provided for @noRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'No records'**
+  String get noRecords;
+
+  /// liveNotificationTypeSpeedDown
+  ///
+  /// In en, this message translates to:
+  /// **'Download speed'**
+  String get liveNotificationTypeSpeedDown;
+
+  /// No description provided for @statusAllSystemsOperationalDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'All servers are in \"Operational\" status'**
+  String get statusAllSystemsOperationalDesc;
+
+  /// No description provided for @accountStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'STATUS'**
+  String get accountStatus;
+
+  /// No description provided for @geoAutoUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto update'**
+  String get geoAutoUpdate;
+
+  /// No description provided for @overrideDnsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, the DNS options in the profile are overridden'**
+  String get overrideDnsDesc;
+
+  /// No description provided for @minimizeOnExitDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Override the default system exit behavior'**
+  String get minimizeOnExitDesc;
+
+  /// No description provided for @requestsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'View recent request records'**
+  String get requestsDesc;
+
+  /// No description provided for @subscriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Required'**
+  String get subscriptionRequired;
+
+  /// No description provided for @remoteBackupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up data to WebDAV'**
+  String get remoteBackupDesc;
+
+  /// No description provided for @subscriptionNoChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription is up to date'**
+  String get subscriptionNoChanges;
+
+  /// No description provided for @overrideScript.
+  ///
+  /// In en, this message translates to:
+  /// **'Override script'**
+  String get overrideScript;
+
+  /// No description provided for @autoCheckUpdateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates automatically when the app starts'**
+  String get autoCheckUpdateDesc;
+
+  /// No description provided for @speedtestNoDataError.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to measure speed: no response from server'**
+  String get speedtestNoDataError;
+
+  /// No description provided for @subRuleNotEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub-rule cannot be empty'**
+  String get subRuleNotEmpty;
+
+  /// No description provided for @addRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Rules'**
+  String get addRules;
+
+  /// liveNotificationTypeStreak
+  ///
+  /// In en, this message translates to:
+  /// **'Streak flame'**
+  String get liveNotificationTypeStreak;
+
+  /// No description provided for @unlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'∞ Unlimited'**
+  String get unlimited;
+
+  /// No description provided for @hallOfFameHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'// Hall of Fame — Total Donations'**
+  String get hallOfFameHeader;
+
+  /// No description provided for @subExpireReminder1d.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expires in 1 day. If you have already renewed, please update your subscription.'**
+  String get subExpireReminder1d;
+
+  /// No description provided for @allowLanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow proxy access over the LAN'**
+  String get allowLanDesc;
+
+  /// No description provided for @matchTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'MATCH-TARGET'**
+  String get matchTarget;
+
+  /// No description provided for @tabAnimationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only effective in mobile view'**
+  String get tabAnimationDesc;
+
+  /// No description provided for @findProcessModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabling causes some performance loss'**
+  String get findProcessModeDesc;
+
+  /// No description provided for @defaultNameserver.
+  ///
+  /// In en, this message translates to:
+  /// **'Default nameserver'**
+  String get defaultNameserver;
+
+  /// No description provided for @proxyNameserverDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to resolve proxy node domains'**
+  String get proxyNameserverDesc;
+
+  /// No description provided for @noExpiration.
+  ///
+  /// In en, this message translates to:
+  /// **'∞ Unlimited'**
+  String get noExpiration;
+
+  /// No description provided for @addProxyProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Add proxy providers'**
+  String get addProxyProviders;
+
+  /// No description provided for @buyInTelegram.
+  ///
+  /// In en, this message translates to:
+  /// **'Get via Telegram'**
+  String get buyInTelegram;
+
+  /// No description provided for @liveNotificationTypeTraffic.
+  ///
+  /// In en, this message translates to:
+  /// **'Data used'**
+  String get liveNotificationTypeTraffic;
+
+  /// No description provided for @serverStatusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'LieNetwork servers state and uptime'**
+  String get serverStatusDesc;
+
+  /// No description provided for @expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get expand;
+
+  /// No description provided for @toggleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle labels'**
+  String get toggleLabel;
+
+  /// No description provided for @subExpireReminder1h.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription expires in 1 hour. If you have already renewed, please update your subscription.'**
+  String get subExpireReminder1h;
+
+  /// No description provided for @speedtest.
+  ///
+  /// In en, this message translates to:
+  /// **'Speedtest'**
+  String get speedtest;
+
+  /// No description provided for @geodataLoader.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo low-memory mode'**
+  String get geodataLoader;
+
+  /// No description provided for @onlyStatisticsProxyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, only proxy traffic is counted'**
+  String get onlyStatisticsProxyDesc;
+
+  /// No description provided for @liveNotificationTypeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose what is shown in the status bar pill and live notification'**
+  String get liveNotificationTypeDesc;
+
+  /// No description provided for @dataChangedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Data changes detected. Save them?'**
+  String get dataChangedSave;
+
+  /// No description provided for @overwriteTypeCustomDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom mode: fully customize proxy groups and rules'**
+  String get overwriteTypeCustomDesc;
+
+  /// No description provided for @ruleDomain.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain'**
+  String get ruleDomain;
+
+  /// No description provided for @proxyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy filter'**
+  String get proxyFilter;
+
+  /// No description provided for @followProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow profile'**
+  String get followProfile;
+
+  /// No description provided for @checkUpdateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check Renewal'**
+  String get checkUpdateStatus;
+
+  /// streakDaysCount
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} day} other{{count} days}}'**
+  String streakDaysCount(num count);
+
+  /// No description provided for @addProxies.
+  ///
+  /// In en, this message translates to:
+  /// **'Add proxies'**
+  String get addProxies;
+
+  /// No description provided for @dataCollectionContent.
+  ///
+  /// In en, this message translates to:
+  /// **'This app uses Firebase Crashlytics to collect crash information to improve stability.\nThe collected data includes device information and crash details, and contains no personally sensitive data.\nYou can turn this off in settings.'**
+  String get dataCollectionContent;
+
+  /// No description provided for @themeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Set dark mode and adjust colors'**
+  String get themeDesc;
+
+  /// No description provided for @statusPartialOutages.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial outages'**
+  String get statusPartialOutages;
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @expressiveScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Expressive'**
+  String get expressiveScheme;
+
+  /// No description provided for @hostsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Append hosts'**
+  String get hostsDesc;
+
+  /// No description provided for @lieNetSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'LieNetwork Settings'**
+  String get lieNetSettings;
+
+  /// No description provided for @networkException.
+  ///
+  /// In en, this message translates to:
+  /// **'Network error, please check your connection and try again'**
+  String get networkException;
+
+  /// No description provided for @noSubscriptionFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription added'**
+  String get noSubscriptionFound;
+
+  /// No description provided for @excludeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide the app from recent tasks while it is in the background'**
+  String get excludeDesc;
+
+  /// No description provided for @allowBypassDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, some apps can bypass the secure tunnel'**
+  String get allowBypassDesc;
+
+  /// No description provided for @loopbackDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Used for UWP loopback exemption'**
+  String get loopbackDesc;
+
+  /// No description provided for @be.
+  ///
+  /// In en, this message translates to:
+  /// **'Belarusian'**
+  String get be;
+
+  /// No description provided for @multipleValuesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate multiple values with commas'**
+  String get multipleValuesTip;
+
+  /// No description provided for @tcpConcurrentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow concurrent TCP connections'**
+  String get tcpConcurrentDesc;
+
+  /// No description provided for @uk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ukrainian'**
+  String get uk;
+
+  /// No description provided for @geodataLoaderDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the low-memory Geo loader'**
+  String get geodataLoaderDesc;
+
+  /// No description provided for @liveNotificationType.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Notification Display'**
+  String get liveNotificationType;
+
+  /// No description provided for @fileDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a profile file directly'**
+  String get fileDesc;
+
+  /// No description provided for @fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Fallback'**
+  String get fallback;
+
+  /// No description provided for @restoreFromWebDAVDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore data from WebDAV'**
+  String get restoreFromWebDAVDesc;
+
+  /// No description provided for @aboutFork.
+  ///
+  /// In en, this message translates to:
+  /// **'FlClash Fork'**
+  String get aboutFork;
+
+  /// No description provided for @selectAppTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select App / Process'**
+  String get selectAppTitle;
+
+  /// No description provided for @matchTargetDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Where rules targeting MATCH-TARGET go. Defaults to the target of the final MATCH rule in this profile.'**
+  String get matchTargetDesc;
+
+  /// No description provided for @newVersionAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Update {version} available'**
+  String newVersionAvailable(String version);
+
+  /// No description provided for @selectMatchTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Select MATCH-TARGET'**
+  String get selectMatchTarget;
+
+  /// No description provided for @hoursCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour} other{{count} hours}}'**
+  String hoursCount(num count);
+
+  /// No description provided for @statusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get statusExpired;
+
+  /// streakNoRestoresLeft
+  ///
+  /// In en, this message translates to:
+  /// **'No restores left for this month (maximum 3).'**
+  String get streakNoRestoresLeft;
+
+  /// No description provided for @batteryOptimizationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'To keep the app running in the background, disable battery optimization for it. Tap to open settings.'**
+  String get batteryOptimizationDesc;
+
+  /// No description provided for @createProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Create profile'**
+  String get createProfile;
+
+  /// streakNotificationBody
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t connected to LieNetwork today. Connect before 00:00 MSK to keep your {count}-day streak!'**
+  String streakNotificationBody(Object count);
+
+  /// liveNotificationTypeSpeed
+  ///
+  /// In en, this message translates to:
+  /// **'Network speed (Download + Upload)'**
+  String get liveNotificationTypeSpeed;
+
+  /// No description provided for @speedtestRunAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Again'**
+  String get speedtestRunAgain;
+
+  /// No description provided for @networkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust network-related settings'**
+  String get networkDesc;
+
+  /// No description provided for @ruleProcessHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Process or package name (PROCESS-NAME)'**
+  String get ruleProcessHint;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
+  /// No description provided for @userProfileHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'// USER'**
+  String get userProfileHeader;
+
+  /// No description provided for @dnsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Update DNS-related settings'**
+  String get dnsDesc;
+
+  /// No description provided for @geoOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Geo options'**
+  String get geoOptions;
+
+  /// No description provided for @kk.
+  ///
+  /// In en, this message translates to:
+  /// **'Kazakh'**
+  String get kk;
+
+  /// streakRuleStorage
+  ///
+  /// In en, this message translates to:
+  /// **'• Streak progress is stored locally and will only reset if the app is uninstalled.'**
+  String get streakRuleStorage;
+
+  /// No description provided for @serverStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Server Status'**
+  String get serverStatus;
+
+  /// No description provided for @speedtestError.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection error'**
+  String get speedtestError;
+
+  /// streakRuleRestore
+  ///
+  /// In en, this message translates to:
+  /// **'• You can restore your broken streak up to 3 times per calendar month.'**
+  String get streakRuleRestore;
+
+  /// No description provided for @localBackupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up data locally'**
+  String get localBackupDesc;
+
+  /// No description provided for @subscriptionExpiredDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your LieSub subscription has expired. Renew it in the Telegram bot or activate a new key.'**
+  String get subscriptionExpiredDesc;
+
+  /// No description provided for @confirmOverwriteTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming will overwrite existing data'**
+  String get confirmOverwriteTip;
+
+  /// No description provided for @palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette'**
+  String get palette;
+
+  /// No description provided for @configDataDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'Data detected in the configuration'**
+  String get configDataDetected;
+
+  /// streakActiveToday
+  ///
+  /// In en, this message translates to:
+  /// **'Streak is burning! Connected today.'**
+  String get streakActiveToday;
+
+  /// No description provided for @subscriptionInactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription Inactive'**
+  String get subscriptionInactive;
+
+  /// No description provided for @standardModeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard mode: overrides the basic configuration and offers simple rule additions'**
+  String get standardModeDesc;
+
+  /// No description provided for @speedtestUnitMbps.
+  ///
+  /// In en, this message translates to:
+  /// **'Mbps'**
+  String get speedtestUnitMbps;
+
+  /// No description provided for @noHotKey.
+  ///
+  /// In en, this message translates to:
+  /// **'No hotkeys yet'**
+  String get noHotKey;
+
+  /// No description provided for @autoLaunchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Launch automatically at system startup'**
+  String get autoLaunchDesc;
+
+  /// No description provided for @nameserver.
+  ///
+  /// In en, this message translates to:
+  /// **'Nameserver'**
+  String get nameserver;
+
+  /// No description provided for @includeAllProxiesTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Imports all proxies outside proxy groups; extra proxy groups can be added below'**
+  String get includeAllProxiesTip;
+
+  /// No description provided for @includeAllProxyProvidersTip.
+  ///
+  /// In en, this message translates to:
+  /// **'When enabled, the imported proxy providers are overridden'**
+  String get includeAllProxyProvidersTip;
+
+  /// No description provided for @proxyGroupNameDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate proxy group name'**
+  String get proxyGroupNameDuplicate;
+
+  /// No description provided for @unifiedDelayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove extra delays such as handshakes'**
+  String get unifiedDelayDesc;
+
+  /// No description provided for @selectedCountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} selected'**
+  String selectedCountTitle(Object count);
+
+  /// No description provided for @liveNotificationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Display username and real-time speed in notification'**
+  String get liveNotificationDesc;
+
+  /// No description provided for @nameserverPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Nameserver policy'**
+  String get nameserverPolicy;
+
+  /// No description provided for @statusPartialOutagesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'{up} of {total} operational'**
+  String statusPartialOutagesDesc(Object up, Object total);
+
+  /// serverNotRespondingReconnecting
+  ///
+  /// In en, this message translates to:
+  /// **'Server stopped responding. Reconnecting...'**
+  String get serverNotRespondingReconnecting;
+
+  /// No description provided for @overwriteTypeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get overwriteTypeCustom;
+
+  /// No description provided for @statusOperational.
+  ///
+  /// In en, this message translates to:
+  /// **'Operational'**
+  String get statusOperational;
+
+  /// No description provided for @statusCheckHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Check history'**
+  String get statusCheckHistory;
+
+  /// No description provided for @fruitSaladScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit salad'**
+  String get fruitSaladScheme;
+
+  /// No description provided for @supportProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Support project'**
+  String get supportProject;
+
+  /// No description provided for @applicationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust application settings'**
+  String get applicationDesc;
+
+  /// No description provided for @updateSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Update subscription'**
+  String get updateSubscription;
+
+  /// No description provided for @ruleTargetDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'DIRECT'**
+  String get ruleTargetDirect;
+
+  /// No description provided for @forceRestartCoreTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to force restart the core?'**
+  String get forceRestartCoreTip;
+
+  /// No description provided for @entriesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 entry} other{{count} entries}}'**
+  String entriesCount(num count);
+
+  /// No description provided for @statusAllDownDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'All monitors report an error'**
+  String get statusAllDownDesc;
+
+  /// No description provided for @ipcidr.
+  ///
+  /// In en, this message translates to:
+  /// **'IP/CIDR'**
+  String get ipcidr;
+
+  /// No description provided for @dashboardLieNet.
+  ///
+  /// In en, this message translates to:
+  /// **'LieNetwork Dashboard'**
+  String get dashboardLieNet;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Support'**
+  String get supportEmail;
+
+  /// No description provided for @ruleActionDirectBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'DIRECT'**
+  String get ruleActionDirectBadge;
+
+  /// No description provided for @onDemandDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure the app\'s running state for specific scenarios'**
+  String get onDemandDesc;
+
+  /// No description provided for @authenticationDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Require credentials on the local proxy port to keep other local apps from using it'**
+  String get authenticationDesc;
+
+  /// No description provided for @speedtestDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed tests are performed via third-party services. Actual speed may differ or be measured inaccurately.'**
+  String get speedtestDisclaimer;
+
+  /// No description provided for @supportLieNet.
+  ///
+  /// In en, this message translates to:
+  /// **'LieNetwork Support'**
+  String get supportLieNet;
+
+  /// No description provided for @geoAutoUpdateIntervalTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The auto-update interval must be greater than 0'**
+  String get geoAutoUpdateIntervalTip;
+
+  /// No description provided for @subscriptionUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription updated'**
+  String get subscriptionUpdated;
+
+  /// No description provided for @addWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add widget'**
+  String get addWidget;
+
+  /// No description provided for @vpnDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN Disconnected'**
+  String get vpnDisconnected;
+
+  /// No description provided for @resourcesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Information about external resources'**
+  String get resourcesDesc;
+
+  /// No description provided for @speedtestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Test connection speed'**
+  String get speedtestDesc;
+
+  /// No description provided for @statusChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking servers...'**
+  String get statusChecking;
+
+  /// No description provided for @externalFetch.
+  ///
+  /// In en, this message translates to:
+  /// **'External fetch'**
+  String get externalFetch;
+
+  /// No description provided for @includeAllProxyProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Include all proxy providers'**
+  String get includeAllProxyProviders;
+
+  /// No description provided for @speedtestGaugeUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'MBPS'**
+  String get speedtestGaugeUnit;
+
+  /// No description provided for @expirationDate.
+  ///
+  /// In en, this message translates to:
+  /// **'EXPIRATION DATE'**
+  String get expirationDate;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
 }
 
 class _AppLocalizationsDelegate
@@ -9369,12 +11231,16 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) => <String>[
+    'be',
     'en',
     'es',
     'fr',
     'ja',
+    'kk',
     'ko',
     'ru',
+    'tt',
+    'uk',
     'zh',
   ].contains(locale.languageCode);
 
@@ -9385,6 +11251,8 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'be':
+      return AppLocalizationsBe();
     case 'en':
       return AppLocalizationsEn();
     case 'es':
@@ -9393,10 +11261,16 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsFr();
     case 'ja':
       return AppLocalizationsJa();
+    case 'kk':
+      return AppLocalizationsKk();
     case 'ko':
       return AppLocalizationsKo();
     case 'ru':
       return AppLocalizationsRu();
+    case 'tt':
+      return AppLocalizationsTt();
+    case 'uk':
+      return AppLocalizationsUk();
     case 'zh':
       return AppLocalizationsZh();
   }

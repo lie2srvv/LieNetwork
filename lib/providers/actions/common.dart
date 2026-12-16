@@ -58,12 +58,12 @@ class CommonAction extends _$CommonAction {
   }
 
   void updateMode() {
-    ref.read(patchClashConfigProvider.notifier).update((state) {
-      final index = Mode.values.indexWhere((item) => item == state.mode);
-      if (index == -1) return state;
-      final nextIndex = index + 1 > Mode.values.length - 1 ? 0 : index + 1;
-      return state.copyWith(mode: Mode.values[nextIndex]);
-    });
+    ref
+        .read(patchClashConfigProvider.notifier)
+        .update(
+          (state) =>
+              state.mode == Mode.rule ? state : state.copyWith(mode: Mode.rule),
+        );
   }
 
   /// The subscription ends with [TrafficFeed.off], so a feed nobody shows

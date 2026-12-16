@@ -341,6 +341,58 @@ void main() {
         expect((await upgrade(6)).primaryColor, 0xFF007AFF);
       });
 
+      test('follows the LieNetwork green from the former orange default, '
+          'and keeps colors picked by hand', () async {
+        const formerDefaultColors = [
+          0xFFF04D13,
+          0xFF007AFF,
+          0xFFCB30E0,
+          0xFFFF2D55,
+          0xFFFF383C,
+          0xFFFF8D28,
+          0xFFFFCC00,
+          0xFF34C759,
+          0xFF8E8E93,
+        ];
+        Future<ThemeProps> upgrade(
+          int? color, {
+          List<int> colors = formerDefaultColors,
+        }) async {
+          final configMap = _createConfigMap();
+          (configMap['themeProps']! as Map<String, Object?>)
+            ..['primaryColor'] = color
+            ..['primaryColors'] = colors;
+          final store = _FakeMigrationStore(
+            configMap: configMap,
+            version: Migration.currentVersion,
+            upgradeVersion: 7,
+          );
+          return (await Migration(store: store).run()).themeProps;
+        }
+
+        final followed = await upgrade(0xFFF04D13);
+        expect(followed.primaryColor, defaultPrimaryColor);
+        expect(followed.primaryColors, defaultPrimaryColors);
+
+        final picked = await upgrade(0xFF34C759);
+        expect(picked.primaryColor, 0xFF34C759);
+        expect(picked.primaryColors, defaultPrimaryColors);
+
+        final system = await upgrade(null);
+        expect(system.primaryColor, isNull);
+        expect(system.primaryColors, defaultPrimaryColors);
+
+        final custom = await upgrade(0xFF123456, colors: const [
+          0xFFF04D13,
+          0xFF123456,
+        ]);
+        expect(custom.primaryColor, 0xFF123456);
+        expect(custom.primaryColors, [
+          defaultPrimaryColor,
+          0xFF123456,
+        ]);
+      });
+
       test('moves a stored classic status card to the bloom style, and '
           'keeps one picked afterwards', () async {
         final configMap = _createConfigMap()

@@ -139,12 +139,16 @@ extension LocaleL10n on Locale {
   String get label {
     final appLocalizations = currentAppLocalizations;
     return switch (toString()) {
+      'be' => appLocalizations.be,
       'en' => appLocalizations.en,
       'es' => appLocalizations.es,
       'fr' => appLocalizations.fr,
       'ja' => appLocalizations.ja,
+      'kk' => appLocalizations.kk,
       'ko' => appLocalizations.ko,
       'ru' => appLocalizations.ru,
+      'tt' => appLocalizations.tt,
+      'uk' => appLocalizations.uk,
       'zh' => appLocalizations.zhCN,
       final code => code,
     };

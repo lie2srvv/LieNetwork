@@ -573,12 +573,10 @@ class SetupAction extends _$SetupAction
   void changeMode(Mode mode) {
     ref
         .read(patchClashConfigProvider.notifier)
-        .update((state) => state.copyWith(mode: mode));
-    if (mode == Mode.global) {
-      ref
-          .read(proxiesActionProvider.notifier)
-          .updateCurrentGroupName(GroupName.GLOBAL.name);
-    }
+        .update(
+          (state) =>
+              state.mode == Mode.rule ? state : state.copyWith(mode: Mode.rule),
+        );
   }
 
   /// For leaving an editor: a profile whose inputs match the config the Core

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notification_card_stroke">#591FBD72</color>
+    <color name="notification_card_text">#0B1511</color>
+    <color name="notification_card_muted">#4E6258</color>
+    <color name="notification_card_accent">#0E9F5B</color>
+    <color name="notification_card_ping_bg">#1A1FBD72</color>
+    <color name="notification_card_ping_text">#0B7A48</color>
+</resources>

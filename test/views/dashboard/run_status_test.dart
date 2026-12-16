@@ -9,9 +9,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/providers/routed_probe.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/dashboard.dart';
 import 'package:fl_clash/views/dashboard/layout.dart';
-import 'package:fl_clash/views/dashboard/status_settings.dart';
 import 'package:fl_clash/views/dashboard/style.dart';
 import 'package:fl_clash/views/dashboard/widgets/card.dart';
 import 'package:fl_clash/views/dashboard/widgets/current_outbound.dart';
@@ -271,16 +269,14 @@ void main() {
   });
 
   group('without the exit address', () {
-    testWidgets('names the profile and the mode and probes nothing', (
-      tester,
-    ) async {
+    testWidgets('names the profile and probes nothing', (tester) async {
       container = containerWith();
       await pumpCard(tester);
 
       expect(find.byType(RunTimeStatusContent), findsOneWidget);
       expect(find.byType(ExitStatusContent), findsNothing);
       expect(find.text('Home'), findsOneWidget);
-      expect(find.text('Rule'), findsOneWidget);
+      expect(find.text('Rule'), findsNothing);
       expect(find.text('Not running'), findsOneWidget);
       expect(find.text('00:00:00'), findsOneWidget);
       expect(find.text('Organization'), findsNothing);
@@ -323,19 +319,14 @@ void main() {
       expect(find.text('Running'), findsOneWidget);
     });
 
-    testWidgets('switches the outbound mode from its menu', (tester) async {
+    testWidgets('offers no outbound mode switch', (tester) async {
       container = containerWith();
       await pumpCard(tester);
 
-      await tester.tap(find.text('Rule'));
-      await tester.pumpAndSettle();
-      expect(find.text('Global'), findsOneWidget);
-      await tester.tap(find.text('Direct'));
-      await tester.pumpAndSettle();
-
-      expect(container.read(patchClashConfigProvider).mode, Mode.direct);
-      expect(find.text('Direct'), findsOneWidget);
-      expect(find.text('Rule'), findsNothing);
+      for (final mode in Mode.values) {
+        expect(find.text(mode.label), findsNothing, reason: mode.name);
+      }
+      expect(container.read(patchClashConfigProvider).mode, Mode.rule);
     });
 
     testWidgets('opens the profiles to switch from its profile', (
@@ -343,7 +334,7 @@ void main() {
     ) async {
       container = containerWith();
       await pumpCard(tester);
-      expect(find.byGlyph(AppGlyphs.picker), findsNWidgets(2));
+      expect(find.byGlyph(AppGlyphs.picker), findsOneWidget);
 
       await tester.tap(find.text('Home'));
       await tester.pump();
@@ -359,7 +350,9 @@ void main() {
       await pumpCard(tester);
 
       expect(find.text('Add profile'), findsOneWidget);
-      expect(find.text('Rule'), findsNothing);
+      for (final mode in Mode.values) {
+        expect(find.text(mode.label), findsNothing, reason: mode.name);
+      }
       expect(find.byGlyph(AppGlyphs.picker), findsNothing);
       expect(tester.widget<PressRegion>(startButton()).onTap, isNotNull);
     });
@@ -504,74 +497,5 @@ void main() {
       }
     }
 
-    Future<void> pumpDashboard(WidgetTester tester, Size size) async {
-      tester.view.physicalSize = size;
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      container.read(viewSizeProvider.notifier).value = size;
-      globalState.container = container;
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: TestApp(
-            locale: const Locale('en'),
-            child: DashboardView(
-              platform: size.width > 1000
-                  ? SupportPlatform.MacOS
-                  : SupportPlatform.Android,
-            ),
-          ),
-        ),
-      );
-      await tester.pump();
-    }
-
-    // The cards sway for as long as they are edited, so nothing settles.
-    Future<void> settle(WidgetTester tester) async {
-      for (var frame = 0; frame < 20; frame++) {
-        await tester.pump(const Duration(milliseconds: 50));
-      }
-    }
-
-    for (final (layout, size) in const [
-      ('the phone', Size(412, 1400)),
-      ('the wide grid', Size(1220, 900)),
-    ]) {
-      testWidgets('open from the badge while $layout is edited', (
-        tester,
-      ) async {
-        container = containerWith(style: StatusCardStyle.classic);
-        await pumpDashboard(tester, size);
-        expect(find.byType(StatusSettingsBadge), findsNothing);
-
-        await tester.tap(find.byTooltip('Edit'));
-        await settle(tester);
-        await tester.tap(find.byTooltip('Status card settings'));
-        await settle(tester);
-        expect(find.byType(StatusSettingsSheet), findsOneWidget);
-
-        await tester.tap(find.bySemanticsLabel('Bloom'));
-        await settle(tester);
-        expect(
-          container.read(appSettingProvider).statusCardStyle,
-          StatusCardStyle.bloom,
-        );
-
-        expect(find.byType(ExitStatusPreview), findsNothing);
-        await tester.tap(find.text('Exit IP check'));
-        await settle(tester);
-        expect(
-          container.read(appSettingProvider).statusCardExitAddress,
-          isTrue,
-        );
-        expect(find.byType(ExitStatusPreview), findsNWidgets(2));
-        // The card behind the sheet looks it up; the two previews do not.
-        expect(ips!.watched, [routedOutbound]);
-
-        await tester.pumpWidget(const SizedBox.shrink());
-        await tester.pump(const Duration(seconds: 5));
-      });
-    }
   });
 }

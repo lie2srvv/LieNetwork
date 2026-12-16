@@ -8,7 +8,6 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/profiles/custom/custom.dart';
-import 'package:fl_clash/views/profiles/extend/extend.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -379,10 +378,6 @@ class ProfileItem extends ConsumerWidget {
     }
   }
 
-  void _handlePushGenProfilePage(BuildContext context, int id) {
-    BaseNavigator.push(context, ExtendView(profileId: id));
-  }
-
   void _handlePushCustomProfilePage(BuildContext context, int id) {
     BaseNavigator.push(context, CustomProfileView(profileId: id));
   }
@@ -420,14 +415,7 @@ class ProfileItem extends ConsumerWidget {
             _handlePreview(context);
           },
         ),
-      ] else
-        PopupMenuItem(
-          glyph: AppGlyphs.puzzle,
-          label: appLocalizations.extend,
-          onPressed: () {
-            _handlePushGenProfilePage(context, profile.id);
-          },
-        ),
+      ],
       if (isUrl)
         PopupMenuItem(
           glyph: AppGlyphs.sync,
@@ -439,13 +427,6 @@ class ProfileItem extends ConsumerWidget {
           glyph: AppGlyphs.moreCircle,
           label: appLocalizations.more,
           subItems: [
-            PopupMenuItem(
-              glyph: AppGlyphs.eye,
-              label: appLocalizations.runtimeConfig,
-              onPressed: () {
-                _handlePreview(context);
-              },
-            ),
             if (isUrl)
               PopupMenuItem(
                 glyph: AppGlyphs.copy,

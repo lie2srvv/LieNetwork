@@ -47,7 +47,7 @@ authentication:
   - "user:pass"
 skip-auth-prefixes: []
 find-process-mode: "always"
-mode: "global"
+mode: "rule"
 tun:
   dns-hijack:
     - "any:53"

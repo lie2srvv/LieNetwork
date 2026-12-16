@@ -45,8 +45,62 @@ class AppPath {
     await Future.wait([_dataDir.value, _downloadDir.value, _tempDir.value]);
   }
 
+  static const _legacyLinuxDataDirs = ['com.lie2srvv.vpn', 'com.follow.clash'];
+
+  static Future<Directory> _supportDirectoryWithMigration() async {
+    final target = await supportDirectory();
+    if (!Platform.isLinux) return target;
+    try {
+      await _migrateLegacyLinuxDataDir(target);
+    } catch (_) {}
+    return target;
+  }
+
+  static Future<void> _migrateLegacyLinuxDataDir(Directory targetDir) async {
+    final parent = targetDir.parent;
+    final legacyDirs = _legacyLinuxDataDirs
+        .map((name) => Directory(join(parent.path, name)))
+        .where((dir) => dir.existsSync())
+        .toList();
+    if (legacyDirs.isEmpty) return;
+    if (!await targetDir.exists()) {
+      await targetDir.create(recursive: true);
+    }
+    final targetEntities = targetDir.listSync();
+    final hasExistingData = targetEntities.any(
+      (e) =>
+          basename(e.path) == 'database.sqlite' ||
+          basename(e.path) == 'config.yaml' ||
+          basename(e.path) == 'profiles',
+    );
+    if (hasExistingData) return;
+    await _copyLegacyDirectory(legacyDirs.first, targetDir);
+  }
+
+  static Future<void> _copyLegacyDirectory(
+    Directory source,
+    Directory destination,
+  ) async {
+    await for (final entity in source.list(recursive: false)) {
+      final name = basename(entity.path);
+      if (name.endsWith('.lock') || name.endsWith('.sock')) continue;
+      final newPath = join(destination.path, name);
+      if (entity is Directory) {
+        final newDir = Directory(newPath);
+        if (!await newDir.exists()) {
+          await newDir.create(recursive: true);
+        }
+        await _copyLegacyDirectory(entity, newDir);
+      } else if (entity is File) {
+        try {
+          await entity.copy(newPath);
+        } catch (_) {}
+      }
+    }
+  }
+
   void _bind() {
-    _dataDir = ResolveOnce(supportDirectory);
+    _dataDir = ResolveOnce(_supportDirectoryWithMigration);
     _downloadDir = ResolveOnce(downloadDirectory);
     _tempDir = ResolveOnce(temporaryDirectory);
     cacheDirectory().then(cacheDir.complete);

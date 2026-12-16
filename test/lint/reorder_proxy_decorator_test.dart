@@ -10,7 +10,7 @@ final _reorderableList = RegExp(
   r'SliverPrismReorderableList|PrismReorderableListView)\(',
 );
 
-const _allowed = {'lib/views/dashboard/edit.dart'};
+const _allowed = <String>{};
 
 int _lineOf(String source, int offset) =>
     '\n'.allMatches(source.substring(0, offset)).length + 1;

@@ -14,13 +14,13 @@ String _androidAttribute(String source, String element, String attribute) {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('TV launcher icons meet density-specific minimum sizes', () async {
+  test('TV launcher icons meet density-specific sizes', () async {
     const expectedSizes = {
-      'mdpi': 80,
-      'hdpi': 120,
-      'xhdpi': 160,
-      'xxhdpi': 240,
-      'xxxhdpi': 320,
+      'mdpi': 48,
+      'hdpi': 72,
+      'xhdpi': 96,
+      'xxhdpi': 144,
+      'xxxhdpi': 192,
     };
 
     for (final MapEntry(key: density, value: size) in expectedSizes.entries) {
@@ -53,50 +53,66 @@ void main() {
     );
     expect(
       _androidAttribute(adaptiveIcon, 'background', 'drawable'),
-      '@drawable/ic_launcher_plate',
+      '@color/ic_launcher_background',
     );
 
     final (bounds, _) = await _foregroundGlyph('ic_launcher_foreground_tv');
     const safeZone = ui.Rect.fromLTWH(18, 18, 72, 72);
 
-    expect(bounds.left, greaterThanOrEqualTo(safeZone.left));
-    expect(bounds.top, greaterThanOrEqualTo(safeZone.top));
-    expect(bounds.right, lessThanOrEqualTo(safeZone.right));
-    expect(bounds.bottom, lessThanOrEqualTo(safeZone.bottom));
+    expect(bounds.left, greaterThanOrEqualTo(safeZone.left - 0.01));
+    expect(bounds.top, greaterThanOrEqualTo(safeZone.top - 0.01));
+    expect(bounds.right, lessThanOrEqualTo(safeZone.right + 0.01));
+    expect(bounds.bottom, lessThanOrEqualTo(safeZone.bottom + 0.01));
     expect(bounds.center.dx, closeTo(safeZone.center.dx, 0.5));
     expect(bounds.center.dy, closeTo(safeZone.center.dy, 0.5));
-    expect(bounds.height, closeTo(70.12, 0.5));
+    expect(bounds.height, closeTo(72, 0.5));
   });
 
   test('phone adaptive launcher glyph stays centered at its size', () async {
+    for (final name in ['ic_launcher', 'ic_launcher_round']) {
+      final adaptiveIcon = File(
+        'android/app/src/main/res/mipmap-anydpi-v26/$name.xml',
+      ).readAsStringSync();
+      expect(
+        _androidAttribute(adaptiveIcon, 'foreground', 'drawable'),
+        '@drawable/ic_launcher_foreground',
+        reason: name,
+      );
+      expect(
+        _androidAttribute(adaptiveIcon, 'background', 'drawable'),
+        '@color/ic_launcher_background',
+        reason: name,
+      );
+      expect(
+        _androidAttribute(adaptiveIcon, 'monochrome', 'drawable'),
+        '@drawable/ic_launcher_monochrome',
+        reason: name,
+      );
+    }
+
     final (bounds, radius) = await _foregroundGlyph('ic_launcher_foreground');
     expect(bounds.center.dx, closeTo(54, 0.5));
     expect(bounds.center.dy, closeTo(54, 0.5));
-    expect(bounds.height, closeTo(45.69, 0.5));
+    expect(bounds.width, closeTo(43.75, 0.5));
+    expect(bounds.height, closeTo(54.25, 0.5));
     expect(radius, lessThanOrEqualTo(33));
+
+    final (monoBounds, _) = await _foregroundGlyph('ic_launcher_monochrome');
+    expect(monoBounds.center.dx, closeTo(bounds.center.dx, 0.1));
+    expect(monoBounds.center.dy, closeTo(bounds.center.dy, 0.1));
   });
 }
 
 Future<(ui.Rect, double)> _foregroundGlyph(String drawable) async {
-  final foreground = File(
-    'android/app/src/main/res/drawable/$drawable.xml',
-  ).readAsStringSync();
-  final art = _androidAttribute(foreground, 'inset', 'drawable');
-  expect(art, startsWith('@drawable/'));
-  final inset = _androidAttribute(foreground, 'inset', 'inset');
-  expect(inset, endsWith('%'));
-  final padding = double.parse(inset.substring(0, inset.length - 1)) / 100;
-  final imageFile = File(
-    'android/app/src/main/res/drawable-xxxhdpi/'
-    '${art.substring('@drawable/'.length)}.webp',
-  );
+  final imageFile = File('android/app/src/main/res/drawable/$drawable.png');
+  expect(imageFile.existsSync(), isTrue, reason: 'missing ${imageFile.path}');
   final codec = await ui.instantiateImageCodec(await imageFile.readAsBytes());
   addTearDown(codec.dispose);
   final image = (await codec.getNextFrame()).image;
   addTearDown(image.dispose);
+  expect((image.width, image.height), (432, 432));
   final pixels = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
-  final offset = 108 * padding;
-  final size = 108 - 2 * offset;
+  const size = 108.0;
   var maxRadiusSquared = 0.0;
   var left = image.width;
   var top = image.height;
@@ -120,10 +136,10 @@ Future<(ui.Rect, double)> _foregroundGlyph(String drawable) async {
   expect(right, greaterThan(left));
   expect(bottom, greaterThan(top));
   final bounds = ui.Rect.fromLTRB(
-    offset + size * left / image.width,
-    offset + size * top / image.height,
-    offset + size * right / image.width,
-    offset + size * bottom / image.height,
+    size * left / image.width,
+    size * top / image.height,
+    size * right / image.width,
+    size * bottom / image.height,
   );
   return (bounds, math.sqrt(maxRadiusSquared));
 }

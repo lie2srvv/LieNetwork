@@ -20,6 +20,12 @@ void main() {
     globalState.container = container;
   });
 
+  void seed(List<DashboardWidget> widgets) {
+    container
+        .read(appSettingProvider.notifier)
+        .update((state) => state.copyWith(dashboardWidgets: widgets));
+  }
+
   tearDown(() => container.dispose());
 
   Future<ScrollPosition> pumpDashboard(
@@ -52,11 +58,19 @@ void main() {
   testWidgets('the phone cards keep their scroll end while scrolling', (
     tester,
   ) async {
+    seed(const [
+      DashboardWidget.currentOutbound,
+      DashboardWidget.networkSpeed,
+      DashboardWidget.profiles,
+      DashboardWidget.proxyGroups,
+      DashboardWidget.intranetIp,
+    ]);
     final position = await pumpDashboard(
       tester,
       const Size(412, 700),
       SupportPlatform.Android,
     );
+    await tester.pump(const Duration(milliseconds: 100));
     final end = position.maxScrollExtent;
     expect(end, greaterThan(0));
 

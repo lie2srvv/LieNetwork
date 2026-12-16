@@ -113,6 +113,7 @@ void main() {
       expect(tester.takeException(), null);
 
       await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(milliseconds: 10));
     });
   }
 

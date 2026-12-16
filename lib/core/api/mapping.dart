@@ -314,6 +314,7 @@ models.PatchClashConfig effectiveConfigOf(
 }) {
   final base = config.forTrafficStatistics(trafficStatistics);
   return base.copyWith(
+    mode: Mode.rule,
     tun: base.tun.copyWith(enable: base.tun.enable && tunAllowed && !safeMode),
     externalController: _effectiveControllerOf(base, safeMode: safeMode),
   );
@@ -361,7 +362,7 @@ ConfigPatch configPatchOf(
     allowLan: config.allowLan,
     mixedPort: config.mixedPort,
     findProcessMode: config.findProcessMode.name,
-    mode: config.mode.name,
+    mode: Mode.rule.name,
     logLevel: config.logLevel,
     ipv6: picked(GeneralOverrideKey.ipv6, config.ipv6),
     tcpConcurrent: picked(

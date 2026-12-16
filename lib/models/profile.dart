@@ -176,11 +176,13 @@ extension ProfileExtension on Profile {
     final response = await request.getFileResponseForUrl(url);
     final disposition = response.headers.firstValue('content-disposition');
     final userinfo = response.headers.firstValue('subscription-userinfo');
+    final rawLabel = label.takeFirstValid([
+      getFileNameForDisposition(disposition),
+      isLieNetSubscription(this) ? 'LieNetwork' : defaultLabel,
+    ]);
+    final cleanLabel = rawLabel.replaceAll(RegExp(r'\s*\(\d+\)$'), '').trim();
     return copyWith(
-      label: label.takeFirstValid([
-        getFileNameForDisposition(disposition),
-        defaultLabel,
-      ]),
+      label: cleanLabel.isNotEmpty ? cleanLabel : 'LieNetwork',
       subscriptionInfo: SubscriptionInfo.formHString(userinfo),
     )._saveFile(
       decompressUnlabeled(response.data ?? Uint8List(0)),

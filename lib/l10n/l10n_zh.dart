@@ -411,10 +411,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '从手机接收链接需要「附近的设备」权限，FlClash 才能访问局域网。请在应用设置中开启。';
+      '从手机接收链接需要「附近的设备」权限，LieNetwork 才能访问局域网。请在应用设置中开启。';
 
   @override
-  String get sendFromPhonePageTitle => '把链接发送到 FlClash';
+  String get sendFromPhonePageTitle => '把链接发送到 LieNetwork';
 
   @override
   String get sendFromPhonePageHint => '订阅链接或代理分享链接';
@@ -429,7 +429,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '导入手机发来的链接？';
 
   @override
-  String get shareQrcodeTip => '在另一台设备上用 FlClash 扫码即可导入此配置。';
+  String get shareQrcodeTip => '在另一台设备上用 LieNetwork 扫码即可导入此配置。';
 
   @override
   String get qrcodeTooLongTip => '链接过长，无法生成二维码，请改用“复制链接”。';
@@ -1330,7 +1330,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      '在使用 FlClash（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
+      '在使用 LieNetwork（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
 
   @override
   String get disclaimerSoftwareTitle => '软件性质';
@@ -2407,7 +2407,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get inputProxyGroupName => '输入策略组名称';
 
   @override
-  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 FlClash。';
+  String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 LieNetwork。';
 
   @override
   String get helperInsecureDirTip =>
@@ -2421,12 +2421,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows 拒绝运行 FlClashCore.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 FlClash 或关闭策略后重试。';
+    return 'Windows 拒绝运行 FlClashCore.exe（错误 $code）。智能应用控制、AppLocker 等应用控制策略会拦截未签名程序，请在该策略中放行 LieNetwork 或关闭策略后重试。';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 FlClash。智能应用控制关闭后无法再开启，除非重装 Windows。';
+      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 LieNetwork。智能应用控制关闭后无法再开启，除非重装 Windows。';
 
   @override
   String get hideFromList => '从列表中隐藏';
@@ -3242,7 +3242,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
+      'LieNetwork 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
 
   @override
   String get errorDetails => '错误详情';
@@ -4023,7 +4023,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '开启后，FlClash 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
+      '开启后，LieNetwork 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
 
   @override
   String get generateCertificate => '生成证书';
@@ -4033,7 +4033,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '新证书会替换当前证书，FlClash 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
+      '新证书会替换当前证书，LieNetwork 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
 
   @override
   String get exportCertificate => '导出证书';
@@ -4114,7 +4114,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“FlClash MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
+      '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“LieNetwork MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4140,7 +4140,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 FlClash 使用 root 后重新生成，或在其中移除“FlClash MITM CA”模块并重启。';
+    return '旧证书 $name 仍在系统信任的证书中。请在 root 管理器中允许 LieNetwork 使用 root 后重新生成，或在其中移除“LieNetwork MITM CA”模块并重启。';
   }
 
   @override
@@ -4165,14 +4165,14 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '证书由 root 模块“FlClash MITM CA”加入系统。请在 root 管理器中允许 FlClash 使用 root 后再试，或在其中移除该模块并重启手机。';
+      '证书由 root 模块“LieNetwork MITM CA”加入系统。请在 root 管理器中允许 LieNetwork 使用 root 后再试，或在其中移除该模块并重启手机。';
 
   @override
   String get mitmDecryptHost => '解密此主机';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '要把 $host 加入主机名列表吗？之后 FlClash 能读取发往它的内容，包括 Cookie 和密码。';
+    return '要把 $host 加入主机名列表吗？之后 LieNetwork 能读取发往它的内容，包括 Cookie 和密码。';
   }
 
   @override
@@ -4266,7 +4266,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String mitmClientSourceRisk(Object addresses) {
-    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 FlClash，可能因此不再解密。';
+    return '它只为这些客户端解密：$addresses。开启 TUN 时，本机应用经 TUN 地址连入 LieNetwork，可能因此不再解密。';
   }
 
   @override
@@ -4316,22 +4316,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmSkipFinalRule => '模块的规则排在最前面，兜底规则会盖住后面的所有规则';
 
   @override
-  String get mitmSkipDeviceRule => '这类规则依赖 FlClash 读不到的设备或网络信息';
+  String get mitmSkipDeviceRule => '这类规则依赖 LieNetwork 读不到的设备或网络信息';
 
   @override
   String get mitmSkipRequirement => '这一行的使用条件在本设备上不满足';
 
   @override
-  String get mitmSkipManagedCa => 'CA 证书由 FlClash 管理，模块不能更改';
+  String get mitmSkipManagedCa => 'CA 证书由 LieNetwork 管理，模块不能更改';
 
   @override
   String get mitmSkipProxies => '模块不能修改节点和策略组';
 
   @override
-  String get mitmSkipAppOnly => '这是原 App 独有的功能，FlClash 没有对应项';
+  String get mitmSkipAppOnly => '这是原 App 独有的功能，LieNetwork 没有对应项';
 
   @override
-  String get mitmSkipReflect => 'FlClash 不能把数据包原路弹回';
+  String get mitmSkipReflect => 'LieNetwork 不能把数据包原路弹回';
 
   @override
   String get mitmSkipSkipVerifyAll => '不会对全部主机关闭证书校验';
@@ -4530,7 +4530,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateNotVerified => '下载的更新未通过校验。';
 
   @override
-  String get updateRestartTip => 'FlClash 将关闭以安装更新，完成后自动重新打开。';
+  String get updateRestartTip => 'LieNetwork 将关闭以安装更新，完成后自动重新打开。';
 
   @override
   String get updateDownloadFailed => '无法下载更新。';
@@ -4792,7 +4792,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tailnetNewLink => '重新获取链接';
 
   @override
-  String get tailnetStartHint => 'FlClash 服务启动后，Tailscale 会自动连接。';
+  String get tailnetStartHint => 'LieNetwork 服务启动后，Tailscale 会自动连接。';
 
   @override
   String get tailnetRetryHint => '重试会重新读取 Tailscale 状态，不会重新连接。';
@@ -4921,7 +4921,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      '开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 FlClash。';
+      '开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 LieNetwork。';
 
   @override
   String get deviceName => '设备名称';
@@ -5045,4 +5045,961 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subExpiredNotice => '您的订阅已到期。如果您已续费，请更新订阅。';
+
+  @override
+  String get matchTargetTitle => '匹配目标';
+
+  @override
+  String get batteryOptimizationStatusTip => '由于系统限制，运行状态下无法正确获取电池优化状态';
+
+  @override
+  String get personalAccount => '个人中心';
+
+  @override
+  String get tsarOfDonations => '赞助之王';
+
+  @override
+  String get addressHelp => 'WebDAV服务器地址';
+
+  @override
+  String get proxyGroupNameEmpty => '策略组名称不能为空';
+
+  @override
+  String get statusMonitors => '// 监控节点';
+
+  @override
+  String get appendSystemDnsTip => '强制为配置附加系统DNS';
+
+  @override
+  String get scanQrCode => '扫描二维码';
+
+  @override
+  String get connectionsDesc => '查看当前连接数据';
+
+  @override
+  String get notificationCard => '品牌卡片';
+
+  @override
+  String get liveNotificationTypeCustom => '自定义文本';
+
+  @override
+  String get notLieNetSubscription => '这不是 LieNetwork 订阅';
+
+  @override
+  String get renew => '续订';
+
+  @override
+  String get changeSubscription => '更换订阅';
+
+  @override
+  String get advancedConfigDesc => '提供多样化配置';
+
+  @override
+  String get statusUpdated => '已更新';
+
+  @override
+  String get overrideMode => '覆写模式';
+
+  @override
+  String get networkDetection => '公网 IP';
+
+  @override
+  String get fidelityScheme => '高保真';
+
+  @override
+  String get ruleApp => '应用';
+
+  @override
+  String get crashlytics => '崩溃分析';
+
+  @override
+  String get noAddedRulesYet => '暂无添加的规则。请在上方添加域名或应用。';
+
+  @override
+  String get proxyGroupDetectedAbnormal => '检测到当前策略组异常';
+
+  @override
+  String get checkUpdates => '检查更新';
+
+  @override
+  String get routeModeConfig => '使用配置';
+
+  @override
+  String get ruleSelectAppTooltip => '选择应用或进程';
+
+  @override
+  String get hotkeyManagementDesc => '使用键盘控制应用程序';
+
+  @override
+  String get statusAllSystemsOperational => '所有系统运行正常';
+
+  @override
+  String statusAllAvailable(Object count) {
+    return '所有节点可用 ($count)';
+  }
+
+  @override
+  String get ruleAddedSuccess => '规则已成功添加';
+
+  @override
+  String get speedtestTestingPing => '正在测量延迟 (Ping)...';
+
+  @override
+  String get liveNotificationTypeSpeedUp => '上传速度';
+
+  @override
+  String get speedtestPing => '延迟';
+
+  @override
+  String get dataLimit => '数据上限';
+
+  @override
+  String get vpnTip => '重启VPN后改变生效';
+
+  @override
+  String subscriptionExpiringIn(String time) {
+    return '订阅将在 $time 后过期';
+  }
+
+  @override
+  String get speedtestCompleted => '测速已完成';
+
+  @override
+  String get selectProxies => '选择代理';
+
+  @override
+  String get autoSetSystemDns => '自动设置系统DNS';
+
+  @override
+  String get interfaceNameDesc => '出站连接使用的网卡名称';
+
+  @override
+  String get restartCoreTip => '您确定要重启核心吗？';
+
+  @override
+  String get addRulesDesc => '自定义直连路由规则 (DIRECT)';
+
+  @override
+  String get speedtestTestingDownload => '正在测试下载速度...';
+
+  @override
+  String get subscriptionExpiredWarning => '订阅已过期';
+
+  @override
+  String get tonalSpotScheme => '调性点缀';
+
+  @override
+  String get quickFill => '一键填入';
+
+  @override
+  String get ruleInputEmpty => '输入内容不能为空';
+
+  @override
+  String get checkUpdatesDesc => '检查是否有新版本可用';
+
+  @override
+  String get excludeType => '排除类型';
+
+  @override
+  String get colorSchemes => '配色方案';
+
+  @override
+  String get selectSubRule => '请选择子规则';
+
+  @override
+  String get liveNotificationTypeServer => '当前服务器 (国家)';
+
+  @override
+  String get speedtestStop => '停止';
+
+  @override
+  String get ruleAlreadyExists => '该规则已存在';
+
+  @override
+  String get tapToInsertSubscription => '点击粘贴订阅';
+
+  @override
+  String get shrink => '紧凑';
+
+  @override
+  String get subExpiringTitle => '订阅即将到期';
+
+  @override
+  String get proxiesEmpty => '代理为空';
+
+  @override
+  String get sourceIp => '源IP';
+
+  @override
+  String get statusNoMonitors => '暂无监控数据';
+
+  @override
+  String get routeModeBypassPrivate => '绕过私有路由地址';
+
+  @override
+  String get enterSubscriptionUrl => '输入 LieNetwork 订阅链接';
+
+  @override
+  String get subscriptionInvalidOrEmpty => '订阅不包含服务器或无效';
+
+  @override
+  String get routeAddressDesc => '配置监听路由地址';
+
+  @override
+  String get backupAndRestoreDesc => '通过WebDAV或者文件同步数据';
+
+  @override
+  String get basicConfigDesc => '全局修改基础配置';
+
+  @override
+  String get inputCorrectHotkey => '请输入正确的快捷键';
+
+  @override
+  String get ruleName => '规则名称';
+
+  @override
+  String get ruleDomainHint => 'example.com (DOMAIN-SUFFIX)';
+
+  @override
+  String get neutralScheme => '中性';
+
+  @override
+  String get subscriptionRequiredDesc => '使用 LieNetwork 应用需要有效订阅。通过链接或二维码激活访问。';
+
+  @override
+  String get speedtestDownload => '下载';
+
+  @override
+  String get application => '应用程序';
+
+  @override
+  String get notificationCardDesc => '在自定义通知卡片中显示速度、服务器和延迟';
+
+  @override
+  String get insertSubscriptionUrl => '粘贴链接';
+
+  @override
+  String get restoreFromFileDesc => '通过文件恢复数据';
+
+  @override
+  String get proxyDetectedAbnormal => '检测到选中的代理存在异常';
+
+  @override
+  String get latestVersionInstalled => '当前已是最新版本';
+
+  @override
+  String get onlyIcon => '仅图标';
+
+  @override
+  String get basicConfig => '基础配置';
+
+  @override
+  String get geoAutoUpdateInterval => '自动更新间隔';
+
+  @override
+  String get silentLaunchDesc => '后台启动';
+
+  @override
+  String get liveNotificationTypeUsername => '用户名';
+
+  @override
+  String get scriptModeDesc => '脚本模式，使用外部扩展脚本，提供一键覆写配置的能力';
+
+  @override
+  String get supportMessengerMaxSubtitle => '在 MAX 上联系';
+
+  @override
+  String get includeAllProxies => '包含所有代理';
+
+  @override
+  String get subExpiredTitle => '订阅已到期';
+
+  @override
+  String get updateCheckError => '检查更新失败';
+
+  @override
+  String get proxyProvidersNotEmpty => '代理集不能为空';
+
+  @override
+  String get overrideAction => '覆写';
+
+  @override
+  String get change => '更换';
+
+  @override
+  String get subscriptionActivating => '正在激活剪贴板中的订阅...';
+
+  @override
+  String get selected => '已选择';
+
+  @override
+  String get proxyNameserver => '代理域名服务器';
+
+  @override
+  String get renewSubscription => '续订订阅';
+
+  @override
+  String get subscriptionFoundInClipboard => '在剪贴板中找到订阅';
+
+  @override
+  String get proxyProviderDetectedAbnormal => '检测到选中的代理集存在异常';
+
+  @override
+  String get hotkeyConflict => '快捷键冲突';
+
+  @override
+  String get ipv6InboundDesc => '允许IPv6入站';
+
+  @override
+  String get systemProxyDesc => '设置系统代理';
+
+  @override
+  String get streakRuleTitle => '火焰连胜规则';
+
+  @override
+  String get autoCloseConnectionsDesc => '切换节点后自动关闭连接';
+
+  @override
+  String get crashlyticsTip => '开启后，应用崩溃时自动上传不包含敏感信息的崩溃日志';
+
+  @override
+  String get preferH3Desc => '优先使用DOH的http/3';
+
+  @override
+  String get searchAppHint => '搜索应用或进程...';
+
+  @override
+  String get addSubscription => '添加订阅';
+
+  @override
+  String get tt => 'TikTok / 梗模式 ⚡';
+
+  @override
+  String get logsDesc => '日志捕获记录';
+
+  @override
+  String get streakRestoredSuccess => '连胜已成功恢复！';
+
+  @override
+  String get supportLieNetTitle => 'LieNetwork 客户支持';
+
+  @override
+  String get aboutForkDesc => '打开原版 FlClash 仓库';
+
+  @override
+  String get readyToTest => '准备测速';
+
+  @override
+  String get ruleContent => '规则';
+
+  @override
+  String get vpnConnected => 'VPN 已连接';
+
+  @override
+  String get streakRestoreButton => '恢复连胜';
+
+  @override
+  String get selectProxyProviders => '选择代理集';
+
+  @override
+  String get speedtestTestingUpload => '正在测试上传速度...';
+
+  @override
+  String get aboutAppDesc => '基于 VLESS 和 Hysteria2 协议的私密 VPN，保障数据安全与网络匿名。';
+
+  @override
+  String get lieNetSettingsDesc => '通知与个性化设置';
+
+  @override
+  String get liveNotificationCustomTextDesc => 'Live 通知中显示的自定义文本';
+
+  @override
+  String get liveNotificationCustomText => '自定义文本';
+
+  @override
+  String get statusDown => '不可用';
+
+  @override
+  String get streakFlameTitle => '火焰连胜';
+
+  @override
+  String get dataUsed => '已用流量';
+
+  @override
+  String get showNotificationStopActionDesc => '在常驻通知上显示停止按钮。若系统因此总是展开通知，可关闭';
+
+  @override
+  String streakMilestoneCongrats(Object count) {
+    return '太棒了！已达成连续 $count 天连胜里程碑！';
+  }
+
+  @override
+  String get restoreException => '恢复异常';
+
+  @override
+  String get subRuleEmpty => '子规则为空';
+
+  @override
+  String get contentScheme => '内容主题';
+
+  @override
+  String get dataCollectionTip => '数据收集说明';
+
+  @override
+  String get accountUsername => '用户名';
+
+  @override
+  String get importFromURL => '从URL导入';
+
+  @override
+  String get subscriptionFromClipboardHint => '从剪贴板、链接或二维码导入';
+
+  @override
+  String get speedtestStart => '开始测速';
+
+  @override
+  String get statusAllDown => '所有节点均不可用';
+
+  @override
+  String get liveNotification => 'Live 通知';
+
+  @override
+  String get vibrantScheme => '活力';
+
+  @override
+  String get speedtestUpload => '上传';
+
+  @override
+  String get streakRuleTime => '• 连胜于每日莫斯科时间00:00（12:00 AM UTC+3）重置更新。';
+
+  @override
+  String get streakInactiveToday => '火苗熄灭了。在莫斯科时间00:00（UTC+3 12:00 AM）前连接即可点亮！';
+
+  @override
+  String streakRestoresLeft(Object count) {
+    return '本月剩余恢复次数: $count / 3';
+  }
+
+  @override
+  String get findProcessMode => '查找进程';
+
+  @override
+  String get proxyProvidersEmpty => '代理集为空';
+
+  @override
+  String get liveNotificationTypePing => '服务器延迟';
+
+  @override
+  String get routeMode => '路由模式';
+
+  @override
+  String get ruleType => '类型';
+
+  @override
+  String get excludeProxyFilter => '排除节点过滤器';
+
+  @override
+  String get stackMode => '栈模式';
+
+  @override
+  String get blockConnection => '阻止连接';
+
+  @override
+  String get overrideDns => '覆写DNS';
+
+  @override
+  String get accessControlDesc => '配置应用访问代理';
+
+  @override
+  String get subExpireReminder3d => '订阅还有 3 天到期。如果您已续费，请更新订阅。';
+
+  @override
+  String get closeConnections => '关闭连接';
+
+  @override
+  String get streakNotificationTitle => '🔥 连胜火苗即将熄灭！';
+
+  @override
+  String get statusActive => '激活';
+
+  @override
+  String get geoipCode => 'Geoip代码';
+
+  @override
+  String get vpnEnableDesc => '通过VpnService自动路由系统所有流量';
+
+  @override
+  String get speedtestUnitMs => 'ms';
+
+  @override
+  String get accessControlSettings => '访问控制设置';
+
+  @override
+  String get supportMessengerMax => 'MAX 消息';
+
+  @override
+  String get donators => '赞助者';
+
+  @override
+  String get rainbowScheme => '彩虹';
+
+  @override
+  String get urlDesc => '通过URL获取配置文件';
+
+  @override
+  String get noRecords => '暂无记录';
+
+  @override
+  String get liveNotificationTypeSpeedDown => '下载速度';
+
+  @override
+  String get statusAllSystemsOperationalDesc => '所有节点均处于可用状态';
+
+  @override
+  String get accountStatus => '状态';
+
+  @override
+  String get geoAutoUpdate => '自动更新';
+
+  @override
+  String get overrideDnsDesc => '开启后将覆盖配置中的DNS选项';
+
+  @override
+  String get minimizeOnExitDesc => '修改系统默认退出事件';
+
+  @override
+  String get requestsDesc => '查看最近请求记录';
+
+  @override
+  String get subscriptionRequired => '需要订阅';
+
+  @override
+  String get remoteBackupDesc => '备份数据到WebDAV';
+
+  @override
+  String get subscriptionNoChanges => '订阅无变化';
+
+  @override
+  String get overrideScript => '覆写脚本';
+
+  @override
+  String get autoCheckUpdateDesc => '应用启动时自动检查更新';
+
+  @override
+  String get speedtestNoDataError => '无法测速：服务器无响应';
+
+  @override
+  String get subRuleNotEmpty => '子规则不能为空';
+
+  @override
+  String get addRules => '添加规则';
+
+  @override
+  String get liveNotificationTypeStreak => '连胜火苗';
+
+  @override
+  String get unlimited => '∞ 无限制';
+
+  @override
+  String get hallOfFameHeader => '// 名人堂 — 总赞助';
+
+  @override
+  String get subExpireReminder1d => '订阅还有 1 天到期。如果您已续费，请更新订阅。';
+
+  @override
+  String get allowLanDesc => '允许通过局域网访问代理';
+
+  @override
+  String get matchTarget => 'MATCH-TARGET';
+
+  @override
+  String get tabAnimationDesc => '仅在移动视图中有效';
+
+  @override
+  String get findProcessModeDesc => '开启后会有一定性能损耗';
+
+  @override
+  String get defaultNameserver => '默认域名服务器';
+
+  @override
+  String get proxyNameserverDesc => '用于解析代理节点的域名';
+
+  @override
+  String get noExpiration => '∞ 永久有效';
+
+  @override
+  String get addProxyProviders => '添加代理集';
+
+  @override
+  String get buyInTelegram => '在 Telegram 购买';
+
+  @override
+  String get liveNotificationTypeTraffic => '已用流量';
+
+  @override
+  String get serverStatusDesc => 'LieNetwork 服务器状态与正常运行时间';
+
+  @override
+  String get expand => '标准';
+
+  @override
+  String get toggleLabel => '切换标签';
+
+  @override
+  String get subExpireReminder1h => '订阅还有 1 小时到期。如果您已续费，请更新订阅。';
+
+  @override
+  String get speedtest => '测速';
+
+  @override
+  String get geodataLoader => 'Geo低内存模式';
+
+  @override
+  String get onlyStatisticsProxyDesc => '开启后，将只统计代理流量';
+
+  @override
+  String get liveNotificationTypeDesc => '选择在状态栏胶囊和 Live 通知中显示的项目';
+
+  @override
+  String get dataChangedSave => '检测到数据有更改，是否保存';
+
+  @override
+  String get overwriteTypeCustomDesc => '自定义模式，支持完全自定义修改代理组以及规则';
+
+  @override
+  String get ruleDomain => '域名';
+
+  @override
+  String get proxyFilter => '节点过滤器';
+
+  @override
+  String get followProfile => '跟随配置';
+
+  @override
+  String get checkUpdateStatus => '检查续订';
+
+  @override
+  String streakDaysCount(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count天',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get addProxies => '添加代理';
+
+  @override
+  String get dataCollectionContent =>
+      '本应用使用 Firebase Crashlytics 收集崩溃信息以改进应用稳定性。\n收集的数据包括设备信息和崩溃详情，不包含个人敏感数据。\n您可以在设置中关闭此功能。';
+
+  @override
+  String get themeDesc => '设置深色模式，调整色彩';
+
+  @override
+  String get statusPartialOutages => '部分节点异常';
+
+  @override
+  String get updateNow => '立即更新';
+
+  @override
+  String get expressiveScheme => '表现力';
+
+  @override
+  String get hostsDesc => '追加Hosts';
+
+  @override
+  String get lieNetSettings => 'LieNetwork 设置';
+
+  @override
+  String get networkException => '网络异常，请检查连接后重试';
+
+  @override
+  String get noSubscriptionFound => '未添加订阅';
+
+  @override
+  String get excludeDesc => '应用在后台时,从最近任务中隐藏应用';
+
+  @override
+  String get allowBypassDesc => '开启后部分应用可绕过VPN';
+
+  @override
+  String get loopbackDesc => '用于UWP回环解锁';
+
+  @override
+  String get be => '白俄罗斯语';
+
+  @override
+  String get multipleValuesTip => '多个值使用逗号分隔';
+
+  @override
+  String get tcpConcurrentDesc => '开启后允许TCP并发';
+
+  @override
+  String get uk => '乌克兰语';
+
+  @override
+  String get geodataLoaderDesc => '开启将使用Geo低内存加载器';
+
+  @override
+  String get liveNotificationType => 'Live 通知显示内容';
+
+  @override
+  String get fileDesc => '直接上传配置文件';
+
+  @override
+  String get fallback => 'Fallback';
+
+  @override
+  String get restoreFromWebDAVDesc => '通过WebDAV恢复数据';
+
+  @override
+  String get aboutFork => 'FlClash 分支';
+
+  @override
+  String get selectAppTitle => '选择应用 / 进程';
+
+  @override
+  String get matchTargetDesc =>
+      '目标为 MATCH-TARGET 的规则路由到这里，默认取本配置末尾 MATCH 规则的目标。';
+
+  @override
+  String newVersionAvailable(String version) {
+    return '发现新版本 $version';
+  }
+
+  @override
+  String get selectMatchTarget => '选择 MATCH-TARGET';
+
+  @override
+  String hoursCount(num count) {
+    return '$count 小时';
+  }
+
+  @override
+  String get statusExpired => '已过期';
+
+  @override
+  String get streakNoRestoresLeft => '本月恢复次数已达上限（最多3次）。';
+
+  @override
+  String get batteryOptimizationDesc => '为保证后台运行，请关闭本应用的电池优化。点击前往设置。';
+
+  @override
+  String get createProfile => '创建配置';
+
+  @override
+  String streakNotificationBody(Object count) {
+    return '您今天尚未连接 LieNetwork。请在 00:00 MSK 之前连接以保持您的 $count 天连胜！';
+  }
+
+  @override
+  String get liveNotificationTypeSpeed => '网络速度 (下载 + 上传)';
+
+  @override
+  String get speedtestRunAgain => '重新测速';
+
+  @override
+  String get networkDesc => '修改网络相关设置';
+
+  @override
+  String get ruleProcessHint => '进程名或包名 (PROCESS-NAME)';
+
+  @override
+  String get updateLater => '稍后';
+
+  @override
+  String get userProfileHeader => '// 用户';
+
+  @override
+  String get dnsDesc => '更新DNS相关设置';
+
+  @override
+  String get geoOptions => 'Geo 选项';
+
+  @override
+  String get kk => '哈萨克语';
+
+  @override
+  String get streakRuleStorage => '• 连胜记录保存在本地设备中，仅在卸载应用时清除。';
+
+  @override
+  String get serverStatus => '服务器状态';
+
+  @override
+  String get speedtestError => '连接错误';
+
+  @override
+  String get streakRuleRestore => '• 若遗漏连接，每个自然月内最多可恢复连胜3次。';
+
+  @override
+  String get localBackupDesc => '备份数据到本地';
+
+  @override
+  String get subscriptionExpiredDesc =>
+      '您的 LieNetwork 订阅已过期。请在 Telegram 机器人中续订或激活新订阅。';
+
+  @override
+  String get confirmOverwriteTip => '确定后将会覆盖已有数据';
+
+  @override
+  String get palette => '调色板';
+
+  @override
+  String get configDataDetected => '检测到配置中存在数据';
+
+  @override
+  String get streakActiveToday => '火苗正在燃烧！今日已连接。';
+
+  @override
+  String get subscriptionInactive => '订阅未激活';
+
+  @override
+  String get standardModeDesc => '标准模式，覆写基础配置，提供简单追加规则能力';
+
+  @override
+  String get speedtestUnitMbps => 'Mbps';
+
+  @override
+  String get noHotKey => '暂无快捷键';
+
+  @override
+  String get autoLaunchDesc => '跟随系统自启动';
+
+  @override
+  String get nameserver => '域名服务器';
+
+  @override
+  String get includeAllProxiesTip => '引入不包含策略组的所有代理，可在下方额外添加策略组';
+
+  @override
+  String get includeAllProxyProvidersTip => '开启后将覆盖引入的代理集';
+
+  @override
+  String get proxyGroupNameDuplicate => '策略组名称重复';
+
+  @override
+  String get unifiedDelayDesc => '去除握手等额外延迟';
+
+  @override
+  String selectedCountTitle(Object count) {
+    return '已选择 $count 项';
+  }
+
+  @override
+  String get liveNotificationDesc => '在通知栏显示订阅昵称和实时速率';
+
+  @override
+  String get nameserverPolicy => '域名服务器策略';
+
+  @override
+  String statusPartialOutagesDesc(Object up, Object total) {
+    return '$up / $total 节点正常';
+  }
+
+  @override
+  String get serverNotRespondingReconnecting => '服务器无响应，正在重新连接...';
+
+  @override
+  String get overwriteTypeCustom => '自定义';
+
+  @override
+  String get statusOperational => '可用';
+
+  @override
+  String get statusCheckHistory => '监控历史';
+
+  @override
+  String get fruitSaladScheme => '果缤纷';
+
+  @override
+  String get supportProject => '支持项目';
+
+  @override
+  String get applicationDesc => '修改应用程序相关设置';
+
+  @override
+  String get updateSubscription => '更新订阅';
+
+  @override
+  String get ruleTargetDirect => 'DIRECT';
+
+  @override
+  String get forceRestartCoreTip => '您确定要强制重启核心吗？';
+
+  @override
+  String entriesCount(num count) {
+    return '$count 个条目';
+  }
+
+  @override
+  String get statusAllDownDesc => '所有监控均报告错误';
+
+  @override
+  String get ipcidr => 'IP/掩码';
+
+  @override
+  String get dashboardLieNet => 'LieNetwork 仪表盘';
+
+  @override
+  String get supportEmail => '电子邮件';
+
+  @override
+  String get ruleActionDirectBadge => 'DIRECT';
+
+  @override
+  String get onDemandDesc => '配置程序特定场景运行状态';
+
+  @override
+  String get authenticationDesc => '为本地代理端口启用认证，防止本机其他应用擅自使用';
+
+  @override
+  String get speedtestDisclaimer => '测速通过第三方服务进行。实际速度可能存在差异或测量不准确。';
+
+  @override
+  String get supportLieNet => 'LieNetwork 支持';
+
+  @override
+  String get geoAutoUpdateIntervalTip => '自动更新间隔必须大于0';
+
+  @override
+  String get subscriptionUpdated => '订阅已更新';
+
+  @override
+  String get addWidget => '添加组件';
+
+  @override
+  String get vpnDisconnected => 'VPN 已断开';
+
+  @override
+  String get resourcesDesc => '外部资源相关信息';
+
+  @override
+  String get speedtestDesc => '测试连接速度';
+
+  @override
+  String get statusChecking => '正在检查服务器...';
+
+  @override
+  String get externalFetch => '外部获取';
+
+  @override
+  String get includeAllProxyProviders => '包含所有代理集';
+
+  @override
+  String get speedtestGaugeUnit => 'MBPS';
+
+  @override
+  String get expirationDate => '到期时间';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get clear => 'Clear';
 }

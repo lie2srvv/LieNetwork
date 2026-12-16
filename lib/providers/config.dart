@@ -98,15 +98,18 @@ class _PatchClashConfig extends _$PatchClashConfig
 
   @override
   set value(PatchClashConfig value) {
-    if (isUsableMixedPort(value.mixedPort)) {
-      state = value;
+    final forced = value.mode == Mode.rule
+        ? value
+        : value.copyWith(mode: Mode.rule);
+    if (isUsableMixedPort(forced.mixedPort)) {
+      state = forced;
       return;
     }
     commonPrint.log(
-      'mixed-port ${value.mixedPort} refused, kept ${state.mixedPort}',
+      'mixed-port ${forced.mixedPort} refused, kept ${state.mixedPort}',
       logLevel: LogLevel.warning,
     );
-    state = value.copyWith(mixedPort: state.mixedPort);
+    state = forced.copyWith(mixedPort: state.mixedPort);
   }
 }
 

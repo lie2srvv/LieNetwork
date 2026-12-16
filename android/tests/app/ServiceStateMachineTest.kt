@@ -537,6 +537,29 @@ class ServiceStateMachineTest {
     }
 
     @Test
+    fun `notification params carry live card and server fields`() {
+        val params = ServiceStateMachine.notificationParams(
+            SharedState(
+                notificationCard = false,
+                liveNotification = true,
+                liveNotificationType = 6,
+                liveNotificationCustomText = "custom",
+                currentServerName = "NL",
+                currentServerPing = 42,
+                streakCount = 7,
+            ),
+        )
+
+        assertEquals(false, params.notificationCard)
+        assertEquals(true, params.liveNotification)
+        assertEquals(6, params.liveNotificationType)
+        assertEquals("custom", params.liveNotificationCustomText)
+        assertEquals("NL", params.currentServerName)
+        assertEquals(42, params.currentServerPing)
+        assertEquals(7, params.streakCount)
+    }
+
+    @Test
     fun `a synced shared state hands the service its MITM switch`() = runTest {
         val host = FakeHost(backgroundScope)
         val machine = host.machine

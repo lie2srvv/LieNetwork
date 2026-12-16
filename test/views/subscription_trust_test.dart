@@ -69,9 +69,8 @@ void main() {
     return container;
   }
 
-  Widget editPage(Profile profile) => HostScaffold(
-    body: EditProfileView(profile: profile, fileInfoReader: (_) async => null),
-  );
+  Widget editPage(Profile profile) =>
+      HostScaffold(body: EditProfileView(profile: profile));
 
   testWidgets('a subscription is trusted from its settings', (tester) async {
     final container = await pump(

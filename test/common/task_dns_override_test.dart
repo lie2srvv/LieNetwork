@@ -85,6 +85,7 @@ void main() {
         'nameserver': ['1.1.1.1'],
         'ipv6': true,
         'fallback-filter': {'geoip': true},
+        'direct-nameserver': ['77.88.8.8', '1.1.1.1'],
       });
     },
   );

@@ -133,7 +133,7 @@ void main() {
     );
 
     expect(find.byTooltip('Live status'), findsNothing);
-    expect(find.byTooltip('Edit'), findsOneWidget);
+    expect(find.byTooltip('Edit'), findsNothing);
 
     container.read(configWarningsStateProvider.notifier).value = const [
       ConfigWarning(
@@ -156,7 +156,7 @@ void main() {
 
     expect(wears('Services not started, 2'), findsNothing);
     expect(wears('Config warnings, 1'), findsOneWidget);
-    expect(find.byTooltip('Edit'), findsOneWidget);
+    expect(find.byTooltip('Edit'), findsNothing);
 
     await tester.pumpWidget(const SizedBox.shrink());
   });

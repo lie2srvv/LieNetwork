@@ -235,6 +235,67 @@ class Preferences {
     await sharedPreferencesIns?.setString(bootRecordKey, json.encode(record));
   }
 
+  /// SharedPreferences instance once the store has opened (compat for fork managers).
+  Future<SharedPreferences?> get sharedPreferences => _store.value;
+
+  Future<String?> getSubNotifyStage(int profileId) async {
+    final sp = await _store.value;
+    return sp?.getString('sub_notify_stage_$profileId');
+  }
+
+  Future<void> saveSubNotifyStage(int profileId, String stage) async {
+    final sp = await _store.value;
+    await sp?.setString('sub_notify_stage_$profileId', stage);
+  }
+
+  Future<void> clearSubNotifyStage(int profileId) async {
+    final sp = await _store.value;
+    await sp?.remove('sub_notify_stage_$profileId');
+  }
+
+  Future<Map<String, dynamic>?> getPendingPayment() async {
+    final sp = await _store.value;
+    final str = sp?.getString('liepay_pending_payment');
+    if (str == null) return null;
+    try {
+      return json.decode(str) as Map<String, dynamic>;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> savePendingPayment({
+    required String orderId,
+    required String clientSecret,
+    required String username,
+    bool isRenewal = false,
+  }) async {
+    final sp = await _store.value;
+    final data = {
+      'order_id': orderId,
+      'client_secret': clientSecret,
+      'username': username,
+      'is_renewal': isRenewal,
+      'created_at': DateTime.now().millisecondsSinceEpoch,
+    };
+    await sp?.setString('liepay_pending_payment', json.encode(data));
+  }
+
+  Future<void> clearPendingPayment() async {
+    final sp = await _store.value;
+    await sp?.remove('liepay_pending_payment');
+  }
+
+  Future<bool> getCommissionWarningDismissed() async {
+    final sp = await _store.value;
+    return sp?.getBool('liepay_commission_warning_dismissed') ?? false;
+  }
+
+  Future<void> saveCommissionWarningDismissed(bool value) async {
+    final sp = await _store.value;
+    await sp?.setBool('liepay_commission_warning_dismissed', value);
+  }
+
   Future<void> clearPreferences() async {
     final sharedPreferencesIns = await _store.value;
     await sharedPreferencesIns?.clear();

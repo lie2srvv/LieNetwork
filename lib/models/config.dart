@@ -7,6 +7,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'models.dart';
 import 'package:prism_ui/prism_ui.dart';
 
+export 'dashboard_widgets.dart';
+
 part 'generated/config.freezed.dart';
 part 'generated/config.g.dart';
 
@@ -132,128 +134,9 @@ final List<HotKeyAction> defaultHotKeyActions = system.isWindows
     : [
         _defaultHotKeyAction(HotAction.view, PhysicalKeyboardKey.keyV),
         _defaultHotKeyAction(HotAction.start, PhysicalKeyboardKey.keyS),
-        _defaultHotKeyAction(HotAction.mode, PhysicalKeyboardKey.keyM),
         _defaultHotKeyAction(HotAction.proxy, PhysicalKeyboardKey.keyP),
         _defaultHotKeyAction(HotAction.delayTest, PhysicalKeyboardKey.keyD),
       ];
-
-const List<DashboardWidget> defaultDashboardWidgets = [
-  DashboardWidget.currentOutbound,
-  DashboardWidget.networkSpeed,
-  DashboardWidget.outboundMode,
-  DashboardWidget.vpnButton,
-  DashboardWidget.networkTakeover,
-  DashboardWidget.intranetIp,
-  DashboardWidget.serviceStatus,
-  DashboardWidget.profiles,
-  DashboardWidget.proxyGroups,
-  DashboardWidget.connectionStats,
-];
-
-/// A phone starts without the VPN switch and the diagnostic cards, which stay
-/// addable.
-const List<DashboardWidget> androidDefaultDashboardWidgets = [
-  DashboardWidget.currentOutbound,
-  DashboardWidget.networkSpeed,
-  DashboardWidget.outboundMode,
-  DashboardWidget.profiles,
-  DashboardWidget.proxyGroups,
-];
-
-/// The field default keeps the shared list because it must be const.
-final List<DashboardWidget> platformDefaultDashboardWidgets = system.isAndroid
-    ? androidDefaultDashboardWidgets
-    : defaultDashboardWidgets;
-
-const _legacyDefaultDashboardWidgets = {
-  'networkSpeed',
-  'systemProxyButton',
-  'tunButton',
-  'outboundMode',
-  'networkDetection',
-  'trafficUsage',
-  'intranetIp',
-};
-
-/// The run time has no replacement: it moved onto the current outbound card,
-/// as did the outbound IP, whose card became the intranet one.
-const _legacyDashboardWidgets = {
-  'networkDetection': DashboardWidget.intranetIp,
-  'outboundModeV2': DashboardWidget.outboundMode,
-  'systemProxyButton': DashboardWidget.networkTakeover,
-  'tunButton': DashboardWidget.networkTakeover,
-  'connections': DashboardWidget.connectionStats,
-  'requests': DashboardWidget.connectionStats,
-  'dnsQueries': DashboardWidget.connectionStats,
-  'trafficUsage': DashboardWidget.networkSpeed,
-};
-
-const _retiredDashboardWidgets = {
-  'runTime',
-  'overrideDnsButton',
-  'overrideNtpButton',
-};
-
-const List<DashboardWidget> dashboardSlotWidgets = [
-  DashboardWidget.intranetIp,
-  DashboardWidget.profiles,
-  DashboardWidget.serviceStatus,
-  DashboardWidget.memoryInfo,
-  DashboardWidget.usageToday,
-];
-
-const dashboardSlotCount = 4;
-
-const List<DashboardWidget> defaultDashboardSlots = [
-  DashboardWidget.intranetIp,
-  DashboardWidget.profiles,
-  DashboardWidget.serviceStatus,
-  DashboardWidget.memoryInfo,
-];
-
-/// The four column grid has no hole to leave, so [dashboardSlotWidgets] fill it.
-List<DashboardWidget> dashboardSlotsFromJson(List<dynamic>? dashboardSlots) {
-  final byName = DashboardWidget.values.asNameMap();
-  final slots = <DashboardWidget>{
-    for (final name in dashboardSlots ?? const [])
-      if (dashboardSlotWidgets.contains(byName[name])) byName[name]!,
-    ...dashboardSlotWidgets,
-  };
-  return slots.take(dashboardSlotCount).toList();
-}
-
-/// The current outbound card cannot be removed: a list without it predates it.
-List<DashboardWidget> dashboardWidgetsFromJson(
-  List<dynamic>? dashboardWidgets,
-) {
-  if (dashboardWidgets == null) {
-    return platformDefaultDashboardWidgets;
-  }
-  final byName = DashboardWidget.values.asNameMap();
-  if (dashboardWidgets.contains(DashboardWidget.currentOutbound.name)) {
-    return dashboardWidgets
-        .map((e) => _legacyDashboardWidgets[e] ?? byName[e])
-        .nonNulls
-        .toSet()
-        .toList();
-  }
-  final names = {
-    for (final name in dashboardWidgets)
-      name == 'outboundModeV2' ? DashboardWidget.outboundMode.name : name,
-  };
-  if (names.length == _legacyDefaultDashboardWidgets.length &&
-      names.containsAll(_legacyDefaultDashboardWidgets)) {
-    return platformDefaultDashboardWidgets;
-  }
-  final kept = dashboardWidgets
-      .map((e) => _legacyDashboardWidgets[e] ?? byName[e])
-      .nonNulls;
-  if (kept.isEmpty &&
-      !dashboardWidgets.every(_retiredDashboardWidgets.contains)) {
-    return platformDefaultDashboardWidgets;
-  }
-  return {DashboardWidget.currentOutbound, ...kept}.toList();
-}
 
 Object? _readSidebarExpanded(Map<dynamic, dynamic> json, String key) {
   return json.containsKey(key) ? json[key] : json['showLabel'];
@@ -726,9 +609,7 @@ const _legacyOverrideDnsKey = 'overrideDns';
 
 /// An off `overrideDns` left a profile's own DNS section alone.
 Config _withLegacyOverrideDns(Config config, Map<String, Object?> json) {
-  if (!json.containsKey(_legacyOverrideDnsKey)) {
-    return config;
-  }
+  if (!json.containsKey(_legacyOverrideDnsKey)) return config;
   final keys = json[_legacyOverrideDnsKey] == true
       ? config.patchClashConfig.dnsOverrideKeys.intersection(
           DnsOverrideKey.normalProfileKeys,

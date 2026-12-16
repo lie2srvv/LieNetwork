@@ -2760,10 +2760,10 @@ void main() {
   });
 
   group('changeMode', () {
-    test('records the requested mode', () {
+    test('always forces Rule mode', () {
       container.read(setupActionProvider.notifier).changeMode(Mode.direct);
 
-      expect(container.read(patchClashConfigProvider).mode, Mode.direct);
+      expect(container.read(patchClashConfigProvider).mode, Mode.rule);
     });
 
     test('leaving global alone keeps the selected group', () {
@@ -2784,27 +2784,27 @@ void main() {
       expect(scoped.read(currentProfileProvider)?.currentGroupName, 'Manual');
     });
 
-    test('global mode also selects the global group', () {
-      final profile = Profile.normal(
-        label: 'p',
-      ).copyWith(id: 1, currentGroupName: 'Manual');
-      final scoped = ProviderContainer(
-        overrides: [
-          profilesProvider.overrideWith(() => TestProfiles([profile])),
-          currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
-          setupActionProvider.overrideWith(TestSetupAction.new),
-        ],
-      );
-      addTearDown(scoped.dispose);
+    test(
+      'a global request stays in rule mode and keeps the selected group',
+      () {
+        final profile = Profile.normal(
+          label: 'p',
+        ).copyWith(id: 1, currentGroupName: 'Manual');
+        final scoped = ProviderContainer(
+          overrides: [
+            profilesProvider.overrideWith(() => TestProfiles([profile])),
+            currentProfileIdProvider.overrideWithBuild((_, _) => profile.id),
+            setupActionProvider.overrideWith(TestSetupAction.new),
+          ],
+        );
+        addTearDown(scoped.dispose);
 
-      scoped.read(setupActionProvider.notifier).changeMode(Mode.global);
+        scoped.read(setupActionProvider.notifier).changeMode(Mode.global);
 
-      expect(scoped.read(patchClashConfigProvider).mode, Mode.global);
-      expect(
-        scoped.read(currentProfileProvider)?.currentGroupName,
-        GroupName.GLOBAL.name,
-      );
-    });
+        expect(scoped.read(patchClashConfigProvider).mode, Mode.rule);
+        expect(scoped.read(currentProfileProvider)?.currentGroupName, 'Manual');
+      },
+    );
   });
 
   group('applyProfileDebounce', () {

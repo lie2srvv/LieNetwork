@@ -1,21 +1,13 @@
-import 'dart:ui' show lerpDouble;
-
 import 'package:fl_clash/enum/enum.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-import 'edit.dart';
 import 'grid.dart';
 import 'layout.dart';
 
 class _ParentData extends ContainerBoxParentData<RenderBox> {
   DashboardWidget? card;
-  Rect? from;
-  Rect? to;
-
-  /// Where the card was last drawn, from which it sets out for a new place.
-  Rect? shown;
+  Rect target = Rect.zero;
 }
 
 class DashboardFlowChild extends ParentDataWidget<_ParentData> {
@@ -43,7 +35,7 @@ class DashboardFlowChild extends ParentDataWidget<_ParentData> {
 double dashboardFlowBoxHeight(
   DashboardWidget card,
   DashboardRowHeights heights,
-) => card.gridRowHeight(heights) + DashboardEditBadge.overhang;
+) => card.gridRowHeight(heights);
 
 class DashboardFlowLayout extends MultiChildRenderObjectWidget {
   const DashboardFlowLayout({
@@ -51,12 +43,6 @@ class DashboardFlowLayout extends MultiChildRenderObjectWidget {
     required this.twoColumns,
     required this.gap,
     required this.rowHeights,
-    required this.moves,
-    required this.move,
-    required this.held,
-    required this.heldFrom,
-    required this.heldOffset,
-    required this.raised,
     required super.children,
   });
 
@@ -65,16 +51,10 @@ class DashboardFlowLayout extends MultiChildRenderObjectWidget {
 
   /// The heights of the grid's rows, or null for cards as tall as they are.
   final DashboardRowHeights? rowHeights;
-  final int moves;
-  final Animation<double> move;
-  final DashboardWidget? held;
-  final Rect heldFrom;
-  final ValueListenable<Offset> heldOffset;
-  final DashboardWidget? raised;
 
   @override
   RenderDashboardFlow createRenderObject(BuildContext context) {
-    final flow = RenderDashboardFlow(move: move, heldOffset: heldOffset);
+    final flow = RenderDashboardFlow();
     updateRenderObject(context, flow);
     return flow;
   }
@@ -88,46 +68,20 @@ class DashboardFlowLayout extends MultiChildRenderObjectWidget {
       ..twoColumns = twoColumns
       ..gap = gap
       ..rowHeights = rowHeights
-      ..moves = moves
-      ..held = held
-      ..heldFrom = heldFrom
-      ..raised = raised
       ..textDirection = Directionality.of(context)
       ..markNeedsLayout();
   }
 }
 
-/// Lays the cards out by [dashboardFlowLayout] and, when the order changes,
-/// draws each on its way from where it stood: the cards are placed as they
-/// are painted, so only one that changes size is laid out again as it goes.
+/// Lays the cards out by [dashboardFlowLayout].
 class RenderDashboardFlow extends RenderBox
     with
         ContainerRenderObjectMixin<RenderBox, _ParentData>,
         RenderBoxContainerDefaultsMixin<RenderBox, _ParentData> {
-  RenderDashboardFlow({
-    required Animation<double> move,
-    required ValueListenable<Offset> heldOffset,
-  }) : _move = move,
-       _heldOffset = heldOffset;
-
-  final Animation<double> _move;
-  final ValueListenable<Offset> _heldOffset;
-
   var twoColumns = false;
   var gap = 0.0;
   DashboardRowHeights? rowHeights;
-  var moves = 0;
-  DashboardWidget? held;
-  var heldFrom = Rect.zero;
-  DashboardWidget? raised;
   var textDirection = TextDirection.ltr;
-
-  int? _laidMoves;
-  var _fromHeight = 0.0;
-  var _shownHeight = 0.0;
-
-  /// The height the cards take once they have arrived.
-  var targetHeight = 0.0;
 
   @override
   void setupParentData(RenderBox child) {
@@ -136,35 +90,7 @@ class RenderDashboardFlow extends RenderBox
     }
   }
 
-  @override
-  void attach(PipelineOwner owner) {
-    super.attach(owner);
-    _move.addListener(markNeedsLayout);
-    _heldOffset.addListener(markNeedsPaint);
-  }
-
-  @override
-  void detach() {
-    _move.removeListener(markNeedsLayout);
-    _heldOffset.removeListener(markNeedsPaint);
-    super.detach();
-  }
-
   _ParentData _dataOf(RenderBox child) => child.parentData! as _ParentData;
-
-  RenderBox? _childOf(DashboardWidget card) {
-    for (var child = firstChild; child != null; child = childAfter(child)) {
-      if (_dataOf(child).card == card) {
-        return child;
-      }
-    }
-    return null;
-  }
-
-  /// An offset on screen as one from the start edge, and back.
-  Offset fromStart(Offset offset) => textDirection == TextDirection.rtl
-      ? Offset(-offset.dx, offset.dy)
-      : offset;
 
   /// A rect measured from the start edge as one measured from the left.
   Rect visual(Rect rect) => textDirection == TextDirection.rtl
@@ -176,25 +102,10 @@ class RenderDashboardFlow extends RenderBox
         )
       : rect;
 
-  Rect? targetOf(DashboardWidget card) {
-    final child = _childOf(card);
-    return child == null ? null : _dataOf(child).to;
-  }
-
-  Rect? shownOf(DashboardWidget card) {
-    final child = _childOf(card);
-    return child == null ? null : _dataOf(child).shown;
-  }
-
-  double heightOf(DashboardWidget card) => _childOf(card)?.size.height ?? 0;
-
   @override
   void performLayout() {
     final width = constraints.maxWidth;
     final rowHeights = this.rowHeights;
-    final moving = _laidMoves != null && _laidMoves != moves;
-    _laidMoves = moves;
-    final t = _move.value;
     final children = <DashboardWidget, RenderBox>{};
     for (var child = firstChild; child != null; child = childAfter(child)) {
       children[_dataOf(child).card!] = child;
@@ -215,71 +126,38 @@ class RenderDashboardFlow extends RenderBox
           : dashboardFlowBoxHeight(card, rowHeights),
     );
     for (final MapEntry(key: card, value: child) in children.entries) {
-      final data = _dataOf(child);
       final target = layout.rects[card]!;
-      if (moving) {
-        data.from = data.shown ?? target;
-      } else if (data.to != target) {
-        data.from = target;
-      }
-      data.to = target;
-      if (card != held) {
-        data.shown = Rect.lerp(data.from, target, t);
-      }
+      final data = _dataOf(child);
+      data.target = target;
       if (rowHeights != null) {
-        child.layout(
-          BoxConstraints.tight(card == held ? heldFrom.size : data.shown!.size),
-          parentUsesSize: true,
-        );
+        child.layout(BoxConstraints.tight(target.size), parentUsesSize: true);
       }
     }
-    if (moving) {
-      _fromHeight = _shownHeight;
-    } else if (targetHeight != layout.height) {
-      _fromHeight = layout.height;
-    }
-    targetHeight = layout.height;
-    _shownHeight = lerpDouble(_fromHeight, targetHeight, t)!;
-    size = constraints.constrain(Size(width, _shownHeight));
+    size = constraints.constrain(Size(width, layout.height));
   }
 
-  Offset _placeOf(RenderBox child) {
-    final data = _dataOf(child);
-    if (data.card == held) {
-      data.shown = heldFrom.shift(fromStart(_heldOffset.value));
-    }
-    return visual(data.shown ?? Rect.zero).topLeft;
-  }
-
-  Iterable<RenderBox> get _paintOrder sync* {
-    RenderBox? top;
-    for (var child = firstChild; child != null; child = childAfter(child)) {
-      if (_dataOf(child).card == raised) {
-        top = child;
-      } else {
-        yield child;
-      }
-    }
-    if (top != null) {
-      yield top;
-    }
-  }
+  Offset _placeOf(RenderBox child) => visual(_dataOf(child).target).topLeft;
 
   @override
   void paint(PaintingContext context, Offset offset) {
-    for (final child in _paintOrder) {
+    for (var child = firstChild; child != null; child = childAfter(child)) {
       context.paintChild(child, offset + _placeOf(child));
     }
   }
 
   @override
   bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
-    for (final child in _paintOrder.toList().reversed) {
+    for (
+      var child = lastChild;
+      child != null;
+      child = childBefore(child)
+    ) {
+      final card = child;
       final hit = result.addWithPaintOffset(
-        offset: _placeOf(child),
+        offset: _placeOf(card),
         position: position,
         hitTest: (result, position) =>
-            child.hitTest(result, position: position),
+            card.hitTest(result, position: position),
       );
       if (hit) {
         return true;

@@ -455,6 +455,18 @@ void _applyDnsAndNtp(
   if (data.appendSystemDns) {
     rawConfig['dns']['append-system'] = true;
   }
+  // DIRECT domains must resolve to real IPs: `system://` inside TUN can fall
+  // back to the Core's fake-IP DNS and return 198.18.x.x, so DIRECT traffic
+  // then dials a fake address and hangs until timeout.
+  const systemDns = 'system://';
+  final dnsMap = rawConfig['dns'] as Map;
+  final directDns = dnsMap['direct-nameserver'];
+  final directList = directDns is List
+      ? directDns.where((item) => item.toString() != systemDns).toList()
+      : <dynamic>[];
+  dnsMap['direct-nameserver'] = directList.isEmpty
+      ? const ['77.88.8.8', '1.1.1.1']
+      : directList;
 }
 
 void _applyRulesAndGroups(

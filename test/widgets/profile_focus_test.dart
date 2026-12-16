@@ -229,23 +229,29 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  testWidgets('an external profile lists extend and keeps its final config '
-      'under more', (tester) async {
+  testWidgets('an external profile offers no extend and no runtime config', (
+    tester,
+  ) async {
     final l = currentAppLocalizations;
     await pumpProfiles(tester, profiles: [urlProfile('url')]);
 
     await openProfileMenu(tester, 'url');
-    expect(find.text(l.extend), findsOneWidget);
+    expect(find.text(l.edit), findsOneWidget);
+    expect(find.text(l.extend), findsNothing);
     expect(find.text(l.runtimeConfig), findsNothing);
     expect(find.text(l.rename), findsNothing);
+    expect(find.text(l.sync), findsOneWidget);
+    expect(find.text(l.delete), findsOneWidget);
 
     await tester.tap(find.text(l.more).last);
     await tester.pumpAndSettle();
-    expect(find.text(l.runtimeConfig), findsOneWidget);
-    expect(find.text(l.subscriptionInfo), findsNothing);
+    expect(find.text(l.runtimeConfig), findsNothing);
+    expect(find.text(l.copyLink), findsOneWidget);
+    expect(find.text(l.qrcode), findsOneWidget);
+    expect(find.text(l.exportFile), findsOneWidget);
   });
 
-  testWidgets('a custom profile lists its final config and no extend', (
+  testWidgets('a custom profile keeps its preview and offers no extend', (
     tester,
   ) async {
     final l = currentAppLocalizations;

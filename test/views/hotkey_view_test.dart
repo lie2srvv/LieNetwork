@@ -126,16 +126,24 @@ TextButton _button(WidgetTester tester, String label) {
 
 void main() {
   group('HotKeyView', () {
-    testWidgets('draws each mode action with the glyph the dashboard gives '
-        'that mode', (tester) async {
+    testWidgets('hides the removed outbound mode actions', (tester) async {
       await _pumpView(tester, _containerFor(tester));
 
+      expect(find.text(currentAppLocalizations.outboundMode), findsNothing);
+      for (final action in const [
+        HotAction.mode,
+        HotAction.ruleMode,
+        HotAction.globalMode,
+        HotAction.directMode,
+      ]) {
+        expect(find.text(action.label), findsNothing, reason: action.name);
+      }
       for (final mode in Mode.values) {
-        expect(find.byGlyph(outboundModeGlyphOf(mode)), findsOneWidget);
+        expect(find.byGlyph(outboundModeGlyphOf(mode)), findsNothing);
       }
     });
 
-    testWidgets('lists every action, bound or not', (tester) async {
+    testWidgets('lists every remaining action, bound or not', (tester) async {
       final container = _containerFor(
         tester,
         hotKeyActions: [
@@ -148,7 +156,14 @@ void main() {
       );
       await _pumpView(tester, container);
 
+      const hidden = {
+        HotAction.mode,
+        HotAction.ruleMode,
+        HotAction.globalMode,
+        HotAction.directMode,
+      };
       for (final action in HotAction.values) {
+        if (hidden.contains(action)) continue;
         await tester.scrollUntilVisible(find.text(action.label), 100);
         expect(find.text(action.label), findsOne, reason: action.name);
       }

@@ -7,6 +7,7 @@ import 'package:rust_api/link.dart';
 
 import 'constant.dart';
 import 'protocol.dart';
+import 'subscription.dart';
 import 'string.dart';
 
 String? profileUrlFromQrCodes(Iterable<String?> values) {
@@ -98,15 +99,38 @@ class LinkManager {
     });
   }
 
+  String? _lastHandledUrl;
+  DateTime? _lastHandledTime;
+
   void _handle(Uri uri, Function(String url) installConfigCallBack) {
-    if (!protocolSchemes.contains(uri.scheme)) {
+    String? target;
+    if ((uri.scheme == 'http' || uri.scheme == 'https') &&
+        (isLieNetHost(uri.host) || uri.path.startsWith('/sub'))) {
+      target = uri.toString();
+    } else if (protocolSchemes.contains(uri.scheme)) {
+      target = _installConfigUrl(uri);
+    }
+    if (target == null) return;
+    final trimmed = target.trim();
+    if (trimmed.isEmpty || _linkControlChars.hasMatch(trimmed)) return;
+    final uriTarget = Uri.tryParse(trimmed);
+    final looksValid =
+        uriTarget != null &&
+        (uriTarget.scheme == 'http' ||
+            uriTarget.scheme == 'https' ||
+            trimmed.isUrl ||
+            trimmed.isShareLink);
+    if (!looksValid) return;
+
+    final now = DateTime.now();
+    if (_lastHandledUrl == trimmed &&
+        _lastHandledTime != null &&
+        now.difference(_lastHandledTime!) < const Duration(seconds: 2)) {
       return;
     }
-
-    final url = _installConfigUrl(uri);
-    if (url != null) {
-      installConfigCallBack(url);
-    }
+    _lastHandledUrl = trimmed;
+    _lastHandledTime = now;
+    installConfigCallBack(trimmed);
   }
 
   void destroy() {

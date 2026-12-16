@@ -39,7 +39,7 @@ void main() {
     container.dispose();
   });
 
-  test('group derivation sanitizes runtime state and respects clash mode', () {
+  test('group derivation sanitizes runtime state and stays in rule mode', () {
     final groups = [
       const Group(
         name: 'Visible',
@@ -68,12 +68,18 @@ void main() {
     container
         .read(patchClashConfigProvider.notifier)
         .update((state) => state.copyWith(mode: Mode.global));
-    expect(container.read(currentGroupsStateProvider).value, hasLength(3));
+    expect(container.read(patchClashConfigProvider).mode, Mode.rule);
+    final afterGlobal = container.read(currentGroupsStateProvider).value;
+    expect(afterGlobal.map((group) => group.name), ['Visible']);
+    expect(afterGlobal.single.now, isEmpty);
 
     container
         .read(patchClashConfigProvider.notifier)
         .update((state) => state.copyWith(mode: Mode.direct));
-    expect(container.read(currentGroupsStateProvider).value, isEmpty);
+    expect(container.read(patchClashConfigProvider).mode, Mode.rule);
+    final afterDirect = container.read(currentGroupsStateProvider).value;
+    expect(afterDirect.map((group) => group.name), ['Visible']);
+    expect(afterDirect.single.now, isEmpty);
   });
 
   test('a GLOBAL group of the profile\'s own shows in rule mode', () {
@@ -891,7 +897,7 @@ void main() {
     expect(container.read(isStartProvider), isTrue);
 
     final tray = container.read(trayStateProvider);
-    expect(tray.mode, Mode.global);
+    expect(tray.mode, Mode.rule);
     expect(tray.port, 8899);
     expect(tray.tunEnable, isTrue);
     expect(tray.isStart, isTrue);

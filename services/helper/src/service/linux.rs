@@ -6,8 +6,8 @@ use anyhow::{bail, Context, Result};
 use std::ffi::{OsStr, OsString};
 use std::fs;
 use std::io::{Error, ErrorKind};
-use std::os::unix::fs::{FileTypeExt, MetadataExt, PermissionsExt};
-use std::path::Path;
+use std::os::unix::fs::{symlink, FileTypeExt, MetadataExt, PermissionsExt};
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::Duration;
 use tokio::net::{UnixListener, UnixStream};
@@ -16,10 +16,51 @@ use tokio::signal::unix::{signal, SignalKind};
 
 const UNIT_PATH: &str = env!("HELPER_UNIT_PATH");
 const SOCKET_PATH: &str = env!("HELPER_SOCKET_PATH");
+const INSTALL_DIR: &str = "/opt/LieNetwork";
 const OWNER_UID_ENV: &str = "FLCLASH_HELPER_OWNER_UID";
 const OWNER_GID_ENV: &str = "FLCLASH_HELPER_OWNER_GID";
 const SOCKET_MODE: u32 = 0o660;
 const ACCEPT_RETRY_DELAY: Duration = Duration::from_secs(1);
+const LIENET_WRAPPER_PATH: &str = "/usr/local/bin/lienet";
+const LIENET_CONFIG_DIR: &str = "/etc/lienet";
+const LIENET_TARGET_FILE: &str = "/etc/lienet/appimage_path";
+const LIENET_LEGACY_WRAPPER_PATH: &str = "/usr/local/bin/lievpn";
+const LIENET_LEGACY_CONFIG_DIR: &str = "/etc/lievpn";
+const LEGACY_SETUID_CORE_PATH: &str = "/opt/flclash/FlClashCore";
+const LEGACY_SETUID_CORE_DIR: &str = "/opt/flclash";
+
+const LIENET_WRAPPER_SCRIPT: &str = r#"#!/bin/bash
+if [ "$1" = "--check" ]; then
+    exit 0
+fi
+
+CONFIG_DIR="/etc/lienet"
+TARGET_FILE="/etc/lienet/appimage_path"
+
+if [ "$1" = "--set-target" ] && [ -n "$2" ]; then
+    mkdir -p "$CONFIG_DIR"
+    echo "$2" > "$TARGET_FILE"
+    chmod 644 "$TARGET_FILE"
+    exit 0
+fi
+
+APP_PATH=""
+if [ -f "$TARGET_FILE" ]; then
+    APP_PATH=$(cat "$TARGET_FILE")
+fi
+
+if [ -z "$APP_PATH" ] || [ ! -f "$APP_PATH" ]; then
+    echo "LieNetwork executable not found at $APP_PATH" >&2
+    exit 1
+fi
+
+# Ensure GUI runs in user session context so D-Bus and Wayland work properly
+if [ "$(id -u)" -eq 0 ] && [ -n "$SUDO_USER" ] && [ "$SUDO_USER" != "root" ]; then
+    exec sudo -u "$SUDO_USER" "$APP_PATH" "$@"
+fi
+
+exec "$APP_PATH" "$@"
+"#;
 
 #[derive(Debug, PartialEq, Eq)]
 enum ServiceCommand {
@@ -163,7 +204,7 @@ fn quoted_unit_argument(path: &Path) -> String {
 fn unit_contents(executable: &Path, owner: Owner) -> String {
     format!(
         "[Unit]\n\
-         Description=FlClash Helper starts the FlClash Core with the privileges TUN mode needs.\n\
+         Description=LieNetwork Helper starts the LieNetwork Core with the privileges TUN mode needs.\n\
          After=nftables.service iptables.service\n\
          StartLimitIntervalSec=60\n\
          StartLimitBurst=5\n\
@@ -243,8 +284,249 @@ fn ensure_unit_is_free_for(owner: Owner) -> Result<()> {
     }
 }
 
+struct LieNetworkPaths {
+    wrapper: PathBuf,
+    config_dir: PathBuf,
+    target_file: PathBuf,
+    legacy_wrapper: PathBuf,
+    legacy_config: PathBuf,
+    legacy_core: PathBuf,
+    legacy_core_dir: PathBuf,
+}
+
+impl LieNetworkPaths {
+    fn system() -> Self {
+        Self {
+            wrapper: PathBuf::from(LIENET_WRAPPER_PATH),
+            config_dir: PathBuf::from(LIENET_CONFIG_DIR),
+            target_file: PathBuf::from(LIENET_TARGET_FILE),
+            legacy_wrapper: PathBuf::from(LIENET_LEGACY_WRAPPER_PATH),
+            legacy_config: PathBuf::from(LIENET_LEGACY_CONFIG_DIR),
+            legacy_core: PathBuf::from(LEGACY_SETUID_CORE_PATH),
+            legacy_core_dir: PathBuf::from(LEGACY_SETUID_CORE_DIR),
+        }
+    }
+
+    #[cfg(test)]
+    fn under(root: &Path) -> Self {
+        Self {
+            wrapper: root.join("usr/local/bin/lienet"),
+            config_dir: root.join("etc/lienet"),
+            target_file: root.join("etc/lienet/appimage_path"),
+            legacy_wrapper: root.join("usr/local/bin/lievpn"),
+            legacy_config: root.join("etc/lievpn"),
+            legacy_core: root.join("opt/flclash/FlClashCore"),
+            legacy_core_dir: root.join("opt/flclash"),
+        }
+    }
+}
+
+/// The wrapper starts the AppImage when one launched the app, otherwise the
+/// packaged binary beside the Helper, matching the old Linux launcher.
+fn resolve_wrapper_target(executable: &Path, appimage: Option<&str>) -> String {
+    if let Some(appimage) = appimage.map(str::trim).filter(|path| !path.is_empty()) {
+        return appimage.to_string();
+    }
+    if let Some(sibling) = executable
+        .parent()
+        .map(|directory| directory.join("LieNetwork"))
+        .filter(|path| path.is_file())
+    {
+        return sibling.to_string_lossy().into_owned();
+    }
+    executable.to_string_lossy().into_owned()
+}
+
+fn find_appimage_in_environ(data: &[u8]) -> Option<String> {
+    data.split(|byte| *byte == 0)
+        .filter_map(|entry| entry.strip_prefix(b"APPIMAGE="))
+        .filter_map(|value| std::str::from_utf8(value).ok())
+        .map(str::trim)
+        .find(|value| !value.is_empty())
+        .map(str::to_string)
+}
+
+fn parent_pid_from_stat(stat: &str) -> Option<u32> {
+    let close = stat.rfind(')')?;
+    let rest = stat.get(close + 2..)?;
+    rest.split_whitespace().nth(1)?.parse().ok()
+}
+
+/// pkexec clears the environment for the elevated install, but the app that
+/// asked for it is still an ancestor with APPIMAGE in its environment.
+fn detect_appimage() -> Option<String> {
+    if let Some(appimage) =
+        find_appimage_in_environ(&fs::read(format!("/proc/{}/environ", std::process::id())).ok()?)
+            .filter(|path| Path::new(path).is_file())
+    {
+        return Some(appimage);
+    }
+    let mut pid = std::process::id();
+    for _ in 0..16 {
+        let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+        let parent = parent_pid_from_stat(&stat)?;
+        if parent <= 1 || parent == pid {
+            break;
+        }
+        if let Some(appimage) = fs::read(format!("/proc/{parent}/environ"))
+            .ok()
+            .and_then(|bytes| find_appimage_in_environ(&bytes))
+            .filter(|path| Path::new(path).is_file())
+        {
+            return Some(appimage);
+        }
+        pid = parent;
+    }
+    None
+}
+
+fn prepare_lie_network_paths(paths: &LieNetworkPaths, executable: &Path) -> Result<()> {
+    fs::create_dir_all(&paths.config_dir)
+        .with_context(|| format!("create {}", paths.config_dir.display()))?;
+    let _ = fs::set_permissions(&paths.config_dir, fs::Permissions::from_mode(0o755));
+
+    let existing_target = fs::read_to_string(&paths.target_file).unwrap_or_default();
+    if existing_target.trim().is_empty() {
+        let legacy_target =
+            fs::read_to_string(paths.legacy_config.join("appimage_path")).unwrap_or_default();
+        let legacy_target = legacy_target.trim();
+        let target = if let Some(appimage) = detect_appimage() {
+            resolve_wrapper_target(executable, Some(&appimage))
+        } else if !legacy_target.is_empty() && Path::new(legacy_target).is_file() {
+            legacy_target.to_string()
+        } else {
+            resolve_wrapper_target(executable, None)
+        };
+        fs::write(&paths.target_file, format!("{target}\n"))
+            .with_context(|| format!("write {}", paths.target_file.display()))?;
+        fs::set_permissions(&paths.target_file, fs::Permissions::from_mode(0o644))
+            .with_context(|| format!("secure {}", paths.target_file.display()))?;
+    }
+
+    match fs::symlink_metadata(&paths.wrapper) {
+        Ok(metadata) => {
+            if metadata.is_file() {
+                let _ = fs::set_permissions(&paths.wrapper, fs::Permissions::from_mode(0o755));
+            }
+        }
+        Err(error) if error.kind() == ErrorKind::NotFound => {
+            if let Some(parent) = paths.wrapper.parent() {
+                fs::create_dir_all(parent)
+                    .with_context(|| format!("create {}", parent.display()))?;
+            }
+            fs::write(&paths.wrapper, LIENET_WRAPPER_SCRIPT)
+                .with_context(|| format!("write {}", paths.wrapper.display()))?;
+            fs::set_permissions(&paths.wrapper, fs::Permissions::from_mode(0o755))
+                .with_context(|| format!("secure {}", paths.wrapper.display()))?;
+        }
+        Err(error) => {
+            return Err(error).with_context(|| format!("inspect {}", paths.wrapper.display()));
+        }
+    }
+
+    ensure_legacy_symlink(&paths.legacy_config, &paths.config_dir, true);
+    ensure_legacy_symlink(&paths.legacy_wrapper, &paths.wrapper, false);
+    Ok(())
+}
+
+fn ensure_legacy_symlink(legacy: &Path, canonical: &Path, clear_target_file: bool) {
+    match fs::symlink_metadata(legacy) {
+        Ok(metadata) => {
+            if metadata.file_type().is_symlink() {
+                if fs::read_link(legacy).ok().as_deref() == Some(canonical) {
+                    return;
+                }
+                if fs::remove_file(legacy).is_err() {
+                    return;
+                }
+            } else if metadata.is_dir() {
+                if clear_target_file {
+                    let _ = fs::remove_file(legacy.join("appimage_path"));
+                }
+                if fs::remove_dir(legacy).is_err() {
+                    return;
+                }
+            } else if fs::remove_file(legacy).is_err() {
+                return;
+            }
+        }
+        Err(error) if error.kind() == ErrorKind::NotFound => {}
+        Err(_) => return,
+    }
+    let _ = symlink(canonical, legacy);
+}
+
+fn cleanup_stale_setuid_core(core: &Path, directory: &Path) -> Result<()> {
+    match fs::symlink_metadata(core) {
+        Ok(metadata) => {
+            if metadata.is_dir() {
+                fs::remove_dir_all(core).with_context(|| format!("remove {}", core.display()))?;
+            } else {
+                fs::remove_file(core).with_context(|| format!("remove {}", core.display()))?;
+            }
+        }
+        Err(error) if error.kind() == ErrorKind::NotFound => {}
+        Err(error) => {
+            return Err(error).with_context(|| format!("inspect {}", core.display()));
+        }
+    }
+    let _ = fs::remove_dir(directory);
+    Ok(())
+}
+
+fn copy_installed_file(source: &Path, target: &Path) -> Result<()> {
+    if source == target {
+        return Ok(());
+    }
+    let temporary = target.with_extension("installing");
+    let _ = fs::remove_file(&temporary);
+    fs::copy(source, &temporary)
+        .with_context(|| format!("copy {} to {}", source.display(), temporary.display()))?;
+    fs::set_permissions(&temporary, fs::Permissions::from_mode(0o755))
+        .with_context(|| format!("secure {}", temporary.display()))?;
+    fs::rename(&temporary, target).with_context(|| format!("install {}", target.display()))?;
+    Ok(())
+}
+
+/// An AppImage's `/tmp/.mount_*` binaries disappear when the app exits, so the
+/// Helper and its Core are copied to the same stable directory the packages
+/// use before the systemd unit points at them.
+fn install_service_files(executable: &Path, install_dir: &Path) -> Result<PathBuf> {
+    fs::create_dir_all(install_dir).with_context(|| format!("create {}", install_dir.display()))?;
+    fs::set_permissions(install_dir, fs::Permissions::from_mode(0o755))
+        .with_context(|| format!("secure {}", install_dir.display()))?;
+    let installed = install_dir.join(env!("HELPER_SERVICE_NAME"));
+    copy_installed_file(executable, &installed)?;
+    if let Some(source_core) = executable
+        .parent()
+        .map(|parent| parent.join(env!("CORE_NAME")))
+    {
+        if source_core.is_file() {
+            copy_installed_file(&source_core, &install_dir.join(env!("CORE_NAME")))?;
+        }
+    }
+    Ok(installed)
+}
+
+fn install_service_copy(executable: &Path, install_dir: &Path) -> Result<PathBuf> {
+    if executable.parent() == Some(install_dir) {
+        return Ok(executable.to_path_buf());
+    }
+    fs::create_dir_all(install_dir).with_context(|| format!("create {}", install_dir.display()))?;
+    let directory_metadata =
+        fs::metadata(install_dir).with_context(|| format!("inspect {}", install_dir.display()))?;
+    if directory_metadata.uid() != 0 || directory_metadata.mode() & 0o022 != 0 {
+        bail!(
+            "{} must be owned by root and not writable by group or others",
+            install_dir.display()
+        );
+    }
+    install_service_files(executable, install_dir)
+}
+
 fn install_service() -> Result<()> {
-    let executable = std::env::current_exe().context("resolve helper executable path")?;
+    let bundled = std::env::current_exe().context("resolve helper executable path")?;
+    let executable = install_service_copy(&bundled, Path::new(INSTALL_DIR))?;
     ensure_root_owned(&executable)?;
     let owner = invoking_owner()?;
     ensure_unit_is_free_for(owner)?;
@@ -256,7 +538,24 @@ fn install_service() -> Result<()> {
 
     run_systemctl(&["daemon-reload"])?;
     run_systemctl(&["enable", unit_name()])?;
-    run_systemctl(&["restart", unit_name()])
+    run_systemctl(&["restart", unit_name()])?;
+
+    // The 0.9.6 Helper replaces the old setuid Core. Existing LieNetwork
+    // AppImage installs launch through /usr/local/bin/lienet and keep their
+    // target in /etc/lienet/appimage_path, so preserve that layout and remove
+    // the stale setuid binary only after the Helper itself installed.
+    let paths = LieNetworkPaths::system();
+    if let Err(error) = prepare_lie_network_paths(&paths, &executable) {
+        log_message(format!(
+            "Helper could not preserve LieNetwork wrapper paths: {error}"
+        ));
+    }
+    if let Err(error) = cleanup_stale_setuid_core(&paths.legacy_core, &paths.legacy_core_dir) {
+        log_message(format!(
+            "Helper could not remove the legacy setuid Core: {error}"
+        ));
+    }
+    Ok(())
 }
 
 fn uninstall_service() -> Result<()> {
@@ -377,6 +676,51 @@ mod tests {
     }
 
     #[test]
+    fn finds_the_launching_appimage() {
+        let environ = b"PATH=/usr/bin\0APPIMAGE=/home/u/LieNetwork.AppImage\0HOME=/home/u";
+        assert_eq!(
+            find_appimage_in_environ(environ).as_deref(),
+            Some("/home/u/LieNetwork.AppImage")
+        );
+        assert_eq!(find_appimage_in_environ(b"APPIMAGE=\0"), None);
+        assert_eq!(find_appimage_in_environ(b"PATH=/usr/bin"), None);
+        assert_eq!(
+            parent_pid_from_stat("1234 (Fl Clash) S 567 1234 0 0"),
+            Some(567)
+        );
+        assert_eq!(parent_pid_from_stat("broken"), None);
+    }
+
+    #[test]
+    fn installs_the_helper_and_core_beside_it_for_appimage() {
+        let root = temp_root("install-copy");
+        let mount = root.join("mount");
+        let install_dir = root.join("opt/LieNetwork");
+        fs::create_dir_all(&mount).unwrap();
+        let helper = mount.join(env!("HELPER_SERVICE_NAME"));
+        let core = mount.join(env!("CORE_NAME"));
+        fs::write(&helper, b"helper-bytes").unwrap();
+        fs::write(&core, b"core-bytes").unwrap();
+
+        let installed = install_service_files(&helper, &install_dir).unwrap();
+
+        assert_eq!(installed, install_dir.join(env!("HELPER_SERVICE_NAME")));
+        assert_eq!(fs::read(&installed).unwrap(), b"helper-bytes");
+        assert_eq!(
+            fs::read(install_dir.join(env!("CORE_NAME"))).unwrap(),
+            b"core-bytes"
+        );
+        assert_eq!(fs::metadata(&installed).unwrap().mode() & 0o777, 0o755);
+        assert_eq!(
+            install_service_copy(&installed, &install_dir).unwrap(),
+            installed
+        );
+        // A directory this account owns cannot host the root service.
+        assert!(install_service_copy(&helper, &install_dir).is_err());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
     fn rejects_unknown_or_extra_service_commands() {
         assert!(service_command([OsString::from("unknown")]).is_err());
         assert!(service_command([OsString::from("install"), OsString::from("extra")]).is_err());
@@ -393,14 +737,15 @@ mod tests {
     #[test]
     fn unit_names_the_owner_and_the_helper_it_starts() {
         let unit = unit_contents(
-            Path::new("/opt/FlClash/FlClashHelperService"),
+            Path::new("/opt/LieNetwork/FlClashHelperService"),
             Owner {
                 uid: 1000,
                 gid: 1001,
             },
         );
 
-        assert!(unit.contains("ExecStart=\"/opt/FlClash/FlClashHelperService\"\n"));
+        assert!(unit.contains("ExecStart=\"/opt/LieNetwork/FlClashHelperService\"\n"));
+        assert!(unit.contains("Description=LieNetwork Helper"));
         assert!(unit.contains("Group=1001\n"));
         assert!(unit.contains("Environment=FLCLASH_HELPER_OWNER_UID=1000\n"));
         assert!(unit.contains("Environment=FLCLASH_HELPER_OWNER_GID=1001\n"));
@@ -423,7 +768,7 @@ mod tests {
     #[test]
     fn reads_the_owner_back_out_of_an_installed_unit() {
         let unit = unit_contents(
-            Path::new("/opt/FlClash/FlClashHelperService"),
+            Path::new("/opt/LieNetwork/FlClashHelperService"),
             Owner {
                 uid: 1000,
                 gid: 1001,
@@ -432,5 +777,113 @@ mod tests {
 
         assert_eq!(installed_owner_uid(&unit), Some(1000));
         assert_eq!(installed_owner_uid("[Unit]\n"), None);
+    }
+
+    fn temp_root(name: &str) -> PathBuf {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+
+        static COUNTER: AtomicUsize = AtomicUsize::new(0);
+        let root = std::env::temp_dir().join(format!(
+            "lienet-helper-{name}-{}-{}",
+            std::process::id(),
+            COUNTER.fetch_add(1, Ordering::Relaxed)
+        ));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(&root).unwrap();
+        root
+    }
+
+    #[test]
+    fn install_preserves_existing_lie_network_paths_and_legacy_links() {
+        let root = temp_root("preserve");
+        let paths = LieNetworkPaths::under(&root);
+        fs::create_dir_all(&paths.config_dir).unwrap();
+        fs::create_dir_all(&paths.legacy_config).unwrap();
+        fs::create_dir_all(paths.wrapper.parent().unwrap()).unwrap();
+        fs::write(&paths.target_file, "/home/u/LieNetwork.AppImage\n").unwrap();
+        fs::write(paths.legacy_config.join("appimage_path"), "/old/AppImage\n").unwrap();
+        fs::write(&paths.wrapper, "#!/bin/sh\nold-wrapper\n").unwrap();
+        fs::write(&paths.legacy_wrapper, "#!/bin/sh\nold-legacy\n").unwrap();
+
+        prepare_lie_network_paths(&paths, Path::new("/opt/LieNetwork/FlClashHelperService"))
+            .unwrap();
+
+        assert_eq!(
+            fs::read_to_string(&paths.target_file).unwrap(),
+            "/home/u/LieNetwork.AppImage\n"
+        );
+        assert_eq!(
+            fs::read_to_string(&paths.wrapper).unwrap(),
+            "#!/bin/sh\nold-wrapper\n"
+        );
+        assert!(fs::symlink_metadata(&paths.legacy_config)
+            .unwrap()
+            .file_type()
+            .is_symlink());
+        assert_eq!(
+            fs::read_link(&paths.legacy_config).unwrap(),
+            paths.config_dir
+        );
+        assert!(fs::symlink_metadata(&paths.legacy_wrapper)
+            .unwrap()
+            .file_type()
+            .is_symlink());
+        assert_eq!(fs::read_link(&paths.legacy_wrapper).unwrap(), paths.wrapper);
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn install_creates_wrapper_and_target_when_missing() {
+        let root = temp_root("create");
+        let paths = LieNetworkPaths::under(&root);
+        let executable = root.join("opt/LieNetwork/FlClashHelperService");
+        let app = root.join("opt/LieNetwork/LieNetwork");
+        fs::create_dir_all(app.parent().unwrap()).unwrap();
+        fs::write(&app, b"app").unwrap();
+        fs::write(&executable, b"helper").unwrap();
+
+        prepare_lie_network_paths(&paths, &executable).unwrap();
+
+        assert_eq!(
+            fs::read_to_string(&paths.target_file).unwrap(),
+            format!("{}\n", app.display())
+        );
+        assert_eq!(
+            fs::read_to_string(&paths.wrapper).unwrap(),
+            LIENET_WRAPPER_SCRIPT
+        );
+        let mode = fs::metadata(&paths.wrapper).unwrap().mode() & 0o777;
+        assert_eq!(mode, 0o755);
+        assert_eq!(
+            resolve_wrapper_target(&executable, Some("/home/u/LieNetwork.AppImage")),
+            "/home/u/LieNetwork.AppImage"
+        );
+        assert_eq!(
+            resolve_wrapper_target(&executable, None),
+            app.to_string_lossy()
+        );
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn removes_only_the_stale_setuid_core_after_install() {
+        let root = temp_root("cleanup");
+        let paths = LieNetworkPaths::under(&root);
+        fs::create_dir_all(&paths.legacy_core_dir).unwrap();
+        fs::write(&paths.legacy_core, b"old setuid core").unwrap();
+
+        cleanup_stale_setuid_core(&paths.legacy_core, &paths.legacy_core_dir).unwrap();
+
+        assert!(!paths.legacy_core.exists());
+        assert!(!paths.legacy_core_dir.exists());
+
+        fs::create_dir_all(&paths.legacy_core_dir).unwrap();
+        fs::write(&paths.legacy_core, b"old setuid core").unwrap();
+        let unrelated = paths.legacy_core_dir.join("keep.txt");
+        fs::write(&unrelated, b"keep").unwrap();
+        cleanup_stale_setuid_core(&paths.legacy_core, &paths.legacy_core_dir).unwrap();
+        assert!(!paths.legacy_core.exists());
+        assert!(unrelated.exists());
+        let _ = fs::remove_dir_all(root);
     }
 }

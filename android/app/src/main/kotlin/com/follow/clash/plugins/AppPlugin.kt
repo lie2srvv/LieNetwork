@@ -1,6 +1,10 @@
 package com.follow.clash.plugins
 
+import android.Manifest
 import android.app.Activity
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -11,6 +15,8 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import androidx.core.app.NotificationCompat
+import androidx.core.content.ContextCompat
 import androidx.core.view.OnApplyWindowInsetsListener
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -45,6 +51,7 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
     private var activityBinding: ActivityPluginBinding? = null
 
     private lateinit var channel: MethodChannel
+    private var legacyChannel: MethodChannel? = null
 
     private var networkWatcher: DefaultNetworkWatcher? = null
 
@@ -212,6 +219,20 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
                 result.success(true)
             }
 
+            "showNotification" -> {
+                val title = call.argument<String>("title") ?: ""
+                val message = call.argument<String>("message") ?: ""
+                val id = call.argument<Int>("id") ?: 1002
+                showNotification(title, message, id)
+                result.success(true)
+            }
+
+            "showStreakReminder" -> {
+                val count = (call.arguments as? Map<*, *>)?.get("count") as? Number
+                showStreakReminder(count?.toInt() ?: 0)
+                result.success(true)
+            }
+
             "isBootRestoreEnabled" -> reply(result) { systemActions.bootRestoreEnabled }
             "setBootRestore" -> reply(result) {
                 systemActions.bootRestoreEnabled = call.argument<Boolean>("enabled") == true
@@ -285,6 +306,59 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         }
     }
 
+    private fun showStreakReminder(count: Int) {
+        val title = "🔥 Огонёк скоро погаснет!"
+        val body = if (count > 0) {
+            "Вы ещё не заходили в LieNetwork сегодня. Подключитесь до 00:00 МСК, чтобы сохранить стрик в $count дн.!"
+        } else {
+            "Вы ещё не заходили в LieNetwork сегодня. Подключитесь до 00:00 МСК, чтобы сохранить стрик!"
+        }
+        showNotification(title, body, STREAK_REMINDER_NOTIFICATION_ID)
+    }
+
+    private fun showNotification(title: String, message: String, id: Int) {
+        val context = GlobalState.application
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS,
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            return
+        }
+        val channelId = REMINDERS_NOTIFICATION_CHANNEL
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(
+                NotificationChannel(
+                    channelId,
+                    "LieNet Notifications",
+                    NotificationManager.IMPORTANCE_HIGH,
+                ),
+            )
+        }
+        val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED
+        }
+        val pendingIntent = launchIntent?.let {
+            PendingIntent.getActivity(
+                context,
+                0,
+                it,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+            )
+        }
+        val notification = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(com.follow.clash.service.R.drawable.ic_service)
+            .setContentTitle(title)
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .build()
+        context.getSystemService(NotificationManager::class.java)?.notify(id, notification)
+    }
+
     // A throw inside the plugin scope has no handler and ends the process;
     // the Dart caller gets a PlatformException to handle instead.
     private fun reply(result: Result, block: suspend () -> Any?) {
@@ -311,6 +385,15 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         channel =
             MethodChannel(flutterPluginBinding.binaryMessenger, "${Components.PACKAGE_NAME}/app")
         channel.setMethodCallHandler(this)
+        // Dart still sends streak reminders to the old channel name.
+        legacyChannel = MethodChannel(flutterPluginBinding.binaryMessenger, "com.follow.clash/app").apply {
+            setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "showNotification", "showStreakReminder" -> onMethodCall(call, result)
+                    else -> result.notImplemented()
+                }
+            }
+        }
         flutterAssets = flutterPluginBinding.flutterAssets
         watchPackageChanges(flutterPluginBinding.applicationContext)
         networkWatcher = flutterPluginBinding.applicationContext
@@ -341,6 +424,8 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         packageChangeContext = null
         installer.unregister(binding.applicationContext)
         channel.setMethodCallHandler(null)
+        legacyChannel?.setMethodCallHandler(null)
+        legacyChannel = null
         scope.cancel()
         permissions.cancelAll()
     }
@@ -397,5 +482,10 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
         channel.invokeMethod("exit", null)
         detachFromActivity()
         permissions.cancelAll()
+    }
+
+    private companion object {
+        const val REMINDERS_NOTIFICATION_CHANNEL = "lienet_reminders"
+        const val STREAK_REMINDER_NOTIFICATION_ID = 1003
     }
 }

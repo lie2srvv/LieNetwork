@@ -656,7 +656,7 @@ mod tests {
     const ALLOWED_CORE_ADDRESS: &str = r"\\.\pipe\FlClashCore_0123456789abcdef0123456789abcdef";
     #[cfg(target_os = "linux")]
     const ALLOWED_CORE_ADDRESS: &str =
-        "/run/user/1000/FlClash/0123456789abcdef0123456789abcdef.sock";
+        "/run/user/1000/LieNetwork/0123456789abcdef0123456789abcdef.sock";
 
     async fn response_bytes(response: HttpResponse) -> Bytes {
         response.into_body().collect().await.unwrap().to_bytes()
@@ -933,9 +933,9 @@ mod tests {
             let dir = {
                 let run_dir = PathBuf::from(format!("/run/user/{uid}"));
                 if run_dir.is_dir() {
-                    run_dir.join("FlClash")
+                    run_dir.join("LieNetwork")
                 } else {
-                    PathBuf::from("/tmp/FlClash")
+                    PathBuf::from("/tmp/LieNetwork")
                 }
             };
             std::fs::create_dir_all(&dir).expect("create Core socket directory");

@@ -101,7 +101,7 @@ final _patch = defaultClashConfig.copyWith(
   port: 7892,
   redirPort: 7893,
   tproxyPort: 7894,
-  mode: Mode.global,
+  mode: Mode.rule,
   allowLan: true,
   logLevel: LogLevel.debug,
   ipv6: true,

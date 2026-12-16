@@ -553,6 +553,17 @@ jobs:
         # `dart run` first runs every build hook for this runner, Linux GTK and the Go core included; the packager builds them for the target itself.
         run: dart tool/package.dart ${{ matrix.platform }} ${{ matrix.platform == 'macos' && format('--arch {0}', matrix.arch) || '' }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
 
+      # The older Windows updater downloads LieNetwork.exe; keep it beside the versioned FlClash assets.
+      - name: Prepare LieNetwork Windows updater name
+        if: matrix.platform == 'windows' && matrix.arch == 'amd64'
+        shell: bash
+        run: |
+          cd dist
+          for f in FlClash-*-windows-amd64-setup.exe; do
+            if [ -f "$f" ]; then cp "$f" LieNetwork.exe; fi
+          done
+          ls -la
+
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
@@ -600,6 +611,16 @@ jobs:
 
       - name: Merge the build manifests
         run: dart run tool/package.dart merge artifacts/* --out dist
+
+      # The older Windows updater downloads LieNetwork.exe; keep it beside the versioned FlClash assets.
+      - name: Prepare LieNetwork Windows updater name
+        shell: bash
+        run: |
+          cd dist
+          for f in FlClash-*-windows-amd64-setup.exe; do
+            if [ -f "$f" ]; then cp "$f" LieNetwork.exe; fi
+          done
+          ls -la
 
       - name: Generate release notes
         shell: bash

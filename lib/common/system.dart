@@ -56,8 +56,7 @@ class System {
 
   late final bool _hasSystemd = Directory('/run/systemd/system').existsSync();
 
-  bool get hasHelperService =>
-      isWindows || (isLinux && !isAppImage && _hasSystemd);
+  bool get hasHelperService => isWindows || (isLinux && _hasSystemd);
 
   /// `SERVICE_DISABLED`, the service start type no start request can override.
   static const _serviceDisabled = 4;

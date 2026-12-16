@@ -145,8 +145,13 @@ final class HelperClient {
   }
 
   /// The Windows service runs from a copy the elevated install made under Program
-  /// Files, named after the service like the Helper names it.
+  /// Files, named after the service like the Helper names it. Linux installs
+  /// use the stable package directory so an AppImage's transient mount can go
+  /// away without breaking the systemd unit.
   static String _defaultHelperPath() {
+    if (Platform.isLinux) {
+      return _pathContext.join('/opt/LieNetwork', appHelperService);
+    }
     if (!Platform.isWindows) {
       return _packagedHelper();
     }

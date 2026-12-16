@@ -102,51 +102,24 @@ void main() {
     expect(focusedLabel(), label, reason: 'seed focus on the $label card');
   }
 
-  Future<List<String?>> walk(
-    WidgetTester tester,
-    LogicalKeyboardKey key, {
-    int steps = 6,
-  }) async {
-    final trail = <String?>[];
-    for (var i = 0; i < steps; i++) {
-      await tester.sendKeyEvent(key);
-      await tester.pump();
-      trail.add(focusedLabel());
-    }
-    return trail;
-  }
-
-  testWidgets('arrow right walks every mode and leaves the card', (
-    tester,
-  ) async {
+  testWidgets('right arrow skips the fixed mode card', (tester) async {
     await pumpDashboard(tester);
     await focusNeighbor(tester, 'left');
 
-    final trail = await walk(tester, LogicalKeyboardKey.arrowRight, steps: 4);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
 
-    expect(
-      trail,
-      <String>['Rule', 'Global', 'Direct', 'right'],
-      reason:
-          'arrow right should step through the modes, the selected one '
-          'included, without the card itself taking a turn, got $trail',
-    );
+    expect(focusedLabel(), 'right');
   });
 
-  testWidgets('arrow down enters a mode button and leaves through it', (
-    tester,
-  ) async {
+  testWidgets('arrow down crosses the fixed mode card', (tester) async {
     await pumpDashboard(tester);
     await focusNeighbor(tester, 'above');
 
-    final trail = await walk(tester, LogicalKeyboardKey.arrowDown, steps: 2);
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pump();
 
-    expect(
-      trail.first,
-      anyOf('Rule', 'Global', 'Direct'),
-      reason: 'arrow down should land on a mode button, got $trail',
-    );
-    expect(trail.last, 'below');
+    expect(focusedLabel(), 'below');
   });
 
   testWidgets('navigating the card does not change the mode', (tester) async {
@@ -160,7 +133,7 @@ void main() {
       LogicalKeyboardKey.arrowDown,
       LogicalKeyboardKey.arrowUp,
       LogicalKeyboardKey.arrowLeft,
-      LogicalKeyboardKey.arrowRight,
+      LogicalKeyboardKey.select,
     ]) {
       await tester.sendKeyEvent(key);
       await tester.pump();
@@ -170,23 +143,7 @@ void main() {
     expect(
       modes,
       everyElement(Mode.rule),
-      reason: 'arrow keys must move focus, never the selection',
+      reason: 'the fixed card never takes focus or changes the mode',
     );
-  });
-
-  testWidgets('activating a mode button selects it', (tester) async {
-    await pumpDashboard(tester);
-    await focusNeighbor(tester, 'left');
-
-    for (var i = 0; i < 6 && focusedLabel() != 'Global'; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pump();
-    }
-    expect(focusedLabel(), 'Global');
-
-    await tester.sendKeyEvent(LogicalKeyboardKey.select);
-    await tester.pumpAndSettle();
-
-    expect(container.read(patchClashConfigProvider).mode, Mode.global);
   });
 }

@@ -153,12 +153,12 @@ pub(super) fn is_allowed_core_address(address: &str) -> bool {
 /// without one; `ensure_owner_socket` checks who owns what it finds there.
 #[cfg(target_os = "linux")]
 fn is_core_socket_directory(directory: &str) -> bool {
-    if directory == "/tmp/FlClash" {
+    if directory == "/tmp/LieNetwork" {
         return true;
     }
     let Some(user) = directory
         .strip_prefix("/run/user/")
-        .and_then(|rest| rest.strip_suffix("/FlClash"))
+        .and_then(|rest| rest.strip_suffix("/LieNetwork"))
     else {
         return false;
     };
@@ -242,29 +242,31 @@ mod tests {
     fn only_accepts_random_core_socket_namespace() {
         let id = "0123456789abcdef0123456789abcdef";
         assert!(is_allowed_core_address(&format!(
-            "/run/user/1000/FlClash/{id}.sock"
+            "/run/user/1000/LieNetwork/{id}.sock"
         )));
-        assert!(is_allowed_core_address(&format!("/tmp/FlClash/{id}.sock")));
+        assert!(is_allowed_core_address(&format!(
+            "/tmp/LieNetwork/{id}.sock"
+        )));
         assert!(!is_allowed_core_address("/tmp/FlClashSocket_4821.sock"));
         assert!(!is_allowed_core_address(&format!("/tmp/{id}.sock")));
-        assert!(!is_allowed_core_address(&format!("/tmp/FlClash/{id}")));
+        assert!(!is_allowed_core_address(&format!("/tmp/LieNetwork/{id}")));
         assert!(!is_allowed_core_address(&format!(
-            "/run/user//FlClash/{id}.sock"
+            "/run/user//LieNetwork/{id}.sock"
         )));
         assert!(!is_allowed_core_address(&format!(
-            "/run/user/1000/../FlClash/{id}.sock"
+            "/run/user/1000/../LieNetwork/{id}.sock"
         )));
         assert!(!is_allowed_core_address(&format!(
-            "/run/user/1000/FlClash/x/{id}.sock"
+            "/run/user/1000/LieNetwork/x/{id}.sock"
         )));
         assert!(!is_allowed_core_address(&format!(
             "/run/user/1000/Other/{id}.sock"
         )));
         assert!(!is_allowed_core_address(
-            "/run/user/1000/FlClash/0123456789abcdef.sock"
+            "/run/user/1000/LieNetwork/0123456789abcdef.sock"
         ));
         assert!(!is_allowed_core_address(
-            "/run/user/1000/FlClash/ABCDEF0123456789abcdef0123456789.sock"
+            "/run/user/1000/LieNetwork/ABCDEF0123456789abcdef0123456789.sock"
         ));
     }
 }

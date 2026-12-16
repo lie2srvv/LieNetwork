@@ -256,14 +256,13 @@ void main() {
     });
   });
 
-  test('offers every outbound mode as a menu entry', () async {
+  test('hides outbound mode entries because Rule mode is fixed', () async {
     await update(_trayState(mode: Mode.global));
 
-    final checkedModes = _items(showCall())
-        .where((item) => item['checked'] == true)
-        .map((item) => item['label'])
-        .toList();
-    expect(checkedModes, contains(currentAppLocalizations.global));
+    final labels = _labels(showCall());
+    for (final mode in Mode.values) {
+      expect(labels, isNot(contains(mode.label)));
+    }
   });
 
   test('sends icon, tooltip and menu in a single show call', () async {
@@ -468,10 +467,11 @@ void main() {
     final l10n = currentAppLocalizations;
     final call = showCall();
     expect(_item(call, l10n.show)['detail'], '⌃⇧V');
-    expect(_item(call, Mode.global.label)['detail'], '⌃⇧G');
     expect(_item(call, l10n.tun)['detail'], '⌃⇧T');
     expect(_item(call, l10n.exit), isNot(contains('detail')));
-    expect(_item(call, Mode.rule.label), isNot(contains('detail')));
+    for (final mode in Mode.values) {
+      expect(_labels(call), isNot(contains(mode.label)));
+    }
   });
 
   test(

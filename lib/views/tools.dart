@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:fl_clash/manager/app_update_manager.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/l10n/l10n.dart';
@@ -8,14 +11,16 @@ import 'package:fl_clash/views/about.dart';
 import 'package:fl_clash/views/access.dart';
 import 'package:fl_clash/views/backup_and_restore.dart';
 import 'package:fl_clash/views/config/general.dart';
+import 'package:fl_clash/views/donators.dart';
 import 'package:fl_clash/views/hotkey.dart';
+import 'package:fl_clash/views/lienet_settings.dart';
+import 'package:fl_clash/views/rules/add_rules_view.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'config/advanced.dart';
 import 'developer.dart';
-import 'disclaimer.dart';
 import 'theme.dart';
 
 class ToolsView extends ConsumerStatefulWidget {
@@ -53,7 +58,10 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     return generateSection(
       title: context.appLocalizations.other,
       items: [
-        const _DisclaimerItem(),
+        const _AddRulesItem(),
+        const _DonatorsItem(),
+        const _LieNetSettingsItem(),
+        const _CheckUpdateItem(),
         if (enableDeveloperMode) const _DeveloperItem(),
         const _InfoItem(),
       ],
@@ -224,19 +232,6 @@ class _AdvancedConfigItem extends StatelessWidget {
   }
 }
 
-class _DisclaimerItem extends StatelessWidget {
-  const _DisclaimerItem();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListItem.open(
-      leading: const GlyphIcon(AppGlyphs.gavel),
-      title: Text(context.appLocalizations.disclaimer),
-      widget: const DisclaimerView(),
-    );
-  }
-}
-
 class _InfoItem extends StatelessWidget {
   const _InfoItem();
 
@@ -259,6 +254,67 @@ class _DeveloperItem extends StatelessWidget {
       leading: const GlyphIcon(AppGlyphs.cpu),
       title: Text(context.appLocalizations.developerMode),
       widget: const DeveloperView(),
+    );
+  }
+}
+
+class _AddRulesItem extends StatelessWidget {
+  const _AddRulesItem();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.listAdd),
+      title: Text(l.addRules),
+      subtitle: Text(l.addRulesDesc),
+      widget: const AddRulesView(),
+    );
+  }
+}
+
+class _DonatorsItem extends StatelessWidget {
+  const _DonatorsItem();
+
+  @override
+  Widget build(BuildContext context) {
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.star),
+      title: Text(context.appLocalizations.donators),
+      widget: const DonatorsView(),
+    );
+  }
+}
+
+class _LieNetSettingsItem extends StatelessWidget {
+  const _LieNetSettingsItem();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return ListItem.open(
+      leading: const GlyphIcon(AppGlyphs.sliders),
+      title: Text(l.lieNetSettings),
+      subtitle: Text(l.lieNetSettingsDesc),
+      widget: const LieNetSettingsView(),
+    );
+  }
+}
+
+class _CheckUpdateItem extends StatelessWidget {
+  const _CheckUpdateItem();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.appLocalizations;
+    return ListItem(
+      leading: const GlyphIcon(AppGlyphs.sync),
+      title: Text(l.checkUpdates),
+      subtitle: Text(l.checkUpdatesDesc),
+      trailing: const GlyphIcon(AppGlyphs.openExternal),
+      onTap: () {
+        unawaited(AppUpdateManager.manualCheckUpdate(context));
+      },
     );
   }
 }

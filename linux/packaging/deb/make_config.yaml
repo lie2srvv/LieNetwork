@@ -1,5 +1,5 @@
-display_name: FlClash
-package_name: FlClash
+display_name: LieNetwork
+package_name: LieNetwork
 maintainer:
   name: chen08209
   email: chen08209@gmail.com
@@ -25,14 +25,15 @@ supported_mime_type:
   - x-scheme-handler/clash
   - x-scheme-handler/clashmeta
   - x-scheme-handler/flclash
+  - x-scheme-handler/lienet
 
 keywords:
-  - FlClash
+  - LieNetwork
   - Clash
   - Concord
   - Proxy
 
-generic_name: FlClash
+generic_name: LieNetwork
 
 categories:
   - Network

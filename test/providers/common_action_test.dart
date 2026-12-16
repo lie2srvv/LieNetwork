@@ -42,21 +42,23 @@ void main() {
   }
 
   group('CommonAction.updateMode', () {
-    test('advances through every mode and wraps back to the first', () {
-      final container = buildContainer();
+    test('always forces Rule mode', () {
+      final container = ProviderContainer(
+        overrides: [
+          coreHandlerProvider.overrideWithValue(mocks.controller),
+          patchClashConfigProvider.overrideWithBuild(
+            (_, _) => const PatchClashConfig(mode: Mode.direct),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
       final action = container.read(commonActionProvider.notifier);
-      container
-          .read(patchClashConfigProvider.notifier)
-          .update((state) => state.copyWith(mode: Mode.values.first));
 
-      final seen = <Mode>[container.read(patchClashConfigProvider).mode];
+      expect(container.read(patchClashConfigProvider).mode, Mode.direct);
       for (var i = 0; i < Mode.values.length; i++) {
         action.updateMode();
-        seen.add(container.read(patchClashConfigProvider).mode);
+        expect(container.read(patchClashConfigProvider).mode, Mode.rule);
       }
-
-      expect(seen.sublist(0, Mode.values.length), Mode.values);
-      expect(seen.last, Mode.values.first, reason: 'wraps after the last mode');
     });
   });
 

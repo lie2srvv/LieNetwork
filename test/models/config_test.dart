@@ -194,14 +194,14 @@ void main() {
       expect(restored.filters, defaultFilters);
     });
 
-    test('a saved outboundModeV2 card folds into outboundMode', () {
+    test('saved outboundMode and outboundModeV2 cards are dropped', () {
       final restored = AppSettingProps.fromJson({
         'dashboardWidgets': ['networkSpeed', 'outboundModeV2', 'outboundMode'],
       });
       expect(restored.dashboardWidgets, [
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
-        DashboardWidget.outboundMode,
+        ...dashboardSlotWidgets,
       ]);
 
       final alone = AppSettingProps.fromJson({
@@ -209,28 +209,49 @@ void main() {
       });
       expect(alone.dashboardWidgets, [
         DashboardWidget.currentOutbound,
-        DashboardWidget.outboundMode,
         DashboardWidget.networkSpeed,
+        ...dashboardSlotWidgets,
       ]);
     });
 
-    test('the usage of today is a card of its own, added only by hand', () {
+    test('service status, memory and traffic usage cards are gone', () {
+      const removed = [
+        DashboardWidget.serviceStatus,
+        DashboardWidget.memoryInfo,
+        DashboardWidget.usageToday,
+      ];
       for (final defaults in [
         defaultDashboardWidgets,
         androidDefaultDashboardWidgets,
       ]) {
-        expect(defaults, isNot(contains(DashboardWidget.usageToday)));
+        for (final card in removed) {
+          expect(defaults, isNot(contains(card)));
+        }
+        final fixed = [
+          for (final card in defaults)
+            if (dashboardSlotWidgets.contains(card)) card,
+        ];
+        expect(fixed, dashboardSlotWidgets);
       }
       final restored = AppSettingProps.fromJson({
-        'dashboardWidgets': ['currentOutbound', 'usageToday'],
+        'dashboardWidgets': [
+          'currentOutbound',
+          'usageToday',
+          'memoryInfo',
+          'serviceStatus',
+          'profiles',
+        ],
       });
       expect(restored.dashboardWidgets, [
         DashboardWidget.currentOutbound,
-        DashboardWidget.usageToday,
+        ...dashboardSlotWidgets,
       ]);
       expect(restored.toJson()['dashboardWidgets'], [
         'currentOutbound',
-        'usageToday',
+        'subscriptionStatus',
+        'serverStatus',
+        'profiles',
+        'intranetIp',
       ]);
     });
 
@@ -241,7 +262,10 @@ void main() {
       expect(restored.dashboardWidgets, [
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
+        DashboardWidget.subscriptionStatus,
+        DashboardWidget.serverStatus,
         DashboardWidget.profiles,
+        DashboardWidget.intranetIp,
       ]);
 
       final both = AppSettingProps.fromJson({
@@ -250,6 +274,7 @@ void main() {
       expect(both.dashboardWidgets, [
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
+        ...dashboardSlotWidgets,
       ]);
     });
 
@@ -268,31 +293,53 @@ void main() {
       expect(restored.dashboardWidgets, defaultDashboardWidgets);
     });
 
-    test('the cells of the wide grid are always four different cards a cell '
-        'can hold', () {
+    test('the cells of the wide grid are always the four fixed LieNet cards', () {
       expect(
         AppSettingProps.fromJson({}).dashboardSlots,
-        defaultDashboardSlots,
+        dashboardSlotWidgets,
       );
+      for (final saved in [
+        ['intranetIp', 'profiles', 'serviceStatus', 'memoryInfo'],
+        ['usageToday', 'usageToday', 'proxyGroups', 'nonsense', 'memoryInfo'],
+      ]) {
+        final restored = AppSettingProps.fromJson({'dashboardSlots': saved});
+        expect(restored.dashboardSlots, [
+          DashboardWidget.subscriptionStatus,
+          DashboardWidget.serverStatus,
+          DashboardWidget.profiles,
+          DashboardWidget.intranetIp,
+        ]);
+        expect(
+          roundTrip(restored.toJson, AppSettingProps.fromJson).dashboardSlots,
+          restored.dashboardSlots,
+        );
+      }
+    });
+
+    test('saved dashboard cards are normalized to the fixed LieNet order', () {
       final restored = AppSettingProps.fromJson({
-        'dashboardSlots': [
-          'usageToday',
-          'usageToday',
-          'proxyGroups',
-          'nonsense',
-          'memoryInfo',
+        'dashboardWidgets': [
+          'currentOutbound',
+          'intranetIp',
+          'networkSpeed',
+          'profiles',
+          'serverStatus',
+          'subscriptionStatus',
         ],
       });
-      expect(restored.dashboardSlots, [
-        DashboardWidget.usageToday,
-        DashboardWidget.memoryInfo,
-        DashboardWidget.intranetIp,
+      expect(restored.dashboardWidgets, [
+        DashboardWidget.currentOutbound,
+        DashboardWidget.subscriptionStatus,
+        DashboardWidget.serverStatus,
         DashboardWidget.profiles,
+        DashboardWidget.intranetIp,
+        DashboardWidget.networkSpeed,
       ]);
-      expect(
-        roundTrip(restored.toJson, AppSettingProps.fromJson).dashboardSlots,
-        restored.dashboardSlots,
-      );
+      final fixed = [
+        for (final card in restored.dashboardWidgets)
+          if (dashboardSlotWidgets.contains(card)) card,
+      ];
+      expect(fixed, dashboardSlotWidgets);
     });
 
     test(
@@ -366,14 +413,18 @@ void main() {
       expect(salvaged.hideIp, isTrue);
     });
 
-    test('an old dashboard emptied of cards keeps only the current '
-        'outbound', () {
+    test('an old dashboard keeps the current outbound and the four fixed '
+        'cards', () {
       for (final saved in [
         <String>[],
         ['runTime'],
+        ['serviceStatus', 'memoryInfo', 'usageToday'],
       ]) {
         final restored = AppSettingProps.fromJson({'dashboardWidgets': saved});
-        expect(restored.dashboardWidgets, [DashboardWidget.currentOutbound]);
+        expect(restored.dashboardWidgets, [
+          DashboardWidget.currentOutbound,
+          ...dashboardSlotWidgets,
+        ]);
       }
     });
 
@@ -388,8 +439,7 @@ void main() {
       });
       expect(restored.dashboardWidgets, [
         DashboardWidget.currentOutbound,
-        DashboardWidget.intranetIp,
-        DashboardWidget.profiles,
+        ...dashboardSlotWidgets,
       ]);
     });
 
@@ -407,7 +457,7 @@ void main() {
       });
       expect(restored.dashboardWidgets, [
         DashboardWidget.currentOutbound,
-        DashboardWidget.profiles,
+        ...dashboardSlotWidgets,
         DashboardWidget.connectionStats,
         DashboardWidget.networkTakeover,
         DashboardWidget.vpnButton,
@@ -419,10 +469,34 @@ void main() {
       expect(restored.acceptedDisclaimerVersion, lessThan(disclaimerVersion));
     });
 
-    test('every dashboard widget survives round-trip', () {
-      const props = AppSettingProps(dashboardWidgets: DashboardWidget.values);
+    test('every visible dashboard widget survives round-trip', () {
+      final visible = [
+        for (final widget in DashboardWidget.values)
+          if (widget != DashboardWidget.outboundMode &&
+              widget != DashboardWidget.serviceStatus &&
+              widget != DashboardWidget.memoryInfo &&
+              widget != DashboardWidget.usageToday)
+            widget,
+      ];
+      final props = AppSettingProps(dashboardWidgets: visible);
       final restored = roundTrip(props.toJson, AppSettingProps.fromJson);
-      expect(restored.dashboardWidgets, DashboardWidget.values);
+      expect(restored.dashboardWidgets, normalizeDashboardWidgets(visible));
+      expect(restored.dashboardWidgets.toSet(), visible.toSet());
+    });
+
+    test('the hidden outbound mode card is dropped from saved widgets', () {
+      final restored = AppSettingProps.fromJson({
+        'dashboardWidgets': [
+          'currentOutbound',
+          'outboundMode',
+          'subscriptionStatus',
+          'serverStatus',
+        ],
+      });
+      expect(restored.dashboardWidgets, [
+        DashboardWidget.currentOutbound,
+        ...dashboardSlotWidgets,
+      ]);
     });
 
     test('custom values survive round-trip', () {
@@ -1398,6 +1472,7 @@ void main() {
 
       expect(props.dashboardWidgets, [
         DashboardWidget.currentOutbound,
+        ...dashboardSlotWidgets,
         DashboardWidget.proxyGroups,
       ]);
       expect(props.hideIp, true);
@@ -1420,7 +1495,7 @@ void main() {
           'memoryInfo',
           'overrideNtpButton',
         ]),
-        [DashboardWidget.currentOutbound, DashboardWidget.memoryInfo],
+        [DashboardWidget.currentOutbound, ...dashboardSlotWidgets],
       );
     });
 
@@ -1482,7 +1557,6 @@ void main() {
             : [
                 HotAction.view,
                 HotAction.start,
-                HotAction.mode,
                 HotAction.proxy,
                 HotAction.delayTest,
               ],

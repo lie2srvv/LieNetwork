@@ -16,6 +16,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../helpers/host_scaffold.dart';
+import '../helpers/subscription.dart';
 
 const _size = Size(400, 860);
 
@@ -41,6 +42,7 @@ Future<void> _pumpTools(WidgetTester tester, WidgetBuilder builder) async {
   addTearDown(tester.view.resetDevicePixelRatio);
   final container = ProviderContainer(
     overrides: [
+      activeSubscriptionOverride(),
       navigationItemsStateProvider.overrideWithValue(
         NavigationItemsState(
           value: [

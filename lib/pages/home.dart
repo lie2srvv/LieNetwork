@@ -4,7 +4,8 @@ import 'dart:ui' as ui;
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/manager/app_manager.dart';
-import 'package:fl_clash/models/common.dart';
+import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/views/subscription_lock/subscription_lock_view.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -27,6 +28,28 @@ class HomePage extends ConsumerWidget {
     if (!hasViewSize) {
       return ColoredBox(color: SurfaceLevel.page.colorOf(context.colorScheme));
     }
+
+    final hasActiveSub = ref.watch(hasActiveSubscriptionProvider);
+
+    ref.listen<Profile?>(activeSubscriptionProfileProvider, (prev, next) {
+      if (next != null && ref.read(currentProfileIdProvider) != next.id) {
+        ref.read(currentProfileIdProvider.notifier).value = next.id;
+      }
+    });
+
+    ref.listen<bool>(hasActiveSubscriptionProvider, (prev, hasActive) {
+      if (!hasActive) {
+        final coreStatus = ref.read(coreStatusProvider);
+        if (coreStatus != CoreStatus.disconnected) {
+          ref.read(setupActionProvider.notifier).setRunning(false);
+        }
+      }
+    });
+
+    if (!hasActiveSub) {
+      return const HomeBackScopeContainer(child: SubscriptionLockView());
+    }
+
     return HomeBackScopeContainer(
       child: AppSidebarContainer(
         child: _HomeShell(

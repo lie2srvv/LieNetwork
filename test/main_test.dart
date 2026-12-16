@@ -13,6 +13,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers/core_mocks.dart';
 import 'helpers/test_app.dart';
+import 'helpers/subscription.dart';
 import 'helpers/test_profiles.dart';
 
 void main() {
@@ -74,6 +75,7 @@ void main() {
       debugDefaultTargetPlatformOverride = TargetPlatform.android;
       final container = ProviderContainer(
         overrides: [
+          activeSubscriptionOverride(),
           coreHandlerProvider.overrideWithValue(coreMocks().controller),
           profilesProvider.overrideWith(TestProfiles.new),
         ],

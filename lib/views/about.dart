@@ -1,51 +1,32 @@
 import 'dart:async';
 
+import 'package:fl_clash/manager/app_update_manager.dart';
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status.dart';
-import 'package:fl_clash/views/dashboard/widgets/live_status_builtin.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-@immutable
-class Contributor {
-  final String avatar;
-  final String name;
-
-  const Contributor({required this.avatar, required this.name});
-}
-
 class AboutView extends ConsumerWidget {
   const AboutView({super.key});
-
-  static const _contributors = [
-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
-  ];
-
-  Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
-    final outcome = await ref
-        .read(updateActionProvider.notifier)
-        .checkUpdate(user: true);
-    if (outcome == UpdateCheckOutcome.downloading && context.mounted) {
-      showLiveStatus(context, watchUpdateStatuses);
-    }
-  }
 
   Widget _buildLinkItem({
     required Widget leading,
     required String title,
     required String url,
     required String label,
+    String? subtitle,
   }) {
     return ListItem(
       leading: leading,
       title: Text(title),
-      subtitle: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        subtitle == null ? label : '$subtitle · $label',
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing: const GlyphIcon(AppGlyphs.openExternal),
       onTap: () {
         dialogs.openUrl(url);
@@ -64,26 +45,15 @@ class AboutView extends ConsumerWidget {
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.code),
           title: appLocalizations.project,
-          url: 'https://github.com/$repository',
-          label: 'github.com/$repository',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.cpu),
-          title: appLocalizations.core,
-          url: 'https://github.com/concord-net/concord',
-          label: 'github.com/concord-net/concord',
+          url: 'https://github.com/lie2srvv/LieNetwork',
+          label: 'github.com/lie2srvv/LieNetwork',
         ),
         _buildLinkItem(
           leading: buildLeading(AppGlyphs.layers),
-          title: appLocalizations.ui,
-          url: 'https://github.com/chen08209/prism_ui',
-          label: 'github.com/chen08209/prism_ui',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
+          title: appLocalizations.aboutFork,
+          subtitle: appLocalizations.aboutForkDesc,
+          url: 'https://github.com/chen08209/FlClash',
+          label: 'github.com/chen08209/FlClash',
         ),
       ],
     );
@@ -92,9 +62,6 @@ class AboutView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appLocalizations = context.appLocalizations;
-    final isLoading = ref.watch(
-      appUpdateStateProvider.select((state) => state is UpdateChecking),
-    );
     final filledPrefixIcons = ListLeadingStyle.maybeOf(context)?.toneOf != null;
     final badgeRowHeight = filledPrefixIcons
         ? null
@@ -128,7 +95,6 @@ class AboutView extends ConsumerWidget {
     }
 
     return Scaffold(
-      isLoading: isLoading,
       title: appLocalizations.about,
       body: ListView(
         padding: context.listInsets.page().copyWith(
@@ -138,7 +104,7 @@ class AboutView extends ConsumerWidget {
         children: [
           _AboutHero(
             onCheckUpdate: () {
-              _checkUpdate(context, ref);
+              AppUpdateManager.manualCheckUpdate(context);
             },
             onEnterDeveloperMode: () {
               ref
@@ -165,47 +131,9 @@ class AboutView extends ConsumerWidget {
                     .read(appSettingProvider.notifier)
                     .update((state) => state.copyWith(autoCheckUpdate: value)),
               ),
-              ConfigOptionsItem<UpdateChannel>(
-                leading: buildLeading(AppGlyphs.updateChannel),
-                minHeight: badgeRowHeight,
-                title: (l) => l.updateChannel,
-                options: UpdateChannel.values,
-                textBuilder: (channel) => channel.label,
-                selector: appSettingProvider.select(
-                  (state) => state.updateChannel,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(updateChannel: value)),
-              ),
             ],
           ),
           _buildMoreSection(context, buildLeading),
-          generateSection(
-            title: appLocalizations.otherContributors,
-            items: [
-              for (final contributor in _contributors)
-                ListItem(
-                  leading: Container(
-                    width: 40,
-                    height: 40,
-                    foregroundDecoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage(contributor.avatar),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: context.colorScheme.primaryContainer,
-                    ),
-                  ),
-                  title: Text(contributor.name),
-                  subtitle: Text(appLocalizations.appIconDesign),
-                ),
-            ],
-          ),
         ],
       ),
     );
@@ -222,7 +150,6 @@ class _AboutHero extends StatelessWidget {
   });
 
   static const _logoSize = 96.0;
-  static const _logoInset = 14.0;
 
   @override
   Widget build(BuildContext context) {
@@ -234,18 +161,12 @@ class _AboutHero extends StatelessWidget {
         children: [
           _DeveloperModeDetector(
             onEnterDeveloperMode: onEnterDeveloperMode,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: context.raisedSurfaceLevel.colorOf(colorScheme),
-                shape: AppShape.all(AppCorner.fit(_logoSize)),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(_logoInset),
-                child: Image.asset(
-                  'assets/images/icon.png',
-                  width: _logoSize - _logoInset * 2,
-                  height: _logoSize - _logoInset * 2,
-                ),
+            child: ClipOval(
+              child: Image.asset(
+                'assets/images/lienet_logo.png',
+                width: _logoSize,
+                height: _logoSize,
+                fit: BoxFit.cover,
               ),
             ),
           ),
@@ -276,7 +197,7 @@ class _AboutHero extends StatelessWidget {
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
             child: Text(
-              appLocalizations.desc,
+              appLocalizations.aboutAppDesc,
               textAlign: TextAlign.center,
               style: AppTextStyle.subheadline
                   .of(context)

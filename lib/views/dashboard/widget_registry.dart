@@ -8,21 +8,25 @@ extension DashboardWidgetView on DashboardWidget {
   Widget get card => switch (this) {
     DashboardWidget.currentOutbound => const StatusCard(),
     DashboardWidget.networkSpeed => const NetworkSpeedCard(),
+    DashboardWidget.subscriptionStatus => const SubscriptionStatusCard(),
+    DashboardWidget.serverStatus => const ServerStatusCard(),
     DashboardWidget.outboundMode => const OutboundModeCard(),
     DashboardWidget.vpnButton => const VpnCard(),
     DashboardWidget.networkTakeover => const NetworkTakeoverCard(),
-    DashboardWidget.serviceStatus => const ServiceStatusCard(),
     DashboardWidget.profiles => const ProfilesCard(),
     DashboardWidget.proxyGroups => const ProxyGroupsCard(),
     DashboardWidget.connectionStats => const ConnectionStatsCard(),
     DashboardWidget.intranetIp => const IntranetIpCard(),
-    DashboardWidget.memoryInfo => const MemoryInfo(),
-    DashboardWidget.usageToday => const UsageTodayCard(),
+    DashboardWidget.serviceStatus ||
+    DashboardWidget.memoryInfo ||
+    DashboardWidget.usageToday => const SizedBox.shrink(),
   };
 
   Glyph get glyph => switch (this) {
     DashboardWidget.currentOutbound => AppGlyphs.status,
     DashboardWidget.networkSpeed => AppGlyphs.speed,
+    DashboardWidget.subscriptionStatus => AppGlyphs.account,
+    DashboardWidget.serverStatus => AppGlyphs.radar,
     DashboardWidget.outboundMode => AppGlyphs.split,
     DashboardWidget.vpnButton => AppGlyphs.vpn,
     DashboardWidget.networkTakeover => AppGlyphs.shuffle,
@@ -40,6 +44,8 @@ extension DashboardWidgetView on DashboardWidget {
     return switch (this) {
       DashboardWidget.currentOutbound => appLocalizations.status,
       DashboardWidget.networkSpeed => appLocalizations.networkSpeed,
+      DashboardWidget.subscriptionStatus => appLocalizations.personalAccount,
+      DashboardWidget.serverStatus => appLocalizations.serverStatus,
       DashboardWidget.outboundMode => appLocalizations.outboundMode,
       DashboardWidget.vpnButton => 'VPN',
       DashboardWidget.networkTakeover => appLocalizations.networkTakeover,
@@ -65,4 +71,12 @@ extension DashboardWidgetView on DashboardWidget {
 
   /// It holds the start button, which has nowhere else to go.
   bool get removable => this != DashboardWidget.currentOutbound;
+
+  /// Outbound mode is forced to Rule, and the service, memory and traffic
+  /// cards were removed from the dashboard.
+  bool get addable =>
+      this != DashboardWidget.outboundMode &&
+      this != DashboardWidget.serviceStatus &&
+      this != DashboardWidget.memoryInfo &&
+      this != DashboardWidget.usageToday;
 }

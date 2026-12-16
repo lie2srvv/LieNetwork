@@ -411,10 +411,10 @@ void main() {
         .read(appSettingProvider.notifier)
         .update((s) => s.copyWith(developerMode: true));
     await show(tester, const ToolsView());
-    expectVariedGlyphSections([4, 6, 3]);
+    expectVariedGlyphSections([4, 6, 6]);
     for (final hidden in [AppGlyphs.logs, AppGlyphs.requests]) {
       expectVariedGlyphSections(
-        [3, 5, 3],
+        [3, 5, 6],
         hidden: {hidden, AppGlyphs.keyboard, AppGlyphs.appsList},
       );
     }
@@ -422,7 +422,7 @@ void main() {
         .read(appSettingProvider.notifier)
         .update((s) => s.copyWith(developerMode: false));
     await tester.pumpAndSettle();
-    expectVariedGlyphSections([4, 6]);
+    expectVariedGlyphSections([4, 6, 5]);
     expect(glyphToneOf(AppGlyphs.appsList), GlyphTone.connection);
   });
 
@@ -430,7 +430,7 @@ void main() {
     await show(tester, const AdvancedConfigView());
     expectVariedGlyphSections([4, 4, 4]);
     await show(tester, const HotKeyView());
-    expectVariedGlyphSections([3, 4, 3]);
+    expectVariedGlyphSections([3, 3]);
     await show(tester, RulePresetSheet(onAdd: (_) {}));
     expectVariedGlyphSections([7]);
   });

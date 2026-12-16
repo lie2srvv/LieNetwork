@@ -83,7 +83,7 @@ class _SetupProfileBuilder {
         profilesPath: directory,
         profileId: profileId,
         rawConfig: rawConfig,
-        realPatchConfig: inputs.patchConfig,
+        realPatchConfig: inputs.patchConfig.copyWith(mode: Mode.rule),
         overrides: setupState.overrides,
         bypassPrivateRoute: inputs.bypassPrivateRoute,
         appendSystemDns: inputs.appendSystemDns,

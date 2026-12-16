@@ -7,7 +7,7 @@
   "allowLan": true,
   "mixedPort": 7899,
   "findProcessMode": "always",
-  "mode": "global",
+  "mode": "rule",
   "logLevel": "debug",
   "ipv6": true,
   "tcpConcurrent": false,

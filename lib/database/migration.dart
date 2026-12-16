@@ -59,7 +59,7 @@ class Migration {
 
   /// One-off setting changes for upgrades, apart from [currentVersion], which
   /// backups carry and an older app refuses when it is newer than its own.
-  static const upgradeVersion = 7;
+  static const upgradeVersion = 8;
 
   static const Map<int, Config Function(Config config)> _upgrades = {
     1: _resetThemeColors,
@@ -69,6 +69,7 @@ class Migration {
     5: _fixFormerDefaultHosts,
     6: _followDefaultColor,
     7: _adoptBloomStatusCard,
+    8: _adoptLieNetworkGreen,
   };
 
   Future<Config> run() async {
@@ -237,6 +238,34 @@ Config _followDefaultColor(Config config) {
 // The 0.9.6 pre-releases stored their default, classic, picked or not.
 Config _adoptBloomStatusCard(Config config) =>
     config.copyWith.appSettingProps(statusCardStyle: StatusCardStyle.bloom);
+
+const _formerDefaultOrange = 0xFFF04D13;
+
+// LieNetwork uses green as its primary color; users who never changed the
+// upstream orange default follow it, chosen colors stay untouched.
+Config _adoptLieNetworkGreen(Config config) {
+  final theme = config.themeProps;
+  final colors = <int>[];
+  for (final color in theme.primaryColors) {
+    final mapped = color == _formerDefaultOrange
+        ? defaultPrimaryColor
+        : color;
+    if (!colors.contains(mapped)) {
+      colors.add(mapped);
+    }
+  }
+  if (!colors.contains(defaultPrimaryColor)) {
+    colors.insert(0, defaultPrimaryColor);
+  }
+  return config.copyWith(
+    themeProps: theme.copyWith(
+      primaryColor: theme.primaryColor == _formerDefaultOrange
+          ? defaultPrimaryColor
+          : theme.primaryColor,
+      primaryColors: colors,
+    ),
+  );
+}
 
 // Releases stored sidebar blur on while its switch stayed hidden.
 Config _turnOffSidebarBlur(Config config) =>

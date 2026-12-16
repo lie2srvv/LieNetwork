@@ -1,5 +1,4 @@
 import 'package:fl_clash/common/common.dart';
-import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
@@ -11,7 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:prism_ui/prism_ui.dart';
 
 import 'current_outbound_exit.dart';
-import 'outbound_mode.dart';
 import 'profile_detail.dart';
 import 'status_metrics.dart';
 
@@ -110,9 +108,6 @@ class _Cells extends ConsumerWidget {
     final switchable = ref.watch(
       profilesProvider.select((profiles) => profiles.length > 1),
     );
-    final mode = ref.watch(
-      patchClashConfigProvider.select((state) => state.mode),
-    );
     return Row(
       spacing: gap,
       children: [
@@ -125,31 +120,6 @@ class _Cells extends ConsumerWidget {
             onPressed: () => showProfilesSheet(context),
           ),
         ),
-        // With no profile there are no rules or proxies, so every mode goes
-        // direct.
-        if (profile == null)
-          _Cell(label: appLocalizations.outboundMode, value: '—')
-        else
-          PopupAnchor(
-            placement: PopupPlacement.overAnchorStart,
-            targetBuilder: (open) => _Cell(
-              label: appLocalizations.outboundMode,
-              value: mode.label,
-              picks: true,
-              onPressed: open,
-            ),
-            popupBuilder: (_) => PopupMenu(
-              items: [
-                for (final item in Mode.values)
-                  PopupMenuItem(
-                    label: item.label,
-                    glyph: outboundModeGlyphOf(item),
-                    checked: item == mode,
-                    onPressed: () => changeOutboundMode(ref, item),
-                  ),
-              ],
-            ),
-          ),
       ],
     );
   }

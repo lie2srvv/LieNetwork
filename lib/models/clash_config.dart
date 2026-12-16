@@ -2585,7 +2585,7 @@ abstract class PatchClashConfig with _$PatchClashConfig {
         _withLegacyGeneralOverrideKeys(
           _withLegacyTunOverride(_withLegacyDnsOverrideKeys(json)),
         ),
-      );
+      ).copyWith(mode: Mode.rule);
 
   factory PatchClashConfig.safeFormJson(Map<String, Object?>? json) {
     if (json == null) {
