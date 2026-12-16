@@ -3,6 +3,9 @@ run-name: LieNetwork Windows build
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/windows-build.yaml'
 
 permissions:
   contents: read
