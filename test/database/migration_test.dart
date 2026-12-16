@@ -382,15 +382,12 @@ void main() {
         expect(system.primaryColor, isNull);
         expect(system.primaryColors, defaultPrimaryColors);
 
-        final custom = await upgrade(0xFF123456, colors: const [
-          0xFFF04D13,
+        final custom = await upgrade(
           0xFF123456,
-        ]);
+          colors: const [0xFFF04D13, 0xFF123456],
+        );
         expect(custom.primaryColor, 0xFF123456);
-        expect(custom.primaryColors, [
-          defaultPrimaryColor,
-          0xFF123456,
-        ]);
+        expect(custom.primaryColors, [defaultPrimaryColor, 0xFF123456]);
       });
 
       test('moves a stored classic status card to the bloom style, and '
@@ -531,6 +528,25 @@ void main() {
           '+.lan',
           '+.lan',
         ]);
+      });
+
+      test('turns resource auto update on at 24 hours', () async {
+        final configMap = _createConfigMap()
+          ..['patchClashConfig'] = {
+            'geo-auto-update': false,
+            'geo-update-interval': 168,
+          };
+        final store = _FakeMigrationStore(
+          configMap: configMap,
+          version: Migration.currentVersion,
+          upgradeVersion: 8,
+        );
+
+        final config = await Migration(store: store).run();
+
+        expect(config.patchClashConfig.geoAutoUpdate, isTrue);
+        expect(config.patchClashConfig.geoUpdateInterval, 24);
+        expect(store.upgradeVersion, Migration.upgradeVersion);
       });
 
       test('a new install only records it', () async {

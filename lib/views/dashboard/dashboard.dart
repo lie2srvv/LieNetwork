@@ -224,7 +224,8 @@ class _DesktopDashboard extends ConsumerWidget {
                   SizedBox(
                     height: heights.middle,
                     child: row([
-                      for (final slot in slots) (1, slot.gridCard(gap: gap)),
+                      for (final slot in slots)
+                        (_gridColumns ~/ slots.length, slot.gridCard(gap: gap)),
                     ]),
                   ),
                   if (tablesFit)

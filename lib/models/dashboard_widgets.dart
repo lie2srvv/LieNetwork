@@ -2,12 +2,10 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 
 const List<DashboardWidget> defaultDashboardWidgets = [
-  DashboardWidget.currentOutbound,
-  DashboardWidget.networkSpeed,
   DashboardWidget.subscriptionStatus,
   DashboardWidget.serverStatus,
-  DashboardWidget.profiles,
-  DashboardWidget.intranetIp,
+  DashboardWidget.currentOutbound,
+  DashboardWidget.networkSpeed,
   DashboardWidget.vpnButton,
   DashboardWidget.networkTakeover,
   DashboardWidget.proxyGroups,
@@ -17,12 +15,10 @@ const List<DashboardWidget> defaultDashboardWidgets = [
 /// A phone starts without the VPN switch and the diagnostic cards, which stay
 /// addable.
 const List<DashboardWidget> androidDefaultDashboardWidgets = [
-  DashboardWidget.currentOutbound,
-  DashboardWidget.networkSpeed,
   DashboardWidget.subscriptionStatus,
   DashboardWidget.serverStatus,
-  DashboardWidget.profiles,
-  DashboardWidget.intranetIp,
+  DashboardWidget.currentOutbound,
+  DashboardWidget.networkSpeed,
   DashboardWidget.proxyGroups,
 ];
 
@@ -60,17 +56,17 @@ const _retiredDashboardWidgets = {
   'serviceStatus',
   'memoryInfo',
   'usageToday',
+  'profiles',
+  'intranetIp',
 };
 
-/// The four LieNet cards every dashboard keeps, in this order.
+/// The two LieNet cards every dashboard keeps at the top, in this order.
 const List<DashboardWidget> dashboardSlotWidgets = [
   DashboardWidget.subscriptionStatus,
   DashboardWidget.serverStatus,
-  DashboardWidget.profiles,
-  DashboardWidget.intranetIp,
 ];
 
-const dashboardSlotCount = 4;
+const dashboardSlotCount = 2;
 
 const List<DashboardWidget> defaultDashboardSlots = dashboardSlotWidgets;
 
@@ -78,9 +74,11 @@ const _removedDashboardWidgets = {
   DashboardWidget.serviceStatus,
   DashboardWidget.memoryInfo,
   DashboardWidget.usageToday,
+  DashboardWidget.profiles,
+  DashboardWidget.intranetIp,
 };
 
-/// The four column grid has no hole to leave, so [dashboardSlotWidgets] fill it.
+/// The grid has no hole to leave, so [dashboardSlotWidgets] fill its top.
 List<DashboardWidget> dashboardSlotsFromJson(List<dynamic>? dashboardSlots) {
   return [...dashboardSlotWidgets];
 }
@@ -88,40 +86,27 @@ List<DashboardWidget> dashboardSlotsFromJson(List<dynamic>? dashboardSlots) {
 List<DashboardWidget> _withFixedDashboardWidgets(
   Iterable<DashboardWidget> widgets,
 ) {
-  final result = <DashboardWidget>[];
-  final seen = <DashboardWidget>{};
-  var inserted = false;
+  final rest = <DashboardWidget>[];
+  final seen = <DashboardWidget>{
+    ...dashboardSlotWidgets,
+    DashboardWidget.currentOutbound,
+  };
   for (final widget in widgets) {
     if (widget == DashboardWidget.outboundMode ||
-        _removedDashboardWidgets.contains(widget)) {
-      continue;
-    }
-    if (dashboardSlotWidgets.contains(widget)) {
-      if (!inserted) {
-        result.addAll(dashboardSlotWidgets);
-        seen.addAll(dashboardSlotWidgets);
-        inserted = true;
-      }
+        _removedDashboardWidgets.contains(widget) ||
+        dashboardSlotWidgets.contains(widget) ||
+        widget == DashboardWidget.currentOutbound) {
       continue;
     }
     if (seen.add(widget)) {
-      result.add(widget);
+      rest.add(widget);
     }
   }
-  if (!inserted) {
-    var at = 0;
-    while (at < result.length &&
-        (result[at] == DashboardWidget.currentOutbound ||
-            result[at] == DashboardWidget.networkSpeed)) {
-      at++;
-    }
-    result.insertAll(at, dashboardSlotWidgets);
-  }
-  return result;
+  return [...dashboardSlotWidgets, DashboardWidget.currentOutbound, ...rest];
 }
 
-/// Keeps the four LieNet cards present and in order whatever list is saved or
-/// updated.
+/// Keeps the two LieNet cards at the top, followed by status, speed and the
+/// remaining cards in order whatever list is saved or updated.
 List<DashboardWidget> normalizeDashboardWidgets(
   List<DashboardWidget> widgets,
 ) => _withFixedDashboardWidgets(widgets);
@@ -185,4 +170,3 @@ List<DashboardWidget> dashboardWidgetsFromJson(
   }
   return withCurrentOutbound(kept);
 }
-

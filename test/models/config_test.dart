@@ -220,82 +220,83 @@ void main() {
         'dashboardWidgets': ['networkSpeed', 'outboundModeV2', 'outboundMode'],
       });
       expect(restored.dashboardWidgets, [
+        ...dashboardSlotWidgets,
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
-        ...dashboardSlotWidgets,
       ]);
 
       final alone = AppSettingProps.fromJson({
         'dashboardWidgets': ['outboundModeV2', 'trafficUsage'],
       });
       expect(alone.dashboardWidgets, [
+        ...dashboardSlotWidgets,
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
-        ...dashboardSlotWidgets,
       ]);
     });
 
-    test('service status, memory and traffic usage cards are gone', () {
-      const removed = [
-        DashboardWidget.serviceStatus,
-        DashboardWidget.memoryInfo,
-        DashboardWidget.usageToday,
-      ];
-      for (final defaults in [
-        defaultDashboardWidgets,
-        androidDefaultDashboardWidgets,
-      ]) {
-        for (final card in removed) {
-          expect(defaults, isNot(contains(card)));
-        }
-        final fixed = [
-          for (final card in defaults)
-            if (dashboardSlotWidgets.contains(card)) card,
+    test(
+      'service status, memory, traffic usage, profiles and intranet cards are gone',
+      () {
+        const removed = [
+          DashboardWidget.serviceStatus,
+          DashboardWidget.memoryInfo,
+          DashboardWidget.usageToday,
+          DashboardWidget.profiles,
+          DashboardWidget.intranetIp,
         ];
-        expect(fixed, dashboardSlotWidgets);
-      }
-      final restored = AppSettingProps.fromJson({
-        'dashboardWidgets': [
+        for (final defaults in [
+          defaultDashboardWidgets,
+          androidDefaultDashboardWidgets,
+        ]) {
+          for (final card in removed) {
+            expect(defaults, isNot(contains(card)));
+          }
+          final fixed = [
+            for (final card in defaults)
+              if (dashboardSlotWidgets.contains(card)) card,
+          ];
+          expect(fixed, dashboardSlotWidgets);
+        }
+        final restored = AppSettingProps.fromJson({
+          'dashboardWidgets': [
+            'currentOutbound',
+            'usageToday',
+            'memoryInfo',
+            'serviceStatus',
+            'profiles',
+          ],
+        });
+        expect(restored.dashboardWidgets, [
+          ...dashboardSlotWidgets,
+          DashboardWidget.currentOutbound,
+        ]);
+        expect(restored.toJson()['dashboardWidgets'], [
+          'subscriptionStatus',
+          'serverStatus',
           'currentOutbound',
-          'usageToday',
-          'memoryInfo',
-          'serviceStatus',
-          'profiles',
-        ],
-      });
-      expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
-        ...dashboardSlotWidgets,
-      ]);
-      expect(restored.toJson()['dashboardWidgets'], [
-        'currentOutbound',
-        'subscriptionStatus',
-        'serverStatus',
-        'profiles',
-        'intranetIp',
-      ]);
-    });
+        ]);
+      },
+    );
 
     test('the traffic usage card folds into the network speed one', () {
       final restored = AppSettingProps.fromJson({
         'dashboardWidgets': ['currentOutbound', 'trafficUsage', 'profiles'],
       });
       expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
-        DashboardWidget.networkSpeed,
         DashboardWidget.subscriptionStatus,
         DashboardWidget.serverStatus,
-        DashboardWidget.profiles,
-        DashboardWidget.intranetIp,
+        DashboardWidget.currentOutbound,
+        DashboardWidget.networkSpeed,
       ]);
 
       final both = AppSettingProps.fromJson({
         'dashboardWidgets': ['currentOutbound', 'networkSpeed', 'trafficUsage'],
       });
       expect(both.dashboardWidgets, [
+        ...dashboardSlotWidgets,
         DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
-        ...dashboardSlotWidgets,
       ]);
     });
 
@@ -315,7 +316,7 @@ void main() {
     });
 
     test(
-      'the cells of the wide grid are always the four fixed LieNet cards',
+      'the cells of the wide grid are always the two fixed LieNet cards',
       () {
         expect(
           AppSettingProps.fromJson({}).dashboardSlots,
@@ -329,8 +330,6 @@ void main() {
           expect(restored.dashboardSlots, [
             DashboardWidget.subscriptionStatus,
             DashboardWidget.serverStatus,
-            DashboardWidget.profiles,
-            DashboardWidget.intranetIp,
           ]);
           expect(
             roundTrip(restored.toJson, AppSettingProps.fromJson).dashboardSlots,
@@ -352,11 +351,9 @@ void main() {
         ],
       });
       expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
         DashboardWidget.subscriptionStatus,
         DashboardWidget.serverStatus,
-        DashboardWidget.profiles,
-        DashboardWidget.intranetIp,
+        DashboardWidget.currentOutbound,
         DashboardWidget.networkSpeed,
       ]);
       final fixed = [
@@ -437,7 +434,7 @@ void main() {
       expect(salvaged.hideIp, isTrue);
     });
 
-    test('an old dashboard keeps the current outbound and the four fixed '
+    test('an old dashboard keeps the current outbound and the two fixed '
         'cards', () {
       for (final saved in [
         <String>[],
@@ -446,13 +443,13 @@ void main() {
       ]) {
         final restored = AppSettingProps.fromJson({'dashboardWidgets': saved});
         expect(restored.dashboardWidgets, [
-          DashboardWidget.currentOutbound,
           ...dashboardSlotWidgets,
+          DashboardWidget.currentOutbound,
         ]);
       }
     });
 
-    test('the outbound IP card left its place to the intranet one', () {
+    test('the removed outbound IP, profile and intranet cards are dropped', () {
       final restored = AppSettingProps.fromJson({
         'dashboardWidgets': [
           'currentOutbound',
@@ -462,8 +459,8 @@ void main() {
         ],
       });
       expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
         ...dashboardSlotWidgets,
+        DashboardWidget.currentOutbound,
       ]);
     });
 
@@ -480,8 +477,8 @@ void main() {
         ],
       });
       expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
         ...dashboardSlotWidgets,
+        DashboardWidget.currentOutbound,
         DashboardWidget.connectionStats,
         DashboardWidget.networkTakeover,
         DashboardWidget.vpnButton,
@@ -499,7 +496,9 @@ void main() {
           if (widget != DashboardWidget.outboundMode &&
               widget != DashboardWidget.serviceStatus &&
               widget != DashboardWidget.memoryInfo &&
-              widget != DashboardWidget.usageToday)
+              widget != DashboardWidget.usageToday &&
+              widget != DashboardWidget.profiles &&
+              widget != DashboardWidget.intranetIp)
             widget,
       ];
       final props = AppSettingProps(dashboardWidgets: visible);
@@ -518,8 +517,8 @@ void main() {
         ],
       });
       expect(restored.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
         ...dashboardSlotWidgets,
+        DashboardWidget.currentOutbound,
       ]);
     });
 
@@ -1495,8 +1494,8 @@ void main() {
       });
 
       expect(props.dashboardWidgets, [
-        DashboardWidget.currentOutbound,
         ...dashboardSlotWidgets,
+        DashboardWidget.currentOutbound,
         DashboardWidget.proxyGroups,
       ]);
       expect(props.hideIp, true);
@@ -1519,7 +1518,7 @@ void main() {
           'memoryInfo',
           'overrideNtpButton',
         ]),
-        [DashboardWidget.currentOutbound, ...dashboardSlotWidgets],
+        [...dashboardSlotWidgets, DashboardWidget.currentOutbound],
       );
     });
 

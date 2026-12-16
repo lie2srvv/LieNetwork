@@ -39,18 +39,7 @@ class Navigation implements NavigationPort {
             ? [NavigationItemMode.mobile, NavigationItemMode.desktop]
             : [],
       ),
-      NavigationItem(
-        glyph: AppGlyphs.profiles,
-        label: PageLabel.profiles,
-        builder: (_) => const ProfilesView(),
-      ),
       if (!capturing) requests,
-      NavigationItem(
-        glyph: AppGlyphs.resources,
-        label: PageLabel.resources,
-        builder: (_) => const ResourcesView(),
-        modes: [NavigationItemMode.more],
-      ),
       NavigationItem(
         glyph: AppGlyphs.logs,
         label: PageLabel.logs,

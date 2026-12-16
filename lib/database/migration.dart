@@ -59,7 +59,7 @@ class Migration {
 
   /// One-off setting changes for upgrades, apart from [currentVersion], which
   /// backups carry and an older app refuses when it is newer than its own.
-  static const upgradeVersion = 8;
+  static const upgradeVersion = 9;
 
   static const Map<int, Config Function(Config config)> _upgrades = {
     1: _resetThemeColors,
@@ -70,6 +70,7 @@ class Migration {
     6: _followDefaultColor,
     7: _adoptBloomStatusCard,
     8: _adoptLieNetworkGreen,
+    9: _enableResourcesAutoUpdate,
   };
 
   Future<Config> run() async {
@@ -247,9 +248,7 @@ Config _adoptLieNetworkGreen(Config config) {
   final theme = config.themeProps;
   final colors = <int>[];
   for (final color in theme.primaryColors) {
-    final mapped = color == _formerDefaultOrange
-        ? defaultPrimaryColor
-        : color;
+    final mapped = color == _formerDefaultOrange ? defaultPrimaryColor : color;
     if (!colors.contains(mapped)) {
       colors.add(mapped);
     }
@@ -266,6 +265,14 @@ Config _adoptLieNetworkGreen(Config config) {
     ),
   );
 }
+
+// LieNetwork turns Geo resource auto update on and checks every 24 hours.
+Config _enableResourcesAutoUpdate(Config config) => config.copyWith(
+  patchClashConfig: config.patchClashConfig.copyWith(
+    geoAutoUpdate: true,
+    geoUpdateInterval: 24,
+  ),
+);
 
 // Releases stored sidebar blur on while its switch stayed hidden.
 Config _turnOffSidebarBlur(Config config) =>

@@ -60,15 +60,14 @@ void main() {
       DashboardWidget.serviceStatus,
       DashboardWidget.memoryInfo,
       DashboardWidget.usageToday,
+      DashboardWidget.profiles,
+      DashboardWidget.intranetIp,
     ]) {
       expect(card.addable, isFalse);
     }
     expect(DashboardWidget.outboundMode.addable, isFalse);
-    expect(DashboardWidget.profiles.addable, isTrue);
-    expect(
-      DashboardWidget.serviceStatus.card,
-      isA<SizedBox>(),
-    );
+    expect(DashboardWidget.proxyGroups.addable, isTrue);
+    expect(DashboardWidget.serviceStatus.card, isA<SizedBox>());
   });
 
   testWidgets('the dashboard has no edit action or editing UI', (tester) async {
@@ -79,34 +78,38 @@ void main() {
     expect(find.byGlyph(AppGlyphs.edit), findsNothing);
     expect(find.text('Available to add'), findsNothing);
     expectNoRemovedCards();
+    expect(find.byType(ProfilesCard), findsNothing);
+    expect(find.byType(IntranetIpCard), findsNothing);
 
     await teardown(tester);
   });
 
-  testWidgets('the phone shows the four LieNet cards in fixed order', (
-    tester,
-  ) async {
-    await pumpDashboard(tester, size: const Size(412, 1800));
+  testWidgets(
+    'the phone shows the account, server, status and speed cards first',
+    (tester) async {
+      await pumpDashboard(tester, size: const Size(412, 1800));
 
-    final subscription = find.byType(SubscriptionStatusCard);
-    final server = find.byType(ServerStatusCard);
-    final profiles = find.byType(ProfilesCard);
-    final intranet = find.byType(IntranetIpCard);
-    for (final card in [subscription, server, profiles, intranet]) {
-      expect(card, findsOneWidget);
-    }
-    expectNoRemovedCards();
-    final tops = [
-      for (final card in [subscription, server, profiles, intranet])
-        tester.getTopLeft(card).dy,
-    ];
-    expect(tops, orderedEquals([...tops]..sort()));
-    expect(tops.toSet(), hasLength(4));
+      final cards = [
+        find.byType(SubscriptionStatusCard),
+        find.byType(ServerStatusCard),
+        find.byType(StatusCard),
+        find.byType(NetworkSpeedCard),
+      ];
+      for (final card in cards) {
+        expect(card, findsOneWidget);
+      }
+      expectNoRemovedCards();
+      expect(find.byType(ProfilesCard), findsNothing);
+      expect(find.byType(IntranetIpCard), findsNothing);
+      final tops = [for (final card in cards) tester.getTopLeft(card).dy];
+      expect(tops, orderedEquals([...tops]..sort()));
+      expect(tops.toSet(), hasLength(4));
 
-    await teardown(tester);
-  });
+      await teardown(tester);
+    },
+  );
 
-  testWidgets('the mid-width flow keeps the four cards in fixed order', (
+  testWidgets('the mid-width flow keeps the four lead cards in fixed order', (
     tester,
   ) async {
     await pumpDashboard(
@@ -115,35 +118,26 @@ void main() {
       size: const Size(800, 1800),
     );
 
-    final subscription = find.byType(SubscriptionStatusCard);
-    final server = find.byType(ServerStatusCard);
-    final profiles = find.byType(ProfilesCard);
-    final intranet = find.byType(IntranetIpCard);
-    for (final card in [subscription, server, profiles, intranet]) {
+    final cards = [
+      find.byType(SubscriptionStatusCard),
+      find.byType(ServerStatusCard),
+      find.byType(StatusCard),
+      find.byType(SpeedCard).first,
+    ];
+    for (final card in cards) {
       expect(card, findsOneWidget);
     }
     expectNoRemovedCards();
-    expect(
-      tester.getTopLeft(subscription).dy,
-      lessThan(tester.getTopLeft(server).dy),
-    );
-    expect(
-      tester.getTopLeft(server).dy,
-      lessThan(tester.getTopLeft(profiles).dy),
-    );
-    expect(
-      tester.getTopLeft(intranet).dy,
-      tester.getTopLeft(profiles).dy,
-    );
-    expect(
-      tester.getTopLeft(profiles).dx,
-      lessThan(tester.getTopLeft(intranet).dx),
-    );
+    expect(find.byType(ProfilesCard), findsNothing);
+    expect(find.byType(IntranetIpCard), findsNothing);
+    final tops = [for (final card in cards) tester.getTopLeft(card).dy];
+    expect(tops, orderedEquals([...tops]..sort()));
+    expect(tops.toSet(), hasLength(4));
 
     await teardown(tester);
   });
 
-  testWidgets('the wide grid keeps the four cards in fixed order', (
+  testWidgets('the wide grid fills the row with the two fixed cards', (
     tester,
   ) async {
     await pumpDashboard(
@@ -155,19 +149,18 @@ void main() {
     final cards = [
       find.byType(SubscriptionStatusCard),
       find.byType(ServerStatusCard),
-      find.byType(ProfilesCard),
-      find.byType(IntranetIpCard),
     ];
     for (final card in cards) {
       expect(card, findsOneWidget);
     }
     expectNoRemovedCards();
+    expect(find.byType(ProfilesCard), findsNothing);
+    expect(find.byType(IntranetIpCard), findsNothing);
     final lefts = [for (final card in cards) tester.getTopLeft(card).dx];
     expect(lefts, orderedEquals([...lefts]..sort()));
-    expect(
-      {for (final card in cards) tester.getTopLeft(card).dy},
-      hasLength(1),
-    );
+    expect({
+      for (final card in cards) tester.getTopLeft(card).dy,
+    }, hasLength(1));
 
     await teardown(tester);
   });

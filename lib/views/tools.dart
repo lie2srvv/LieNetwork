@@ -8,8 +8,6 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/about.dart';
-import 'package:fl_clash/views/access.dart';
-import 'package:fl_clash/views/backup_and_restore.dart';
 import 'package:fl_clash/views/config/general.dart';
 import 'package:fl_clash/views/donators.dart';
 import 'package:fl_clash/views/hotkey.dart';
@@ -58,7 +56,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     return generateSection(
       title: context.appLocalizations.other,
       items: [
-        const _AddRulesItem(),
         const _DonatorsItem(),
         const _LieNetSettingsItem(),
         const _CheckUpdateItem(),
@@ -75,8 +72,6 @@ class _ToolViewState extends ConsumerState<ToolsView> {
         const _LocaleItem(),
         const _ThemeItem(),
         if (system.isDesktop) const _HotkeyItem(),
-        if (system.isAndroid) const _AccessItem(),
-        const _BackupItem(),
         const _AdvancedConfigItem(),
         const _GeneralItem(),
       ],
@@ -92,11 +87,11 @@ class _ToolViewState extends ConsumerState<ToolsView> {
       Consumer(
         builder: (_, ref, _) {
           final state = ref.watch(moreToolsSelectorStateProvider);
-          if (state.navigationItems.isEmpty) {
-            return Container();
-          }
           return generateSection(
-            items: state.navigationItems.map(_buildNavigationMenuItem),
+            items: [
+              ...state.navigationItems.map(_buildNavigationMenuItem),
+              const _AddRulesItem(),
+            ],
           );
         },
       ),
@@ -167,19 +162,6 @@ class _ThemeItem extends StatelessWidget {
   }
 }
 
-class _BackupItem extends StatelessWidget {
-  const _BackupItem();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListItem.open(
-      leading: const GlyphIcon(AppGlyphs.backupRestore),
-      title: Text(context.appLocalizations.backupAndRestore),
-      widget: const BackupAndRestore(),
-    );
-  }
-}
-
 class _HotkeyItem extends StatelessWidget {
   const _HotkeyItem();
 
@@ -189,19 +171,6 @@ class _HotkeyItem extends StatelessWidget {
       leading: const GlyphIcon(AppGlyphs.keyboard),
       title: Text(context.appLocalizations.hotkeyManagement),
       widget: const HotKeyView(),
-    );
-  }
-}
-
-class _AccessItem extends StatelessWidget {
-  const _AccessItem();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListItem.open(
-      leading: const GlyphIcon(AppGlyphs.appsList),
-      title: Text(context.appLocalizations.accessControl),
-      widget: const AccessView(),
     );
   }
 }

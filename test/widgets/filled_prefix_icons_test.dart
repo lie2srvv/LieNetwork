@@ -352,13 +352,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final icon = find.byGlyph(AppGlyphs.backupRestore);
+      final icon = find.byGlyph(AppGlyphs.paintbrush);
       final row = find.ancestor(of: icon, matching: find.byType(ListRow));
       final box = tester.getRect(icon);
       const bare = 2.25 * 22 / 24;
       expect(box.size, const Size.square(22));
       expect(box.left + bare - tester.getTopLeft(row).dx, inset);
-      final titleX = tester.getTopLeft(find.text('Backup and restore')).dx;
+      final titleX = tester.getTopLeft(find.text('Theme')).dx;
       expect(titleX - (box.right - bare), 14);
       final item = find.ancestor(
         of: icon,
@@ -411,19 +411,18 @@ void main() {
         .read(appSettingProvider.notifier)
         .update((s) => s.copyWith(developerMode: true));
     await show(tester, const ToolsView());
-    expectVariedGlyphSections([4, 6, 6]);
+    expectVariedGlyphSections([4, 5, 5]);
     for (final hidden in [AppGlyphs.logs, AppGlyphs.requests]) {
       expectVariedGlyphSections(
-        [3, 5, 6],
-        hidden: {hidden, AppGlyphs.keyboard, AppGlyphs.appsList},
+        [3, 4, 5],
+        hidden: {hidden, AppGlyphs.keyboard},
       );
     }
     container
         .read(appSettingProvider.notifier)
         .update((s) => s.copyWith(developerMode: false));
     await tester.pumpAndSettle();
-    expectVariedGlyphSections([4, 6, 5]);
-    expect(glyphToneOf(AppGlyphs.appsList), GlyphTone.connection);
+    expectVariedGlyphSections([4, 5, 4]);
   });
 
   testWidgets('long settings sections vary their glyph tones', (tester) async {

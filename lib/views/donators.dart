@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -44,25 +46,40 @@ class DonatorsView extends ConsumerStatefulWidget {
 }
 
 class _DonatorsViewState extends ConsumerState<DonatorsView> {
+  static const _donorsUrl = 'https://connect.liesub.link/top-donors.json';
+  static const _donorsBaseUrl = 'https://connect.liesub.link';
+
   static const _defaultDonators = [
     DonatorItem(
       rank: 1,
-      name: '@glebpozdner',
+      name: '@glebpozdnerr',
       amount: '2360₽',
-      avatarUrl: 'https://vpn.lie2srvv.com/top1.png',
+      avatarUrl: '$_donorsBaseUrl/avatar/glebpozdnerr.jpg',
       title: 'Царь Доната',
     ),
     DonatorItem(
       rank: 2,
-      name: '@Ite_ph_ps',
-      amount: '1250₽',
-      avatarUrl: 'https://vpn.lie2srvv.com/top2.png',
+      name: '@lte_i',
+      amount: '1850₽',
+      avatarUrl: '$_donorsBaseUrl/avatar/lte_i.jpg',
     ),
     DonatorItem(
       rank: 3,
-      name: '@Lllirap',
-      amount: '907₽',
-      avatarUrl: 'https://vpn.lie2srvv.com/top3.png',
+      name: '@lllirap',
+      amount: '1307₽',
+      avatarUrl: '$_donorsBaseUrl/avatar/lllirap.jpg',
+    ),
+    DonatorItem(
+      rank: 4,
+      name: '@zyklonbbb',
+      amount: '243₽',
+      avatarUrl: '$_donorsBaseUrl/avatar/zyklonbbb.jpg',
+    ),
+    DonatorItem(
+      rank: 5,
+      name: '@sek1iii',
+      amount: '100₽',
+      avatarUrl: '$_donorsBaseUrl/avatar/sek1iii.jpg',
     ),
   ];
 
@@ -83,10 +100,10 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
       });
     }
     try {
-      final response = await request.dio.get<String>(
-        'https://vpn.lie2srvv.com/',
-      );
-      final parsed = _parseDonatorsHtml(response.data ?? '');
+      final response = await request.dio.get<dynamic>(_donorsUrl);
+      final data = response.data;
+      final decoded = data is String ? jsonDecode(data) : data;
+      final parsed = _parseDonatorsJson(decoded);
       if (parsed.isNotEmpty && mounted) {
         setState(() {
           _donators = parsed;
@@ -103,122 +120,59 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
     }
   }
 
-  List<DonatorItem> _parseDonatorsHtml(String html) {
+  String? _avatarUrlOf(Object? raw, String name) {
+    final value = raw?.toString().trim() ?? '';
+    if (value.isNotEmpty) {
+      final uri = Uri.tryParse(value);
+      if (uri != null) {
+        if (uri.hasScheme) return value;
+        return Uri.parse('$_donorsBaseUrl/').resolve(value).toString();
+      }
+    }
+    final handle = name.replaceFirst(RegExp(r'^@'), '');
+    if (handle.isEmpty) return null;
+    return '$_donorsBaseUrl/avatar/$handle.jpg';
+  }
+
+  String _amountOf(Object? raw) {
+    if (raw is num) return '${raw.toInt()}₽';
+    final text = raw?.toString().trim() ?? '';
+    if (text.isEmpty) return '';
+    final digits = text.replaceAll(RegExp(r'[^0-9]'), '');
+    if (digits.isNotEmpty) return '${int.parse(digits)}₽';
+    return text;
+  }
+
+  List<DonatorItem> _parseDonatorsJson(Object? data) {
     try {
-      final hofRegex = RegExp(
-        r'id=["\x27]hall-of-fame["\x27]|Зал\s+[Сс]лавы',
-        caseSensitive: false,
-      );
-      final hofMatch = hofRegex.firstMatch(html);
-      if (hofMatch == null) return [];
-      final startIndex = hofMatch.start;
-      final sectionEnd = html.indexOf('</section>', startIndex);
-      final hofSection = sectionEnd != -1
-          ? html.substring(startIndex, sectionEnd)
-          : html.substring(
-              startIndex,
-              (startIndex + 25000).clamp(0, html.length),
-            );
+      if (data is! Map) return [];
+      final rawDonors = data['donors'];
+      if (rawDonors is! List) return [];
       final items = <DonatorItem>[];
-
-      final throneIndex = hofSection.indexOf('throne-card');
-      if (throneIndex != -1) {
-        final throneEnd = hofSection.indexOf('grid', throneIndex);
-        final throneHtml = throneEnd != -1
-            ? hofSection.substring(throneIndex, throneEnd)
-            : hofSection.substring(throneIndex);
-        final titleMatch = RegExp(
-          r'<span[^>]*uppercase[^>]*>([^<]+)</span>',
-        ).firstMatch(throneHtml);
-        final title = titleMatch?.group(1)?.trim() ?? 'Царь Доната';
-        final nameMatch =
-            RegExp(
-              r'<span[^>]*font-bold[^>]*>([^<]+)</span>',
-            ).firstMatch(throneHtml) ??
-            RegExp(r'>\s*(@[^\s<]+)\s*<').firstMatch(throneHtml);
-        final name = nameMatch?.group(1)?.trim();
-        final amtMatch = RegExp(
-          r'>\s*(\d[\d\s]*[₽\w]+)\s*<',
-        ).firstMatch(throneHtml);
-        final amt = amtMatch?.group(1)?.trim();
-        final avMatch = RegExp(
-          r'<img[^>]*src=["\x27]([^"\x27]+)["\x27]',
-        ).firstMatch(throneHtml);
-        var avatar = avMatch?.group(1)?.trim() ?? 'top1.png';
-        if (!avatar.startsWith('http')) {
-          avatar =
-              'https://vpn.lie2srvv.com/${avatar.replaceAll(RegExp(r'^\.?\/'), '')}';
-        }
-        if (name != null && amt != null) {
-          items.add(
-            DonatorItem(
-              rank: 1,
-              title: title,
-              name: name,
-              amount: amt,
-              avatarUrl: avatar,
-            ),
-          );
-        }
-      }
-      if (items.isEmpty) {
-        items.add(_defaultDonators[0]);
-      }
-
-      final cardChunks = hofSection.split(
-        RegExp(r'<div[^>]*class=["\x27][^"\x27]*liquid-glass'),
-      );
-      if (cardChunks.length > 1) {
-        for (var i = 1; i < cardChunks.length; i++) {
-          final chunk = cardChunks[i];
-          final rankMatch = RegExp(
-            r'rank-badge[^>]*>(\d+)</span>',
-          ).firstMatch(chunk);
-          final rank = rankMatch != null
-              ? int.tryParse(rankMatch.group(1) ?? '') ?? (i + 1)
-              : (i + 1);
-          final nameMatch =
-              RegExp(
-                r'<span[^>]*font-semibold[^>]*>([^<]+)</span>',
-              ).firstMatch(chunk) ??
-              RegExp(r'>\s*(@[^\s<]+)\s*<').firstMatch(chunk);
-          final name = nameMatch?.group(1)?.trim();
-          final amtMatch =
-              RegExp(
-                r'<span[^>]*font-mono[^>]*>([^<]+)</span>',
-              ).firstMatch(chunk) ??
-              RegExp(r'>\s*(\d[\d\s]*[₽\w]+)\s*<').firstMatch(chunk);
-          final amt = amtMatch?.group(1)?.trim();
-          final avMatch = RegExp(
-            r'<img[^>]*src=["\x27]([^"\x27]+)["\x27]',
-          ).firstMatch(chunk);
-          var avatar = avMatch?.group(1)?.trim() ?? 'top$rank.png';
-          if (!avatar.startsWith('http')) {
-            avatar =
-                'https://vpn.lie2srvv.com/${avatar.replaceAll(RegExp(r'^\.?\/'), '')}';
-          }
-          if (name != null && amt != null) {
-            items.add(
-              DonatorItem(
-                rank: rank,
-                name: name,
-                amount: amt,
-                avatarUrl: avatar,
-              ),
-            );
-          }
-        }
-      }
-      if (!items.any((e) => e.rank == 2)) {
-        items.add(_defaultDonators[1]);
-      }
-      if (!items.any((e) => e.rank == 3)) {
-        items.add(_defaultDonators[2]);
+      for (var index = 0; index < rawDonors.length; index++) {
+        final raw = rawDonors[index];
+        if (raw is! Map) continue;
+        final name = raw['name']?.toString().trim() ?? '';
+        final amount = _amountOf(raw['amount']);
+        if (name.isEmpty || amount.isEmpty) continue;
+        final rankValue = raw['rank'];
+        final rank = rankValue is num
+            ? rankValue.toInt()
+            : int.tryParse(rankValue?.toString() ?? '') ?? (index + 1);
+        final avatarUrl = _avatarUrlOf(raw['avatar'], name) ?? '';
+        items.add(
+          DonatorItem(
+            rank: rank,
+            name: name,
+            amount: amount,
+            avatarUrl: avatarUrl,
+          ),
+        );
       }
       items.sort((a, b) => a.rank.compareTo(b.rank));
       return items;
     } catch (error) {
-      commonPrint.log('Error parsing donators html: $error');
+      commonPrint.log('Error parsing donators json: $error');
       return [];
     }
   }

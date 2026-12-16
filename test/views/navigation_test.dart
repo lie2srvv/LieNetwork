@@ -39,11 +39,10 @@ void main() {
   ];
 
   test('the desktop sidebar lists requests before proxies while HTTP is '
-      'captured, and after profiles otherwise', () {
+      'captured, and after proxies otherwise', () {
     expect(labelsFor(NavigationItemMode.desktop), [
       PageLabel.dashboard,
       PageLabel.proxies,
-      PageLabel.profiles,
       PageLabel.requests,
       PageLabel.logs,
       PageLabel.usage,
@@ -53,11 +52,22 @@ void main() {
       PageLabel.dashboard,
       PageLabel.requests,
       PageLabel.proxies,
-      PageLabel.profiles,
       PageLabel.logs,
       PageLabel.usage,
       PageLabel.tools,
     ]);
+    for (final mode in NavigationItemMode.values) {
+      expect(
+        labelsFor(mode),
+        isNot(contains(PageLabel.profiles)),
+        reason: '$mode',
+      );
+      expect(
+        labelsFor(mode),
+        isNot(contains(PageLabel.resources)),
+        reason: '$mode',
+      );
+    }
   });
 
   test('logs sit in the desktop sidebar and the mobile tools list', () {
@@ -90,7 +100,6 @@ void main() {
     expect(labelsFor(NavigationItemMode.mobile), [
       PageLabel.dashboard,
       PageLabel.proxies,
-      PageLabel.profiles,
       PageLabel.tools,
     ]);
     expect(
@@ -102,7 +111,6 @@ void main() {
       PageLabel.dashboard,
       PageLabel.requests,
       PageLabel.proxies,
-      PageLabel.profiles,
       PageLabel.tools,
     ]);
     expect(

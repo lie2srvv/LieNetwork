@@ -72,11 +72,12 @@ extension DashboardWidgetView on DashboardWidget {
   /// It holds the start button, which has nowhere else to go.
   bool get removable => this != DashboardWidget.currentOutbound;
 
-  /// Outbound mode is forced to Rule, and the service, memory and traffic
-  /// cards were removed from the dashboard.
+  /// Outbound mode is forced to Rule, and the removed cards stay hidden.
   bool get addable =>
       this != DashboardWidget.outboundMode &&
       this != DashboardWidget.serviceStatus &&
       this != DashboardWidget.memoryInfo &&
-      this != DashboardWidget.usageToday;
+      this != DashboardWidget.usageToday &&
+      this != DashboardWidget.profiles &&
+      this != DashboardWidget.intranetIp;
 }
