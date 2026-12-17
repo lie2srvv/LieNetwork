@@ -83,7 +83,10 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
     if (cachedJson != null && cachedJson.isNotEmpty) {
       try {
         final List list = json.decode(cachedJson);
-        final cachedItems = list.map((e) => DonatorItem.fromJson(e)).toList();
+        final cachedItems = list
+            .map((e) => DonatorItem.fromJson(e))
+            .where((e) => e.rank >= 1 && e.rank <= 3)
+            .toList();
         if (cachedItems.isNotEmpty && mounted) {
           setState(() {
             _donators = cachedItems;
@@ -237,7 +240,7 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
       }
 
       items.sort((a, b) => a.rank.compareTo(b.rank));
-      return items;
+      return items.where((e) => e.rank >= 1 && e.rank <= 3).toList();
     } catch (e) {
       commonPrint.log('Error parsing donators html: $e');
       return [];
@@ -446,7 +449,9 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
       (e) => e.rank == 1,
       orElse: () => _defaultDonators[0],
     );
-    final otherDonators = _donators.where((e) => e.rank > 1).toList()
+    final otherDonators = _donators
+        .where((e) => e.rank > 1 && e.rank <= 3)
+        .toList()
       ..sort((a, b) => a.rank.compareTo(b.rank));
 
     return CommonScaffold(
