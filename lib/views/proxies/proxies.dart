@@ -100,16 +100,6 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
           onSelected: (iconStyle) =>
               _updateStyle((state) => state.copyWith(iconStyle: iconStyle)),
         ),
-      PopupMenuItem(
-        glyph: AppGlyphs.eyeOff,
-        label: appLocalizations.hideTimeoutProxies,
-        checked: style.hideTimeoutProxies,
-        section: const PopupMenuSection(),
-        onPressed: () => _updateStyle(
-          (state) =>
-              state.copyWith(hideTimeoutProxies: !state.hideTimeoutProxies),
-        ),
-      ),
     ];
   }
 

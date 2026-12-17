@@ -549,6 +549,21 @@ void main() {
         expect(store.upgradeVersion, Migration.upgradeVersion);
       });
 
+      test('forces timed-out proxies hidden', () async {
+        final configMap = _createConfigMap()
+          ..['proxiesStyleProps'] = {'hideTimeoutProxies': false};
+        final store = _FakeMigrationStore(
+          configMap: configMap,
+          version: Migration.currentVersion,
+          upgradeVersion: 9,
+        );
+
+        final config = await Migration(store: store).run();
+
+        expect(config.proxiesStyleProps.hideTimeoutProxies, isTrue);
+        expect(store.upgradeVersion, Migration.upgradeVersion);
+      });
+
       test('a new install only records it', () async {
         final store = _FakeMigrationStore(
           configMap: null,

@@ -59,7 +59,7 @@ class Migration {
 
   /// One-off setting changes for upgrades, apart from [currentVersion], which
   /// backups carry and an older app refuses when it is newer than its own.
-  static const upgradeVersion = 9;
+  static const upgradeVersion = 10;
 
   static const Map<int, Config Function(Config config)> _upgrades = {
     1: _resetThemeColors,
@@ -71,6 +71,7 @@ class Migration {
     7: _adoptBloomStatusCard,
     8: _adoptLieNetworkGreen,
     9: _enableResourcesAutoUpdate,
+    10: _forceHideTimeoutProxies,
   };
 
   Future<Config> run() async {
@@ -271,6 +272,13 @@ Config _enableResourcesAutoUpdate(Config config) => config.copyWith(
   patchClashConfig: config.patchClashConfig.copyWith(
     geoAutoUpdate: true,
     geoUpdateInterval: 24,
+  ),
+);
+
+// LieNetwork hides timed-out proxies and keeps the switch out of the interface.
+Config _forceHideTimeoutProxies(Config config) => config.copyWith(
+  proxiesStyleProps: config.proxiesStyleProps.copyWith(
+    hideTimeoutProxies: true,
   ),
 );
 

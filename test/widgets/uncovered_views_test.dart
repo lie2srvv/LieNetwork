@@ -195,7 +195,13 @@ void main() {
     await tester.pump();
     final l10n = currentAppLocalizations;
 
+    expect(
+      container.read(proxiesStyleSettingProvider).hideTimeoutProxies,
+      isTrue,
+    );
+
     await openProxiesMenu(tester);
+    expect(inMenu(find.text(l10n.hideTimeoutProxies)), findsNothing);
     await tester.tap(inMenu(find.text(l10n.sort)));
     await tester.pumpAndSettle();
     await tester.tap(inMenu(find.text(l10n.delay)));
@@ -205,23 +211,6 @@ void main() {
       container.read(proxiesStyleSettingProvider).sortType,
       ProxiesSortType.delay,
     );
-
-    await openProxiesMenu(tester);
-    expect(
-      inMenu(
-        find.descendant(
-          of: find.ancestor(
-            of: find.text(l10n.hideTimeoutProxies),
-            matching: find.byType(Row),
-          ),
-          matching: find.byGlyph(AppGlyphs.check),
-        ),
-      ),
-      findsNothing,
-    );
-    await tester.tap(inMenu(find.text(l10n.hideTimeoutProxies)));
-    await tester.pumpAndSettle();
-
     expect(
       container.read(proxiesStyleSettingProvider).hideTimeoutProxies,
       isTrue,

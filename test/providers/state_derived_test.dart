@@ -159,14 +159,6 @@ void main() {
         .setDelay(const Delay(url: testUrl, name: 'slow', value: -1));
 
     expect(
-      container.read(visibleGroupsStateProvider).value.single.all,
-      hasLength(2),
-    );
-
-    container
-        .read(proxiesStyleSettingProvider.notifier)
-        .update((state) => state.copyWith(hideTimeoutProxies: true));
-    expect(
       container
           .read(visibleGroupsStateProvider)
           .value

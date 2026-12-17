@@ -1184,6 +1184,7 @@ void main() {
       expect(props.type, ProxiesType.list);
       expect(props.sortType, ProxiesSortType.none);
       expect(props.layout, ProxiesLayout.standard);
+      expect(props.hideTimeoutProxies, isTrue);
     });
 
     test('round-trip with custom values', () {
