@@ -69,18 +69,6 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
       amount: '1307₽',
       avatarUrl: '$_donorsBaseUrl/avatar/lllirap.jpg',
     ),
-    DonatorItem(
-      rank: 4,
-      name: '@zyklonbbb',
-      amount: '243₽',
-      avatarUrl: '$_donorsBaseUrl/avatar/zyklonbbb.jpg',
-    ),
-    DonatorItem(
-      rank: 5,
-      name: '@sek1iii',
-      amount: '100₽',
-      avatarUrl: '$_donorsBaseUrl/avatar/sek1iii.jpg',
-    ),
   ];
 
   List<DonatorItem> _donators = _defaultDonators;
@@ -170,7 +158,7 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
         );
       }
       items.sort((a, b) => a.rank.compareTo(b.rank));
-      return items;
+      return items.where((e) => e.rank >= 1 && e.rank <= 3).toList();
     } catch (error) {
       commonPrint.log('Error parsing donators json: $error');
       return [];
@@ -372,8 +360,9 @@ class _DonatorsViewState extends ConsumerState<DonatorsView> {
       (e) => e.rank == 1,
       orElse: () => _defaultDonators[0],
     );
-    final otherDonators = _donators.where((e) => e.rank > 1).toList()
-      ..sort((a, b) => a.rank.compareTo(b.rank));
+    final otherDonators =
+        _donators.where((e) => e.rank > 1 && e.rank <= 3).toList()
+          ..sort((a, b) => a.rank.compareTo(b.rank));
     return Scaffold(
       title: appLocalizations.donators,
       iconActions: [
