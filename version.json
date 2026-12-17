@@ -1,25 +1,25 @@
 {
-  "version": "4.0.2",
-  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.apk",
-  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.exe",
-  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.AppImage",
-  "releaseNotes": "LieNetwork 4.0.2:\n• Фикс UI/UX",
+  "version": "1.4.2",
+  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.apk",
+  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.exe",
+  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.AppImage",
+  "releaseNotes": "LieNetwork 1.4.2:\n• Фикс UI/UX",
   "android": {
-    "version": "4.0.2",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.apk",
-    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.apk",
-    "releaseNotes": "LieNetwork 4.0.2 для Android:\n• Фикс UI/UX"
+    "version": "1.4.2",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.apk",
+    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.apk",
+    "releaseNotes": "LieNetwork 1.4.2 для Android:\n• Фикс UI/UX"
   },
   "windows": {
-    "version": "4.0.2",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.exe",
-    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.exe",
-    "releaseNotes": "LieNetwork 4.0.2 для Windows:\n• Фикс UI/UX"
+    "version": "1.4.2",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.exe",
+    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.exe",
+    "releaseNotes": "LieNetwork 1.4.2 для Windows:\n• Фикс UI/UX"
   },
   "linux": {
-    "version": "4.0.2",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.AppImage",
-    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v4.0.2/LieNetwork.AppImage",
-    "releaseNotes": "LieNetwork 4.0.2 для Linux:\n• Фикс UI/UX"
+    "version": "1.4.2",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.AppImage",
+    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.2/LieNetwork.AppImage",
+    "releaseNotes": "LieNetwork 1.4.2 для Linux:\n• Фикс UI/UX"
   }
 }
