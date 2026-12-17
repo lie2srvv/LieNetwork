@@ -427,7 +427,14 @@ class StreakManager {
   void _setupMidnightTimer() {
     _midnightCheckTimer?.cancel();
     final now = nowMsk;
-    final nextMidnight = DateTime(now.year, now.month, now.day + 1, 0, 0, 5);
+    final nextMidnight = DateTime.utc(
+      now.year,
+      now.month,
+      now.day + 1,
+      0,
+      0,
+      5,
+    );
     final diff = nextMidnight.difference(now);
 
     _midnightCheckTimer = Timer(diff, () async {
