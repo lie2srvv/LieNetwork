@@ -72,6 +72,11 @@ final class _DesktopRun extends _RunDispatch {
     Future<void> deliver() => _setup._listenerScheduler.run(() async {
       if (!wanted()) return;
       final listen = run.running && !suspended;
+      if (!run.running && _setup._stopFreshLinuxCoreLocally) {
+        run.phase = _DispatchPhase.stopped;
+        _setup._confirm(null, show: wanted());
+        return;
+      }
       await _setup.setListening(listen);
       if (listen) {
         run.phase = _DispatchPhase.sent;

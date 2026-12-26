@@ -7527,6 +7527,47 @@ rules:
         },
       );
 
+      test(
+        'a stop requested by the lock before desktop core.init stays stopped',
+        () async {
+          final gate = Completer<void>();
+          final setupAction = _ScriptedGrantSetupAction([]);
+          final coreAction = _StubLifecycleCoreAction()..initGate = gate;
+          final scoped = scopedWith(setupAction, coreAction: coreAction);
+          when(() => backend.bindsSessions).thenReturn(true);
+          final fixture = await profile.file;
+          await fixture.create(recursive: true);
+          await fixture.writeAsString('proxies: []');
+          addTearDown(() => fixture.delete());
+          when(() => _applied(api)).thenAnswer((_) async => const []);
+          when(() => api.providers()).thenAnswer((_) async => const []);
+          when(() => api.resetTraffic()).thenAnswer((_) async {});
+          scoped
+              .read(appSettingProvider.notifier)
+              .update((state) => state.copyWith(autoRun: true));
+          coreAction.onRestart = () => session = _session(1);
+          final started = scoped.read(coreActionProvider.notifier).startCore();
+          await pumpEventQueue();
+          try {
+            expect(coreAction.isInitializing, isTrue);
+            expect(scoped.read(coreStatusProvider), CoreStatus.connecting);
+            // SubscriptionLockView's initial post-frame stop.
+            expect(await setupAction.setRunning(false), isTrue);
+            expect(setupAction.coreRunningCalls, isEmpty);
+            expect(scoped.read(isStartProvider), isFalse);
+          } finally {
+            gate.complete();
+            await started;
+          }
+          await setupAction.initStatus();
+          expect(setupAction.coreRunningCalls, isEmpty);
+          expect(scoped.read(isStartProvider), isFalse);
+          // Once the Core is initialized, a real stop must still reach it.
+          expect(await setupAction.setRunning(false), isTrue);
+          expect(setupAction.coreRunningCalls, [false]);
+        },
+      );
+
       for (final answer in [AuthorizeCode.success, AuthorizeCode.error]) {
         test(
           'a stale installed Helper gets one migration decision: ${answer.name}',

@@ -83,6 +83,18 @@ class SetupAction extends _$SetupAction
   @protected
   Future<int?> restoreService(bool autoRun) => Future.value(autoRun ? 0 : null);
 
+  // A fresh Linux desktop process is not running a listener before its
+  // initialization succeeds. A stop request at that time is still recorded
+  // by _beginRun, but sending engine.stop to the created Core is invalid.
+  // Never elide a stop of a previous confirmed run or during a replacement.
+  bool get _stopFreshLinuxCoreLocally =>
+      system.isLinux &&
+      _core.bindsSessions &&
+      !_configurationSessionReady &&
+      !ref.read(initProvider) &&
+      _restart == null &&
+      _confirmedStart == null;
+
   @protected
   Future<void> setListening(bool on) =>
       on ? _core.api.startEngine() : _core.api.stopEngine();
@@ -143,6 +155,14 @@ class SetupAction extends _$SetupAction
 
   Future<void> _restoreStatus() async {
     final previous = _latestRunRequest;
+    // The subscription lock can request a stop on the very first frame.
+    // Auto-run is only a restoration default, not a newer user intent.
+    if (system.isLinux &&
+        _core.bindsSessions &&
+        previous != null &&
+        !previous.running) {
+      return;
+    }
     final (revision, snapshot) = _dispatch.restore(
       ref.read(appSettingProvider).autoRun,
     );
