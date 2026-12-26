@@ -4788,6 +4788,26 @@ class AppLocalizationsBe extends AppLocalizations {
   String get updateDownloadFailed => 'The update could not be downloaded.';
 
   @override
+  String get updateBackgroundHint =>
+      'Можна закрыць гэта акно. Спампоўванне працягнецца ў фонавым рэжыме.';
+
+  @override
+  String get updateInstallPermission =>
+      'У наладах дазвольце LieNetwork усталёўваць невядомыя праграмы. Потым вярніцеся і зноў націсніце «Усталяваць абнаўленне».';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android заблакіраваў усталяванне. Праверце абмежаванні прылады або адкрыйце старонку выпуску.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'Гэты APK не падыходзіць для абнаўлення. Праверце версію і архітэктуру прылады на старонцы выпуску.';
+
+  @override
+  String get updateStorageFull =>
+      'Не хапае месца для абнаўлення. Вызваліце месца і паспрабуйце зноў.';
+
+  @override
   String get updateFileMissing =>
       'The update file is not in the release. Download it from the release page.';
 

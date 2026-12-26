@@ -4789,6 +4789,26 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateDownloadFailed => 'Не удалось загрузить обновление.';
 
   @override
+  String get updateBackgroundHint =>
+      'Можно закрыть это окно. Загрузка продолжится в фоне.';
+
+  @override
+  String get updateInstallPermission =>
+      'В настройках разрешите LieNetwork устанавливать приложения из неизвестных источников. Затем вернитесь и снова нажмите «Установить обновление».';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android заблокировал установку. Проверьте ограничения устройства или откройте страницу релиза.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'Этот APK не подходит для обновления. Проверьте версию и архитектуру устройства на странице релиза.';
+
+  @override
+  String get updateStorageFull =>
+      'Не хватает места для обновления. Освободите место и повторите попытку.';
+
+  @override
   String get updateFileMissing =>
       'В релизе нет файла обновления. Скачайте его вручную со страницы релиза.';
 

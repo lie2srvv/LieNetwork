@@ -4663,6 +4663,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateDownloadFailed => '업데이트를 다운로드할 수 없습니다.';
 
   @override
+  String get updateBackgroundHint => '이 창을 닫아도 백그라운드에서 다운로드가 계속됩니다.';
+
+  @override
+  String get updateInstallPermission =>
+      '설정에서 LieNetwork에 알 수 없는 앱을 설치하도록 허용한 다음 돌아와서 업데이트 설치를 다시 누르세요.';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android에서 설치를 차단했습니다. 기기의 설치 제한을 확인하거나 릴리스 페이지를 여세요.';
+
+  @override
+  String get updateIncompatibleApk =>
+      '이 APK로는 설치된 앱을 업데이트할 수 없습니다. 릴리스 페이지에서 버전과 기기의 아키텍처를 확인하세요.';
+
+  @override
+  String get updateStorageFull => '업데이트에 필요한 공간이 부족합니다. 공간을 확보한 후 다시 시도하세요.';
+
+  @override
   String get updateFileMissing => '릴리스에 업데이트 파일이 없습니다. 릴리스 페이지에서 직접 다운로드하세요.';
 
   @override

@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/manager/android_staged_update.dart';
 import 'package:fl_clash/manager/in_app_update_dialog.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -173,7 +174,9 @@ class AppUpdateManager {
     return false;
   }
 
-  static Future<AppUpdateInfo?> fetchUpdate() async {
+  static Future<AppUpdateInfo?> fetchUpdate({
+    bool reportUnavailable = false,
+  }) async {
     final dio = Dio(
       BaseOptions(
         connectTimeout: const Duration(seconds: 6),
@@ -283,6 +286,9 @@ class AppUpdateManager {
       }
     } catch (_) {}
 
+    if (reportUnavailable) {
+      throw const FormatException('Update sources unavailable');
+    }
     return null;
   }
 
@@ -290,6 +296,14 @@ class AppUpdateManager {
   static DateTime? _lastAutoCheckAt;
   static String? _lastNotifiedVersion;
   static bool _dialogOpen = false;
+  static AndroidStagedUpdate? _android;
+  static AppLifecycleListener? _androidLifecycle;
+  static Timer? _androidPoll;
+  static bool _androidForeground = false;
+  static bool _inspectingAndroid = false;
+  static bool _androidRecheck = false;
+  static AndroidReadyPrompt _readyPrompt = AndroidReadyPrompt();
+  static AppUpdateInfo? _knownAndroidUpdate;
 
   static Future<String?> _getSkippedVersion() async {
     try {
@@ -307,8 +321,114 @@ class AppUpdateManager {
     } catch (_) {}
   }
 
+  static void _attachAndroid() {
+    final androidApp = app;
+    if (androidApp == null || _android != null) return;
+    final update = AndroidStagedUpdate(androidApp.methodChannel);
+    _android = update;
+    update.addListener(_scheduleAndroidPoll);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _androidForeground =
+        lifecycle == null || lifecycle == AppLifecycleState.resumed;
+    _androidLifecycle = AppLifecycleListener(
+      onStateChange: (state) {
+        _androidForeground = state == AppLifecycleState.resumed;
+        _scheduleAndroidPoll();
+        if (_androidForeground) unawaited(_inspectAndroid());
+      },
+    );
+    androidApp.onUpdaterChanged = () => unawaited(_inspectAndroid());
+    unawaited(_inspectAndroid());
+  }
+
+  static void dispose() {
+    _periodicUpdateTimer?.cancel();
+    _periodicUpdateTimer = null;
+    _androidPoll?.cancel();
+    _androidPoll = null;
+    _androidLifecycle?.dispose();
+    _androidLifecycle = null;
+    if (_android != null) app?.onUpdaterChanged = null;
+    _android?.dispose();
+    _android = null;
+    _androidForeground = false;
+    _readyPrompt = AndroidReadyPrompt();
+    _knownAndroidUpdate = null;
+    _lastNotifiedVersion = null;
+    _lastAutoCheckAt = null;
+  }
+
+  static void _scheduleAndroidPoll() {
+    if (!_androidForeground ||
+        _android?.value.phase != AndroidUpdatePhase.downloading) {
+      _androidPoll?.cancel();
+      _androidPoll = null;
+      return;
+    }
+    _androidPoll ??= Timer.periodic(
+      const Duration(seconds: 1),
+      (_) => unawaited(_inspectAndroid()),
+    );
+  }
+
+  static AppUpdateInfo _androidInfo(String version) {
+    final known = _knownAndroidUpdate;
+    return known != null && known.version == version
+        ? known
+        : AppUpdateInfo(
+            version: version,
+            downloadUrl: AppUpdateInfo.defaultDownloadUrl,
+          );
+  }
+
+  static Future<void> _inspectAndroid() async {
+    final updater = _android;
+    if (!_androidForeground || updater == null) return;
+    if (_inspectingAndroid) {
+      _androidRecheck = true;
+      return;
+    }
+    _inspectingAndroid = true;
+    try {
+      await updater.refresh();
+      final state = updater.value;
+      final version = state.version;
+      if (_android != updater ||
+          !_androidForeground ||
+          state.phase != AndroidUpdatePhase.ready ||
+          version == null ||
+          !isNewerVersion(version, globalState.packageInfo.version)) {
+        return;
+      }
+      final tapped = await updater.consumeNotificationTap();
+      final skipped = await _getSkippedVersion();
+      final context = globalState.navigatorKey.currentContext;
+      if (_android != updater ||
+          !_androidForeground ||
+          _dialogOpen ||
+          context == null ||
+          !context.mounted) {
+        return;
+      }
+      if (_readyPrompt.take(
+        version: version,
+        notificationTap: tapped,
+        skippedVersion: skipped,
+      )) {
+        showUpdateDialog(context, _androidInfo(version));
+      }
+    } finally {
+      _inspectingAndroid = false;
+      if (_androidRecheck) {
+        _androidRecheck = false;
+        unawaited(_inspectAndroid());
+      }
+    }
+  }
+
   /// Automatically triggered on application startup and every minute
   static Future<void> autoCheckUpdate(WidgetRef ref) async {
+    _attachAndroid();
     final autoCheck = ref.read(appSettingProvider).autoCheckUpdate;
     if (!autoCheck) {
       _periodicUpdateTimer?.cancel();
@@ -318,13 +438,19 @@ class AppUpdateManager {
 
     // Wait 3 seconds after startup to not compete with network initialization
     await Future<void>.delayed(const Duration(seconds: 3));
-    if (!ref.read(appSettingProvider).autoCheckUpdate) return;
+    if (!ref.context.mounted || !ref.read(appSettingProvider).autoCheckUpdate) {
+      return;
+    }
     _lastAutoCheckAt = DateTime.now();
-    await _checkAndNotifyUpdate();
+    await _checkAndNotifyUpdate(ref);
+    if (!ref.context.mounted) return;
 
     // Start periodic check; settings and throttle are checked on each tick
     _periodicUpdateTimer?.cancel();
     _periodicUpdateTimer = Timer.periodic(_periodicCheckInterval, (_) async {
+      if (!ref.context.mounted || (_android != null && !_androidForeground)) {
+        return;
+      }
       final autoCheckEnabled = ref.read(appSettingProvider).autoCheckUpdate;
       if (!autoCheckEnabled) return;
       final now = DateTime.now();
@@ -333,19 +459,57 @@ class AppUpdateManager {
         return;
       }
       _lastAutoCheckAt = now;
-      await _checkAndNotifyUpdate();
+      await _checkAndNotifyUpdate(ref);
     });
   }
 
-  static Future<void> _checkAndNotifyUpdate() async {
+  static Future<void> _checkAndNotifyUpdate(WidgetRef ref) async {
+    final android = _android;
+    if (android != null) {
+      if (!_androidForeground) return;
+      await _inspectAndroid();
+      if (android.value.busy || _dialogOpen) return;
+    }
     final update = await fetchUpdate();
-    if (update == null) return;
-    if (_lastNotifiedVersion == update.version) return;
+    if (update == null || (android != null && _android != android)) return;
+    final stagedVersion = android?.value.version;
+    if (stagedVersion != null &&
+        android?.value.phase == AndroidUpdatePhase.ready &&
+        !isNewerVersion(update.version, stagedVersion)) {
+      return;
+    }
+    if (android != null && (_dialogOpen || android.value.busy)) return;
+    final alreadyNotified = _lastNotifiedVersion == update.version;
+    final retryMetadata =
+        android?.value.canRetryMetadata(update.version) ?? false;
+    if (alreadyNotified && !retryMetadata) return;
     final skipped = await _getSkippedVersion();
-    if (skipped == update.version) return;
+    if (skipped == update.version ||
+        !ref.context.mounted ||
+        !ref.read(appSettingProvider).autoCheckUpdate ||
+        (android != null && !_androidForeground)) {
+      return;
+    }
     _lastNotifiedVersion = update.version;
     final loc = currentAppLocalizations;
 
+    if (android != null) {
+      _knownAndroidUpdate = update;
+      await android.start(
+        version: update.version,
+        notificationTitle: loc.updateReady,
+        notificationAction: loc.updateNow,
+        retry: retryMetadata,
+      );
+      if (_android != android || !_androidForeground) return;
+      if (android.value.phase == AndroidUpdatePhase.ready) {
+        unawaited(_inspectAndroid());
+        return;
+      }
+      if (android.value.phase == AndroidUpdatePhase.downloading) return;
+    }
+
+    if (alreadyNotified) return;
     dialogs.showBanner(
       loc.newVersionAvailable(update.version),
       level: BannerLevel.info,
@@ -356,30 +520,43 @@ class AppUpdateManager {
         }
       },
     );
-
-    if (system.isAndroid) {
-      try {
-        await app?.methodChannel.invokeMethod<bool>('showNotification', {
-          'title': appName,
-          'message': loc.newVersionAvailable(update.version),
-          'id': 1003,
-        });
-      } catch (_) {}
-    }
   }
 
   /// Manually triggered from Tools -> Other -> Check Updates
   static Future<void> manualCheckUpdate(BuildContext context) async {
+    _attachAndroid();
+    final android = _android;
+    String? retryVersion;
+    if (android != null) {
+      await android.refresh();
+      if (!context.mounted) return;
+      final state = android.value;
+      final version = state.version;
+      if (version != null &&
+          isNewerVersion(version, globalState.packageInfo.version)) {
+        if (state.busy || state.phase == AndroidUpdatePhase.ready) {
+          if (state.phase == AndroidUpdatePhase.ready) {
+            _readyPrompt.markShown(version);
+          }
+          showUpdateDialog(context, _androidInfo(version));
+          return;
+        }
+        retryVersion = version;
+      }
+    }
     final loc = context.appLocalizations;
     dialogs.showBanner(loc.statusChecking, level: BannerLevel.info);
 
     try {
-      final update = await fetchUpdate();
+      final update = await fetchUpdate(reportUnavailable: android != null);
       if (!context.mounted) return;
       final currentLoc = context.appLocalizations;
 
       if (update != null) {
+        if (android != null) _knownAndroidUpdate = update;
         showUpdateDialog(context, update);
+      } else if (retryVersion != null) {
+        showUpdateDialog(context, _androidInfo(retryVersion));
       } else {
         dialogs.showBanner(
           currentLoc.latestVersionInstalled,
@@ -387,12 +564,15 @@ class AppUpdateManager {
         );
       }
     } catch (_) {
-      if (context.mounted) {
-        dialogs.showBanner(
-          context.appLocalizations.updateCheckError,
-          level: BannerLevel.error,
-        );
+      if (!context.mounted) return;
+      if (retryVersion != null) {
+        showUpdateDialog(context, _androidInfo(retryVersion));
+        return;
       }
+      dialogs.showBanner(
+        context.appLocalizations.updateCheckError,
+        level: BannerLevel.error,
+      );
     }
   }
 
@@ -405,6 +585,7 @@ class AppUpdateManager {
           .showCommonDialog<void>(
             child: InAppUpdateDialog(
               updateInfo: update,
+              androidUpdate: _android,
               onExitForUpdate: () =>
                   container.read(systemActionProvider.notifier).handleExit(),
               onLater: () {

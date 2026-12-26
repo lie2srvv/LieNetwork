@@ -4842,6 +4842,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible de télécharger la mise à jour.';
 
   @override
+  String get updateBackgroundHint =>
+      'Vous pouvez fermer cette fenêtre. Le téléchargement continue en arrière-plan.';
+
+  @override
+  String get updateInstallPermission =>
+      'Autorisez LieNetwork à installer des applications inconnues dans les paramètres. Revenez ensuite et appuyez de nouveau sur Installer la mise à jour.';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android a bloqué l’installation. Vérifiez les restrictions de votre appareil ou ouvrez la page de publication.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'Cet APK ne peut pas mettre à jour l’application installée. Vérifiez la version et l’architecture sur la page de publication.';
+
+  @override
+  String get updateStorageFull =>
+      'L’espace disponible est insuffisant. Libérez de l’espace et réessayez.';
+
+  @override
   String get updateFileMissing =>
       'La publication ne contient pas le fichier de mise à jour. Téléchargez-le depuis la page de publication.';
 

@@ -71,8 +71,7 @@ import 'l10n_zh.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -80,8 +79,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -92,11 +90,10 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -110,7 +107,7 @@ abstract class AppLocalizations {
     Locale('ru'),
     Locale('tt'),
     Locale('uk'),
-    Locale('zh'),
+    Locale('zh')
   ];
 
   /// No description provided for @rule.
@@ -8501,6 +8498,36 @@ abstract class AppLocalizations {
   /// **'The update could not be downloaded.'**
   String get updateDownloadFailed;
 
+  /// No description provided for @updateBackgroundHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can close this window. The download will continue in the background.'**
+  String get updateBackgroundHint;
+
+  /// No description provided for @updateInstallPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow LieNetwork to install unknown apps in Settings, then return and tap Install update again.'**
+  String get updateInstallPermission;
+
+  /// No description provided for @updateInstallBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Android blocked this installation. Check your device’s installation restrictions or open the release page.'**
+  String get updateInstallBlocked;
+
+  /// No description provided for @updateIncompatibleApk.
+  ///
+  /// In en, this message translates to:
+  /// **'This APK cannot update the installed build. Check the version and device architecture on the release page.'**
+  String get updateIncompatibleApk;
+
+  /// No description provided for @updateStorageFull.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough space for the update. Free some space and try again.'**
+  String get updateStorageFull;
+
   /// No description provided for @updateFileMissing.
   ///
   /// In en, this message translates to:
@@ -11220,8 +11247,7 @@ abstract class AppLocalizations {
   String get clear;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -11230,55 +11256,34 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) => <String>[
-    'be',
-    'en',
-    'es',
-    'fr',
-    'ja',
-    'kk',
-    'ko',
-    'ru',
-    'tt',
-    'uk',
-    'zh',
-  ].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['be', 'en', 'es', 'fr', 'ja', 'kk', 'ko', 'ru', 'tt', 'uk', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'be':
-      return AppLocalizationsBe();
-    case 'en':
-      return AppLocalizationsEn();
-    case 'es':
-      return AppLocalizationsEs();
-    case 'fr':
-      return AppLocalizationsFr();
-    case 'ja':
-      return AppLocalizationsJa();
-    case 'kk':
-      return AppLocalizationsKk();
-    case 'ko':
-      return AppLocalizationsKo();
-    case 'ru':
-      return AppLocalizationsRu();
-    case 'tt':
-      return AppLocalizationsTt();
-    case 'uk':
-      return AppLocalizationsUk();
-    case 'zh':
-      return AppLocalizationsZh();
+    case 'be': return AppLocalizationsBe();
+    case 'en': return AppLocalizationsEn();
+    case 'es': return AppLocalizationsEs();
+    case 'fr': return AppLocalizationsFr();
+    case 'ja': return AppLocalizationsJa();
+    case 'kk': return AppLocalizationsKk();
+    case 'ko': return AppLocalizationsKo();
+    case 'ru': return AppLocalizationsRu();
+    case 'tt': return AppLocalizationsTt();
+    case 'uk': return AppLocalizationsUk();
+    case 'zh': return AppLocalizationsZh();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.',
+    'that was used.'
   );
 }

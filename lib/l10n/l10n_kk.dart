@@ -4788,6 +4788,26 @@ class AppLocalizationsKk extends AppLocalizations {
   String get updateDownloadFailed => 'The update could not be downloaded.';
 
   @override
+  String get updateBackgroundHint =>
+      'Бұл терезені жабуға болады. Жүктеу фондық режимде жалғасады.';
+
+  @override
+  String get updateInstallPermission =>
+      'Баптауларда LieNetwork қолданбасына белгісіз қолданбаларды орнатуға рұқсат беріңіз. Содан кейін оралып, жаңартуды орнату түймесін қайта басыңыз.';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android орнатуды бұғаттады. Құрылғының шектеулерін тексеріңіз немесе шығарылым бетін ашыңыз.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'Бұл APK орнатылған қолданбаны жаңарта алмайды. Шығарылым бетінен нұсқа мен құрылғы архитектурасын тексеріңіз.';
+
+  @override
+  String get updateStorageFull =>
+      'Жаңартуға орын жеткіліксіз. Орын босатып, қайталап көріңіз.';
+
+  @override
   String get updateFileMissing =>
       'The update file is not in the release. Download it from the release page.';
 

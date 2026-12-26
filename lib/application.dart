@@ -228,6 +228,7 @@ class ApplicationState extends ConsumerState<Application> {
   void dispose() {
     linkManager.destroy();
     _autoUpdateProfilesTaskTimer?.cancel();
+    AppUpdateManager.dispose();
     super.dispose();
   }
 }

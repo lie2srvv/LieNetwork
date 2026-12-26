@@ -5,7 +5,8 @@ import 'package:dio/dio.dart';
 import 'package:fl_clash/manager/app_update_manager.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/desktop/privilege.dart' show windows;
-import 'package:fl_clash/plugins/app.dart';
+import 'package:fl_clash/manager/android_staged_update.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/ui/ui.dart';
 import 'package:flutter/widgets.dart';
@@ -15,12 +16,14 @@ enum UpdateStatus { idle, downloading, readyToRestart, installing, error }
 
 class InAppUpdateDialog extends StatefulWidget {
   final AppUpdateInfo updateInfo;
+  final AndroidStagedUpdate? androidUpdate;
   final Future<void> Function()? onExitForUpdate;
   final VoidCallback? onLater;
 
   const InAppUpdateDialog({
     super.key,
     required this.updateInfo,
+    this.androidUpdate,
     this.onExitForUpdate,
     this.onLater,
   });
@@ -29,8 +32,7 @@ class InAppUpdateDialog extends StatefulWidget {
   State<InAppUpdateDialog> createState() => _InAppUpdateDialogState();
 }
 
-class _InAppUpdateDialogState extends State<InAppUpdateDialog>
-    with WidgetsBindingObserver {
+class _InAppUpdateDialogState extends State<InAppUpdateDialog> {
   UpdateStatus _status = UpdateStatus.idle;
   double _progress = 0.0;
   String _downloadedSizeStr = '';
@@ -38,31 +40,111 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
   String? _errorMessage;
   String? _downloadedFilePath;
   CancelToken? _cancelToken;
+  String? _androidInstallResult;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
+    widget.androidUpdate?.addListener(_androidStateChanged);
   }
 
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
+    widget.androidUpdate?.removeListener(_androidStateChanged);
     _cancelToken?.cancel();
     super.dispose();
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed && Platform.isAndroid) {
-      final path = _downloadedFilePath;
-      if (path != null &&
-          File(path).existsSync() &&
-          (_status == UpdateStatus.readyToRestart ||
-              _status == UpdateStatus.error)) {
-        unawaited(_installAndroidApk(path));
-      }
+  AndroidUpdateState get _androidState {
+    final current = widget.androidUpdate?.value;
+    return current != null && current.version == widget.updateInfo.version
+        ? current
+        : AndroidUpdateState.idle;
+  }
+
+  void _androidStateChanged() {
+    if (mounted) setState(() {});
+  }
+
+  UpdateStatus get _visibleStatus {
+    if (widget.androidUpdate == null || _status == UpdateStatus.installing) {
+      return _status;
     }
+    return switch (_androidState.phase) {
+      AndroidUpdatePhase.idle => UpdateStatus.idle,
+      AndroidUpdatePhase.preparing ||
+      AndroidUpdatePhase.downloading => UpdateStatus.downloading,
+      AndroidUpdatePhase.ready => UpdateStatus.readyToRestart,
+      AndroidUpdatePhase.error => UpdateStatus.error,
+    };
+  }
+
+  String? _androidError(BuildContext context) {
+    final loc = context.appLocalizations;
+    return switch (_androidInstallResult ?? _androidState.error) {
+      'permission' => loc.updateInstallPermission,
+      'blocked' => loc.updateInstallBlocked,
+      'abi' || 'version' || 'incompatible' => loc.updateIncompatibleApk,
+      'checksum' ||
+      'signer' ||
+      'package' ||
+      'invalid' ||
+      'conflict' => loc.updateNotVerified,
+      'storage' => loc.updateStorageFull,
+      'missing' || 'notReady' => loc.updateFileMissing,
+      'download' || 'metadataUnavailable' => loc.updateDownloadFailed,
+      'failed' => loc.updateInstallFailed,
+      _ => null,
+    };
+  }
+
+  void _startAndroidDownload() {
+    final loc = context.appLocalizations;
+    setState(() => _androidInstallResult = null);
+    unawaited(
+      widget.androidUpdate!.start(
+        version: widget.updateInfo.version,
+        notificationTitle: loc.updateReady,
+        notificationAction: loc.updateNow,
+        retry: _visibleStatus == UpdateStatus.error,
+      ),
+    );
+  }
+
+  Future<void> _installStagedAndroidUpdate() async {
+    final android = widget.androidUpdate!;
+    setState(() {
+      _status = UpdateStatus.installing;
+      _androidInstallResult = null;
+    });
+    final result = await android.install(widget.updateInfo.version);
+    if (result == 'notReady') await android.refresh();
+    if (!mounted) return;
+    setState(() {
+      _status = UpdateStatus.idle;
+      _androidInstallResult = switch (result) {
+        'submitted' || 'cancelled' => null,
+        _ => result,
+      };
+    });
+  }
+
+  void _openAndroidRelease() {
+    unawaited(
+      launchUrl(
+        Uri(
+          scheme: 'https',
+          host: 'github.com',
+          pathSegments: [
+            'lie2srvv',
+            'LieNetwork',
+            'releases',
+            'tag',
+            'v${widget.updateInfo.version}',
+          ],
+        ),
+      ),
+    );
   }
 
   String _cleanNotes(String raw) {
@@ -104,9 +186,7 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
       final downloadDirPath = await appPath.updateDirPath;
       await Directory(downloadDirPath).create(recursive: true);
 
-      final extension = Platform.isAndroid
-          ? 'apk'
-          : Platform.isWindows
+      final extension = Platform.isWindows
           ? 'exe'
           : Platform.isLinux
           ? 'AppImage'
@@ -149,10 +229,6 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
         _status = UpdateStatus.readyToRestart;
         _progress = 1.0;
       });
-
-      if (Platform.isAndroid) {
-        await _installAndroidApk(savePath);
-      }
     } catch (e) {
       if (e is DioException && CancelToken.isCancel(e)) {
         if (mounted && identical(_cancelToken, cancelToken)) {
@@ -189,34 +265,6 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
       _downloadedSizeStr = '';
       _totalSizeStr = '';
     });
-  }
-
-  Future<void> _installAndroidApk(String filePath) async {
-    if (!mounted) return;
-    setState(() {
-      _status = UpdateStatus.installing;
-      _errorMessage = null;
-    });
-    try {
-      final status = await app?.installPackage(filePath);
-      if (!mounted) return;
-      if (status != null && packageInstallFailed(status)) {
-        setState(() {
-          _status = UpdateStatus.readyToRestart;
-          _errorMessage = context.appLocalizations.updateInstallFailed;
-        });
-      } else {
-        setState(() {
-          _status = UpdateStatus.readyToRestart;
-        });
-      }
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _status = UpdateStatus.readyToRestart;
-        _errorMessage = context.appLocalizations.updateInstallFailed;
-      });
-    }
   }
 
   Future<void> _applyDesktopUpdateAndRestart() async {
@@ -305,33 +353,38 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
   }
 
   void _handleLater() {
-    widget.onLater?.call();
+    if (widget.androidUpdate == null ||
+        _visibleStatus != UpdateStatus.downloading) {
+      widget.onLater?.call();
+    }
     Navigator.of(context).pop();
   }
 
   void _handleMainAction() {
-    switch (_status) {
+    final status = _visibleStatus;
+    if (widget.androidUpdate != null) {
+      switch (status) {
+        case UpdateStatus.idle:
+        case UpdateStatus.error:
+          _startAndroidDownload();
+        case UpdateStatus.readyToRestart:
+          unawaited(_installStagedAndroidUpdate());
+        case UpdateStatus.downloading:
+        case UpdateStatus.installing:
+          break;
+      }
+      return;
+    }
+    switch (status) {
       case UpdateStatus.idle:
         unawaited(_startDownload());
       case UpdateStatus.readyToRestart:
+      case UpdateStatus.error:
         final path = _downloadedFilePath;
         if (path == null || !File(path).existsSync()) {
           unawaited(_startDownload());
-        } else if (Platform.isAndroid) {
-          unawaited(_installAndroidApk(path));
         } else {
           unawaited(_applyDesktopUpdateAndRestart());
-        }
-      case UpdateStatus.error:
-        final path = _downloadedFilePath;
-        if (path != null && File(path).existsSync()) {
-          if (Platform.isAndroid) {
-            unawaited(_installAndroidApk(path));
-          } else {
-            unawaited(_applyDesktopUpdateAndRestart());
-          }
-        } else {
-          unawaited(_startDownload());
         }
       case UpdateStatus.downloading:
       case UpdateStatus.installing:
@@ -410,14 +463,28 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
   Widget _buildProgress(BuildContext context) {
     final colorScheme = context.colorScheme;
     final loc = context.appLocalizations;
-    final sizeText = _totalSizeStr.isNotEmpty
-        ? '$_downloadedSizeStr / $_totalSizeStr'
-        : _downloadedSizeStr;
+    final android = widget.androidUpdate == null ? null : _androidState;
+    final received = android == null
+        ? _downloadedSizeStr
+        : android.received > 0
+        ? _formatBytes(android.received)
+        : '';
+    final total = android == null
+        ? _totalSizeStr
+        : android.total > 0
+        ? _formatBytes(android.total)
+        : '';
+    final progress = android == null
+        ? _progress
+        : android.total > 0
+        ? (android.received / android.total).clamp(0.0, 1.0)
+        : 0.0;
+    final sizeText = total.isNotEmpty ? '$received / $total' : received;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         LinearProgressIndicator(
-          value: _progress > 0 ? _progress : null,
+          value: progress > 0 ? progress : null,
           minHeight: 6,
           backgroundColor: colorScheme.primary.opacity15,
         ),
@@ -425,8 +492,8 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
         Row(
           children: [
             Text(
-              _progress > 0
-                  ? '${(_progress * 100).toStringAsFixed(0)}%'
+              progress > 0
+                  ? '${(progress * 100).toStringAsFixed(0)}%'
                   : loc.downloadingUpdate,
               style: AppTextStyle.footnote
                   .of(context, emphasized: true)
@@ -442,6 +509,13 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
               ),
           ],
         ),
+        if (android != null) ...[
+          const SizedBox(height: 8),
+          Text(
+            loc.updateBackgroundHint,
+            style: AppTextStyle.footnote.of(context),
+          ),
+        ],
       ],
     );
   }
@@ -449,7 +523,10 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
   Widget _buildReady(BuildContext context) {
     final colorScheme = context.colorScheme;
     final loc = context.appLocalizations;
-    final hasError = _errorMessage != null;
+    final error = widget.androidUpdate == null
+        ? _errorMessage
+        : _androidError(context);
+    final hasError = error != null;
     final foreground = hasError
         ? colorScheme.onErrorContainer
         : colorScheme.onSuccessContainer;
@@ -471,8 +548,8 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                _errorMessage ??
-                    (Platform.isAndroid
+                error ??
+                    (widget.androidUpdate != null
                         ? loc.updateReadyTip
                         : '${loc.updateReady}\n${loc.updateRestartTip}'),
                 style: AppTextStyle.footnote
@@ -496,7 +573,9 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              Platform.isAndroid ? loc.installUpdate : loc.updateRestartTip,
+              widget.androidUpdate != null
+                  ? loc.installUpdate
+                  : loc.updateRestartTip,
               style: AppTextStyle.footnote
                   .of(context, emphasized: true)
                   .copyWith(color: context.colorScheme.onSurface),
@@ -528,7 +607,10 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                _errorMessage ?? loc.updateFailed,
+                (widget.androidUpdate == null
+                        ? _errorMessage
+                        : _androidError(context)) ??
+                    loc.updateFailed,
                 style: AppTextStyle.footnote
                     .of(context)
                     .copyWith(color: colorScheme.onErrorContainer, height: 1.4),
@@ -540,32 +622,60 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
+  Widget _buildActions(
+    BuildContext context,
+    UpdateStatus status,
+    bool android,
+  ) {
     final loc = context.appLocalizations;
-    final media = MediaQuery.of(context);
-    final notes = widget.updateInfo.releaseNotes;
     final busy =
-        _status == UpdateStatus.downloading ||
-        _status == UpdateStatus.installing;
+        status == UpdateStatus.downloading || status == UpdateStatus.installing;
 
-    final primaryLabel = switch (_status) {
-      UpdateStatus.idle => loc.updateNow,
+    final primaryLabel = switch (status) {
+      UpdateStatus.idle => android ? loc.download : loc.updateNow,
       UpdateStatus.downloading => loc.downloadingUpdate,
       UpdateStatus.readyToRestart => loc.installUpdate,
       UpdateStatus.installing => loc.installUpdate,
       UpdateStatus.error => loc.retry,
     };
-    final secondaryLabel = _status == UpdateStatus.downloading
-        ? loc.cancel
-        : loc.updateLater;
-    final onSecondary = _status == UpdateStatus.downloading
+    final canCancelDownload = !android && status == UpdateStatus.downloading;
+    final secondaryLabel = canCancelDownload ? loc.cancel : loc.updateLater;
+    final onSecondary = canCancelDownload
         ? _cancelDownload
-        : _status == UpdateStatus.installing
+        : status == UpdateStatus.installing
         ? null
         : _handleLater;
 
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextButton(
+              onPressed: onSecondary,
+              child: Text(secondaryLabel),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: FilledButton(
+              onPressed: busy ? null : _handleMainAction,
+              child: Text(primaryLabel),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final loc = context.appLocalizations;
+    final viewInsets = MediaQuery.viewInsetsOf(context);
+    final notes = widget.updateInfo.releaseNotes;
+    final status = _visibleStatus;
+    final android = widget.androidUpdate != null;
     final body = Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -573,33 +683,43 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
         _buildHeader(context),
         if (notes != null &&
             notes.isNotEmpty &&
-            _status == UpdateStatus.idle) ...[
+            status == UpdateStatus.idle) ...[
           const SizedBox(height: 18),
           _buildReleaseNotes(context, notes),
         ],
-        if (_status == UpdateStatus.downloading) ...[
+        if (status == UpdateStatus.downloading) ...[
           const SizedBox(height: 20),
           _buildProgress(context),
         ],
-        if (_status == UpdateStatus.readyToRestart) ...[
+        if (status == UpdateStatus.readyToRestart) ...[
           const SizedBox(height: 20),
           _buildReady(context),
         ],
-        if (_status == UpdateStatus.installing) ...[
+        if (status == UpdateStatus.installing) ...[
           const SizedBox(height: 20),
           _buildInstalling(context),
         ],
-        if (_status == UpdateStatus.error) ...[
+        if (status == UpdateStatus.error ||
+            (android &&
+                status == UpdateStatus.idle &&
+                _androidInstallResult != null)) ...[
           const SizedBox(height: 20),
           _buildError(context),
         ],
+        if (android &&
+            (status == UpdateStatus.error ||
+                (status == UpdateStatus.readyToRestart &&
+                    _androidInstallResult != null)))
+          TextButton(
+            onPressed: _openAndroidRelease,
+            child: Text(loc.goDownload),
+          ),
       ],
     );
 
     return AnimatedPadding(
       padding:
-          media.viewInsets +
-          const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+          viewInsets + const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
       duration: Duration.zero,
       child: MediaQuery.removeViewInsets(
         context: context,
@@ -624,26 +744,7 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog>
                       child: body,
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: TextButton(
-                            onPressed: onSecondary,
-                            child: Text(secondaryLabel),
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: FilledButton(
-                            onPressed: busy ? null : _handleMainAction,
-                            child: Text(primaryLabel),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                  _buildActions(context, status, android),
                 ],
               ),
             ),

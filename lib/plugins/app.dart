@@ -31,6 +31,7 @@ class App extends AppIconSource {
   late MethodChannel methodChannel;
   Function()? onExit;
   Function()? onPackagesChanged;
+  VoidCallback? onUpdaterChanged;
   final floatingKeyboard = ValueNotifier(false);
   late final _networkChanges = StreamController<NetworkState>.broadcast(
     onListen: () => methodChannel.invokeMethod<bool>('watchNetwork', true),
@@ -49,6 +50,8 @@ class App extends AppIconSource {
           }
         case 'packagesChanged':
           onPackagesChanged?.call();
+        case 'updaterChanged':
+          onUpdaterChanged?.call();
         case 'floatingImeChanged':
           floatingKeyboard.value = call.arguments as bool;
         case 'networkChanged':

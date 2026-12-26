@@ -4788,6 +4788,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateDownloadFailed => 'The update could not be downloaded.';
 
   @override
+  String get updateBackgroundHint =>
+      'You can close this window. The download will continue in the background.';
+
+  @override
+  String get updateInstallPermission =>
+      'Allow LieNetwork to install unknown apps in Settings, then return and tap Install update again.';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android blocked this installation. Check your device’s installation restrictions or open the release page.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'This APK cannot update the installed build. Check the version and device architecture on the release page.';
+
+  @override
+  String get updateStorageFull =>
+      'There is not enough space for the update. Free some space and try again.';
+
+  @override
   String get updateFileMissing =>
       'The update file is not in the release. Download it from the release page.';
 

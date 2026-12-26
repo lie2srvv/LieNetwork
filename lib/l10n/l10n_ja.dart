@@ -4580,6 +4580,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateDownloadFailed => '更新をダウンロードできませんでした。';
 
   @override
+  String get updateBackgroundHint => 'このウィンドウを閉じても、バックグラウンドでダウンロードが続きます。';
+
+  @override
+  String get updateInstallPermission =>
+      '設定で LieNetwork に不明なアプリのインストールを許可し、戻ってもう一度アップデートのインストールをタップしてください。';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android がインストールをブロックしました。端末の制限を確認するか、リリースページを開いてください。';
+
+  @override
+  String get updateIncompatibleApk =>
+      'この APK ではインストール済みのアプリを更新できません。リリースページでバージョンと端末のアーキテクチャを確認してください。';
+
+  @override
+  String get updateStorageFull => 'アップデートに必要な空き容量が不足しています。容量を空けてからやり直してください。';
+
+  @override
   String get updateFileMissing => 'リリースに更新ファイルがありません。リリースページから手動でダウンロードしてください。';
 
   @override

@@ -4788,6 +4788,26 @@ class AppLocalizationsTt extends AppLocalizations {
   String get updateDownloadFailed => 'The update could not be downloaded.';
 
   @override
+  String get updateBackgroundHint =>
+      'Бу тәрәзәне ябарга мөмкин. Йөкләү фонда дәвам итәчәк.';
+
+  @override
+  String get updateInstallPermission =>
+      'Көйләүләрдә LieNetwork өчен билгесез кушымталарны урнаштыруны рөхсәт итегез. Аннары кире кайтып, яңартуны урнаштыру төймәсенә кабат басыгыз.';
+
+  @override
+  String get updateInstallBlocked =>
+      'Android урнаштыруны тыйды. Җайланма чикләүләрен тикшерегез яки чыгарылыш битен ачыгыз.';
+
+  @override
+  String get updateIncompatibleApk =>
+      'Бу APK урнаштырылган кушымтаны яңарта алмый. Чыгарылыш битендә версияне һәм җайланма архитектурасын тикшерегез.';
+
+  @override
+  String get updateStorageFull =>
+      'Яңарту өчен урын җитми. Урын бушатыгыз һәм кабатлап карагыз.';
+
+  @override
   String get updateFileMissing =>
       'The update file is not in the release. Download it from the release page.';
 
