@@ -2415,7 +2415,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN 未启用。Linux 无法从此 AppImage 挂载点安装辅助服务。请先使用上一个可正常工作的版本，等待系统软件包发布。';
+      'TUN 未启用：Linux 无法从此 AppImage 安装辅助服务。在 Arch 或 CachyOS 上，请安装官方发布的 .pkg.tar.zst 软件包。在其他系统上，请暂时使用上一个可正常工作的版本。';
 
   @override
   String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';

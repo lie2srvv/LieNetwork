@@ -834,7 +834,7 @@
   "inputProxyGroupName": "Enter the proxy group name",
   "helperCorruptTip": "Helper service unavailable; TUN mode cannot be enabled. Reinstall LieNetwork to restore it.",
   "helperInsecureDirTip": "The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder's permissions and try again.",
-  "privateAppImageMountTip": "TUN is off. Linux cannot install the helper from this AppImage mount. Keep using the last working version until a system package is available.",
+  "privateAppImageMountTip": "TUN is off: Linux cannot install the helper from this AppImage. On Arch or CachyOS, use the .pkg.tar.zst from the official release. Otherwise keep using the last working version.",
   "tunAuthorizationFailed": "TUN could not be authorized, so it is not used in this run.",
   "sudoPasswordTitle": "Enter your password for sudo",
   "coreBlockedByPolicyTip": "Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow LieNetwork in that policy or turn it off, then try again.",

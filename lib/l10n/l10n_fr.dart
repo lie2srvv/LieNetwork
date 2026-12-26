@@ -2560,7 +2560,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN est désactivé. Linux ne peut pas installer le service depuis cette AppImage. Gardez la dernière version fonctionnelle en attendant un paquet système.';
+      'TUN est désactivé : Linux ne peut pas installer le service depuis cette AppImage. Sous Arch ou CachyOS, installez le paquet .pkg.tar.zst de la version officielle. Sinon, gardez la dernière version fonctionnelle.';
 
   @override
   String get tunAuthorizationFailed =>

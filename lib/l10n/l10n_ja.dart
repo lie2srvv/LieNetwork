@@ -2430,7 +2430,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN は無効です。Linux はこの AppImage からヘルパーをインストールできません。システムパッケージが提供されるまでは、最後に動作したバージョンをお使いください。';
+      'TUN は無効です。Linux はこの AppImage からヘルパーをインストールできません。Arch と CachyOS では公式リリースの .pkg.tar.zst を使い、それ以外では最後に動作したバージョンをお使いください。';
 
   @override
   String get tunAuthorizationFailed => 'TUN を承認できなかったため、今回の実行では TUN を使用しません。';

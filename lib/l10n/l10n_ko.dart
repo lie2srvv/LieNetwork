@@ -2484,7 +2484,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN이 꺼져 있습니다. Linux에서 이 AppImage의 도우미 서비스를 설치할 수 없습니다. 배포판용 패키지가 나올 때까지 마지막으로 작동한 버전을 사용하세요.';
+      'TUN이 꺼져 있습니다. Linux에서 이 AppImage의 도우미 서비스를 설치할 수 없습니다. Arch 또는 CachyOS에서는 공식 릴리스의 .pkg.tar.zst 패키지를 설치하세요. 다른 배포판에서는 마지막으로 작동한 버전을 사용하세요.';
 
   @override
   String get tunAuthorizationFailed => 'TUN 권한을 받지 못해 이번 실행에서는 TUN을 사용하지 않습니다.';

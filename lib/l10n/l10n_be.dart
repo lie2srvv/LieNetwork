@@ -2536,7 +2536,7 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN не ўключаны. Linux не можа ўсталяваць службу з гэтага AppImage. Пакуль не выйдзе сістэмны пакет, карыстайцеся апошняй працоўнай версіяй.';
+      'TUN не ўключаны: Linux не можа ўсталяваць службу з гэтага AppImage. На Arch і CachyOS усталюйце пакет .pkg.tar.zst з афіцыйнага выпуску. На іншых сістэмах пакуль карыстайцеся апошняй працоўнай версіяй.';
 
   @override
   String get tunAuthorizationFailed =>

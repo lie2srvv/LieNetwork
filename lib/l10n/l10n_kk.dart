@@ -2536,7 +2536,7 @@ class AppLocalizationsKk extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN қосылмады. Linux осы AppImage ішінен көмекші қызметті орната алмайды. Жүйелік пакет шыққанша соңғы жұмыс істеген нұсқаны пайдаланыңыз.';
+      'TUN қосылмады: Linux осы AppImage ішінен көмекші қызметті орната алмайды. Arch немесе CachyOS жүйесінде ресми шығарылымдағы .pkg.tar.zst пакетін орнатыңыз. Басқа жүйелерде соңғы жұмыс істеген нұсқаны пайдаланыңыз.';
 
   @override
   String get tunAuthorizationFailed =>

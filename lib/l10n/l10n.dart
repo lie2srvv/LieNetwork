@@ -4682,7 +4682,7 @@ abstract class AppLocalizations {
   /// No description provided for @privateAppImageMountTip.
   ///
   /// In en, this message translates to:
-  /// **'TUN is off. Linux cannot install the helper from this AppImage mount. Keep using the last working version until a system package is available.'**
+  /// **'TUN is off: Linux cannot install the helper from this AppImage. On Arch or CachyOS, use the .pkg.tar.zst from the official release. Otherwise keep using the last working version.'**
   String get privateAppImageMountTip;
 
   /// No description provided for @tunAuthorizationFailed.

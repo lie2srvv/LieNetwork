@@ -2536,7 +2536,7 @@ class AppLocalizationsTt extends AppLocalizations {
 
   @override
   String get privateAppImageMountTip =>
-      'TUN кабызылмады. Linux бу AppImage аша ярдәмче хезмәтне урнаштыра алмый. Система пакеты чыкканчы, соңгы эшләгән версияне кулланыгыз.';
+      'TUN кабызылмады: Linux бу AppImage аша ярдәмче хезмәтне урнаштыра алмый. Arch яки CachyOS системасында рәсми чыгарылыштагы .pkg.tar.zst пакетын урнаштырыгыз. Башка системаларда соңгы эшләгән версияне кулланыгыз.';
 
   @override
   String get tunAuthorizationFailed =>
