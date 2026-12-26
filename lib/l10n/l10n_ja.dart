@@ -2429,6 +2429,10 @@ class AppLocalizationsJa extends AppLocalizations {
       'Helper のコピー先ディレクトリ（Program Files 内の FlClashHelperService）が他のアカウントから変更可能なため、Helper サービスを登録できません。このディレクトリの権限を確認してからやり直してください。';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN は無効です。Linux はこの AppImage からヘルパーをインストールできません。システムパッケージが提供されるまでは、最後に動作したバージョンをお使いください。';
+
+  @override
   String get tunAuthorizationFailed => 'TUN を承認できなかったため、今回の実行では TUN を使用しません。';
 
   @override

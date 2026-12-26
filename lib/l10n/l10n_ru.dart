@@ -2536,6 +2536,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Каталог, в который копируется Helper (FlClashHelperService в Program Files), доступен для изменения другим учётным записям, поэтому службу Helper нельзя зарегистрировать. Проверьте права доступа к этому каталогу и повторите попытку.';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN не включён. Linux не может установить службу из этого AppImage. Пока не выйдет системный пакет, пользуйтесь последней рабочей версией.';
+
+  @override
   String get tunAuthorizationFailed =>
       'Не удалось авторизовать TUN, в этом запуске он не используется.';
 

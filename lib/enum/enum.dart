@@ -431,7 +431,13 @@ enum EditorFontSize {
   const EditorFontSize(this.value);
 }
 
-enum AuthorizeCode { none, success, error, insecureInstallDir }
+enum AuthorizeCode {
+  none,
+  success,
+  error,
+  insecureInstallDir,
+  privateAppImageMount,
+}
 
 enum FunctionTag {
   scriptNotification,

@@ -19,3 +19,43 @@ String resolveLinuxWrapperPath() {
   }
   return _linuxWrapperPath;
 }
+
+bool privateFuseMountAt(String directory, String mountInfo) {
+  final escaped = directory
+      .replaceAll(r'\', r'\134')
+      .replaceAll(' ', r'\040')
+      .replaceAll('\t', r'\011')
+      .replaceAll('\n', r'\012');
+  for (final line in mountInfo.split('\n')) {
+    final parts = line.split(' - ');
+    if (parts.length != 2) continue;
+    final mount = parts.first.split(' ');
+    final fs = parts.last.split(' ');
+    if (mount.length < 6 || mount[4] != escaped || fs.length != 3) continue;
+    if (fs.first != 'fuse' && !fs.first.startsWith('fuse.')) continue;
+    final options = fs.last.split(',');
+    if (options.contains('allow_other') || options.contains('allow_root')) {
+      return false;
+    }
+    for (final option in options) {
+      if (option.startsWith('user_id=')) {
+        return (int.tryParse(option.substring(8)) ?? 0) > 0;
+      }
+    }
+  }
+  return false;
+}
+
+Future<bool> helperOnPrivateAppImageMount(String helperPath) async {
+  if (!Platform.isLinux || !Platform.environment.containsKey('APPIMAGE')) {
+    return false;
+  }
+  try {
+    final mounts = await File('/proc/self/mountinfo').readAsString();
+    return privateFuseMountAt(File(helperPath).parent.path, mounts);
+  } on IOException {
+    return false;
+  } on FormatException {
+    return false;
+  }
+}

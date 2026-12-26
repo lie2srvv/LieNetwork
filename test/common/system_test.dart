@@ -386,21 +386,30 @@ void main() {
   });
 
   group('Linux installService', () {
+    test('does not request elevation for an inaccessible helper', () async {
+      final result = await Linux().installService(
+        privateMount: (path) async => path == appPath.helperPath,
+      );
+      expect(result, HelperInstallResult.privateAppImageMount);
+      expect(processes.runs, isEmpty);
+      expect(processes.inputs, isEmpty);
+    });
+
     test('asks pkexec to install the bundled Helper', () async {
-      expect(await Linux().installService(), isTrue);
+      expect(await Linux().installService(), HelperInstallResult.launched);
       expect(processes.argumentsFor('pkexec'), [appPath.helperPath, 'install']);
     });
 
     test('reports an installation the user dismissed', () async {
       processes.stub('pkexec', '', exitCode: 126);
 
-      expect(await Linux().installService(), isFalse);
+      expect(await Linux().installService(), HelperInstallResult.failed);
     });
 
     test('installs through cached sudo credentials without pkexec', () async {
       processes.stubThrow('pkexec');
 
-      expect(await Linux().installService(), isTrue);
+      expect(await Linux().installService(), HelperInstallResult.launched);
       expect(processes.argumentsFor('sudo'), [
         '-n',
         '--',
@@ -415,7 +424,7 @@ void main() {
       processes.stub('sudo -n', '', exitCode: 1);
       password = 'secret';
 
-      expect(await Linux().installService(), isTrue);
+      expect(await Linux().installService(), HelperInstallResult.launched);
       expect(processes.runs.last.arguments, [
         '-S',
         '-p',
@@ -433,7 +442,7 @@ void main() {
       processes.stub('sudo -n true', '');
       password = 'secret';
 
-      expect(await Linux().installService(), isFalse);
+      expect(await Linux().installService(), HelperInstallResult.failed);
       expect(processes.ran('sudo -S'), isFalse);
       expect(processes.inputs, isEmpty);
     });
@@ -442,14 +451,14 @@ void main() {
       processes.stubThrow('pkexec');
       processes.stub('sudo -n', '', exitCode: 1);
 
-      expect(await Linux().installService(), isFalse);
+      expect(await Linux().installService(), HelperInstallResult.failed);
       expect(processes.ran('sudo -S'), isFalse);
     });
 
     test('does not ask sudo after the polkit dialog is dismissed', () async {
       processes.stub('pkexec', '', exitCode: 126);
 
-      expect(await Linux().installService(), isFalse);
+      expect(await Linux().installService(), HelperInstallResult.failed);
       expect(processes.ran('sudo'), isFalse);
     });
   });

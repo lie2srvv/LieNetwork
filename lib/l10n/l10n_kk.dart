@@ -2535,6 +2535,10 @@ class AppLocalizationsKk extends AppLocalizations {
       'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN қосылмады. Linux осы AppImage ішінен көмекші қызметті орната алмайды. Жүйелік пакет шыққанша соңғы жұмыс істеген нұсқаны пайдаланыңыз.';
+
+  @override
   String get tunAuthorizationFailed =>
       'TUN could not be authorized, so it is not used in this run.';
 

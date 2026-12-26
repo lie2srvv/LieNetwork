@@ -140,6 +140,9 @@ mixin _SetupTunAuthorization on _$SetupAction {
         _tun = grant;
         onGrant?.call(grant);
         return grant;
+      case AuthorizeCode.privateAppImageMount:
+        disableTunThisRun(currentAppLocalizations.privateAppImageMountTip);
+        return null;
       case AuthorizeCode.error || AuthorizeCode.insecureInstallDir:
         disableTunThisRun(
           code == AuthorizeCode.insecureInstallDir

@@ -2560,6 +2560,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'La carpeta a la que se copia el Helper (FlClashHelperService en Program Files) puede ser modificada por otras cuentas, por lo que no se puede registrar el servicio Helper. Revisa los permisos de esa carpeta e inténtalo de nuevo.';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN está desactivado. Linux no puede instalar el servicio desde esta AppImage. Usa la última versión que funcionaba hasta que haya un paquete para tu distribución.';
+
+  @override
   String get tunAuthorizationFailed =>
       'No se pudo autorizar TUN, así que no se usa en esta ejecución.';
 

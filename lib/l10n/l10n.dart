@@ -4679,6 +4679,12 @@ abstract class AppLocalizations {
   /// **'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.'**
   String get helperInsecureDirTip;
 
+  /// No description provided for @privateAppImageMountTip.
+  ///
+  /// In en, this message translates to:
+  /// **'TUN is off. Linux cannot install the helper from this AppImage mount. Keep using the last working version until a system package is available.'**
+  String get privateAppImageMountTip;
+
   /// No description provided for @tunAuthorizationFailed.
   ///
   /// In en, this message translates to:

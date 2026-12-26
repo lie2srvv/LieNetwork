@@ -2483,6 +2483,10 @@ class AppLocalizationsKo extends AppLocalizations {
       'Helper가 복사되는 폴더(Program Files의 FlClashHelperService)를 다른 계정에서 수정할 수 있어 헬퍼 서비스를 등록할 수 없습니다. 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN이 꺼져 있습니다. Linux에서 이 AppImage의 도우미 서비스를 설치할 수 없습니다. 배포판용 패키지가 나올 때까지 마지막으로 작동한 버전을 사용하세요.';
+
+  @override
   String get tunAuthorizationFailed => 'TUN 권한을 받지 못해 이번 실행에서는 TUN을 사용하지 않습니다.';
 
   @override

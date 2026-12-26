@@ -6,6 +6,7 @@ import 'package:fl_clash/common/app_localizations.dart';
 import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/common/dialog.dart';
 import 'package:fl_clash/common/linux_elevation.dart';
+import 'package:fl_clash/common/linux_paths.dart';
 import 'package:fl_clash/common/path.dart';
 import 'package:fl_clash/common/print.dart';
 import 'package:fl_clash/common/system.dart';
@@ -172,7 +173,12 @@ final corePrivilege = CorePrivilege._();
 // Coupled to `EXIT_CODE_INSECURE_INSTALL_DIR` in `services/helper/src/service/windows.rs`.
 const helperInsecureInstallDirExitCode = 78;
 
-enum HelperInstallResult { launched, failed, insecureInstallDir }
+enum HelperInstallResult {
+  launched,
+  failed,
+  insecureInstallDir,
+  privateAppImageMount,
+}
 
 final class _ShellExecuteInfoW extends Struct {
   @Uint32()
@@ -360,6 +366,12 @@ Future<AuthorizeCode> registerHelperService(
         logLevel: LogLevel.error,
       );
       return AuthorizeCode.error;
+    case HelperInstallResult.privateAppImageMount:
+      commonPrint.log(
+        'Helper cannot be installed from this private AppImage FUSE mount',
+        logLevel: LogLevel.error,
+      );
+      return AuthorizeCode.privateAppImageMount;
     case HelperInstallResult.insecureInstallDir:
       commonPrint.log(
         'helper service rejected insecure installation directory permissions',
@@ -421,11 +433,7 @@ class Linux {
         return AuthorizeCode.success;
       }
     }
-    return registerHelperService(
-      () async => await installService()
-          ? HelperInstallResult.launched
-          : HelperInstallResult.failed,
-    );
+    return registerHelperService(installService);
   }
 
   Future<bool> _isHelperStillStarting() async {
@@ -446,8 +454,16 @@ class Linux {
   /// pkexec and sudo both name the requesting user to the installer, which is
   /// where the unit takes the account it grants the Helper socket to.
   @visibleForTesting
-  Future<bool> installService() {
-    return linuxElevation.elevate([appPath.helperPath, 'install']);
+  Future<HelperInstallResult> installService({
+    Future<bool> Function(String) privateMount = helperOnPrivateAppImageMount,
+  }) async {
+    final helperPath = appPath.helperPath;
+    if (await privateMount(helperPath)) {
+      return HelperInstallResult.privateAppImageMount;
+    }
+    return await linuxElevation.elevate([helperPath, 'install'])
+        ? HelperInstallResult.launched
+        : HelperInstallResult.failed;
   }
 }
 

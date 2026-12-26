@@ -2414,6 +2414,10 @@ class AppLocalizationsZh extends AppLocalizations {
       'Helper 的副本目录（Program Files 下的 FlClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
 
   @override
+  String get privateAppImageMountTip =>
+      'TUN 未启用。Linux 无法从此 AppImage 挂载点安装辅助服务。请先使用上一个可正常工作的版本，等待系统软件包发布。';
+
+  @override
   String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';
 
   @override
