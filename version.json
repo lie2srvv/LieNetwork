@@ -1,25 +1,25 @@
 {
-  "version": "1.4.3",
-  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.apk",
-  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.exe",
-  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.AppImage",
-  "releaseNotes": "LieNetwork 1.4.3:\n• QuickJS 0.15.0 в скриптах профилей и ядра Concord\n• serde_json 1.0.157 в локальной службе Windows и Linux\n• Исправления безопасности без изменения формата профилей",
+  "version": "1.4.4",
+  "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.apk",
+  "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.exe",
+  "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.AppImage",
+  "releaseNotes": "LieNetwork 1.4.4:\n• Исправили установку обновлений поверх предыдущих версий Android-приложения\n• Фоновая загрузка и уведомление о готовности\n• Автоматический выбор APK, проверка и подтверждение установки",
   "android": {
-    "version": "1.4.3",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.apk",
-    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.apk",
-    "releaseNotes": "LieNetwork 1.4.3 для Android:\n• Обновили оба движка QuickJS до 0.15.0\n• Если установлен APK отдельной архитектуры, скачайте APK той же архитектуры из релиза; универсальный обновляется как обычно"
+    "version": "1.4.4",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.apk",
+    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.apk",
+    "releaseNotes": "LieNetwork 1.4.4 для Android:\n• Исправили установку обновлений поверх предыдущих версий Android-приложения\n• Фоновая загрузка и уведомление о готовности\n• Автоматический выбор APK, проверка и подтверждение установки"
   },
   "windows": {
-    "version": "1.4.3",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.exe",
-    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.exe",
-    "releaseNotes": "LieNetwork 1.4.3 для Windows:\n• QuickJS 0.15.0 в профилях и ядре Concord\n• serde_json 1.0.157 в локальной службе"
+    "version": "1.4.4",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.exe",
+    "windowsUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.exe",
+    "releaseNotes": "LieNetwork 1.4.4 для Windows:\n• Техническое обновление версии, сохранены исправления безопасности 1.4.3."
   },
   "linux": {
-    "version": "1.4.3",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.AppImage",
-    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.3/LieNetwork.AppImage",
-    "releaseNotes": "LieNetwork 1.4.3 для Linux:\n• QuickJS 0.15.0 в профилях и ядре Concord\n• serde_json 1.0.157 в локальной службе"
+    "version": "1.4.4",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.AppImage",
+    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.AppImage",
+    "releaseNotes": "LieNetwork 1.4.4 для Linux:\n• Техническое обновление версии, сохранены исправления безопасности 1.4.3."
   }
 }
