@@ -142,7 +142,11 @@ class LinuxElevation {
     List<String> arguments,
     List<List<int>> files,
   ) async {
-    final process = await Process.start(executable, arguments);
+    final process = await Process.start(
+      executable,
+      arguments,
+      workingDirectory: '/',
+    );
     final stdout = process.stdout.transform(systemEncoding.decoder).join();
     final stderr = process.stderr.transform(systemEncoding.decoder).join();
     try {
