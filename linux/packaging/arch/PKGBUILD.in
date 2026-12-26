@@ -1,0 +1,48 @@
+pkgname=lienetwork
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='LieNetwork desktop client'
+arch=('x86_64')
+url='https://github.com/lie2srvv/LieNetwork'
+license=('GPL-3.0-or-later')
+depends=('gtk3' 'libsecret' 'libx11' 'systemd' 'libgcc' 'libstdc++' 'polkit')
+makedepends=('jq')
+options=('!strip' '!debug' '!lto')
+source=('LieNetwork.AppImage')
+noextract=('LieNetwork.AppImage')
+sha256sums=('@SHA256@')
+
+prepare() {
+  local image="$srcdir/LieNetwork.AppImage"
+  chmod u+x "$image"
+  "$image" --appimage-extract >/dev/null
+  cd squashfs-root
+  [[ $(jq -er .version data/flutter_assets/version.json) == "$pkgver" ]] || return 1
+  local core_hash
+  core_hash=$(jq -er '.coreSha256 | select(test("^[0-9a-f]{64}$"))' manifest.json) || return 1
+  printf '%s  FlClashCore\n' "$core_hash" | sha256sum --check || return 1
+}
+
+package() {
+  cd "$srcdir/squashfs-root"
+  local app="$pkgdir/usr/lib/lienetwork"
+  install -dm755 "$app" "$pkgdir/usr/bin"
+  install -m755 LieNetwork FlClashCore FlClashHelperService "$app/"
+  install -m644 manifest.json libconcord_tsnet.so "$app/"
+  cp -R -- data lib "$app/"
+  install -Dm644 usr/lib/libjvm.so "$app/usr/lib/libjvm.so"
+  find "$app" -type d -exec chmod 755 {} +
+  find "$app/data" "$app/lib" -type f -exec chmod 644 {} +
+  cat > "$pkgdir/usr/bin/lienetwork" <<'LAUNCHER'
+#!/bin/sh
+unset APPIMAGE APPDIR
+export LD_LIBRARY_PATH="/usr/lib/lienetwork/lib:/usr/lib/lienetwork/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec /usr/lib/lienetwork/LieNetwork "$@"
+LAUNCHER
+  chmod 755 "$pkgdir/usr/bin/lienetwork"
+  install -Dm644 LieNetwork.png "$pkgdir/usr/share/pixmaps/lienetwork.png"
+  install -Dm644 LieNetwork.desktop "$pkgdir/usr/share/applications/io.github.lie2srvv.LieNetwork.desktop"
+  sed -i -e 's|^Exec=.*|Exec=/usr/bin/lienetwork %U|' -e 's/^Icon=.*/Icon=lienetwork/' \
+    -e 's/^Categories=Network$/Categories=Network;/' -e '/^Keywords=/s/;*$/;/' \
+    "$pkgdir/usr/share/applications/io.github.lie2srvv.LieNetwork.desktop"
+}
