@@ -17,9 +17,9 @@
     "releaseNotes": "LieNetwork 1.4.4 для Windows:\n• Техническое обновление версии, сохранены исправления безопасности 1.4.3."
   },
   "linux": {
-    "version": "1.4.5",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.5/LieNetwork.AppImage",
-    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.5/LieNetwork.AppImage",
-    "releaseNotes": "LieNetwork 1.4.5 для Linux:\n• Исправлен порядок запуска ядра и авторизации TUN.\n• Добавлен нативный пакет для Arch Linux и CachyOS.\n• Если AppImage не может обновить несовместимый системный helper, используйте нативный пакет на Arch/CachyOS; на других дистрибутивах пока оставьте рабочую версию."
+    "version": "1.4.6",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.6/LieNetwork.AppImage",
+    "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.6/LieNetwork.AppImage",
+    "releaseNotes": "LieNetwork 1.4.6 для Linux:\n• Исправлена инициализация ядра при запуске.\n• Исправлено обновление службы TUN из AppImage.\n• Добавлен откат при неудачном обновлении службы."
   }
 }
