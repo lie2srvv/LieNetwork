@@ -9,6 +9,17 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
+    override fun onNewIntent(intent: android.content.Intent) {
+        setIntent(intent)
+        super.onNewIntent(intent)
+        if (intent.action == com.follow.clash.plugins.StagedAppUpdate.OPEN) {
+            flutterEngine?.dartExecutor?.binaryMessenger?.let { messenger ->
+                io.flutter.plugin.common.MethodChannel(messenger,
+                    "${com.follow.clash.common.Components.PACKAGE_NAME}/app").invokeMethod("updaterChanged",null)
+            }
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         flutterEngine.plugins.add(AppPlugin())

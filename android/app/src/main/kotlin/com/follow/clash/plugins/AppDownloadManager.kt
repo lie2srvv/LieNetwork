@@ -56,8 +56,9 @@ internal class AppDownloadManager(
             val column = cursor.getColumnIndexOrThrow(DownloadManager.COLUMN_ID)
             buildList { while (cursor.moveToNext()) add(cursor.getLong(column)) }
         }.orEmpty()
-        if (ids.isNotEmpty()) {
-            downloadManager.remove(*ids.toLongArray())
+        val obsolete = ids.filterNot { it == StagedAppUpdate.activeId(application) }
+        if (obsolete.isNotEmpty()) {
+            downloadManager.remove(*obsolete.toLongArray())
         }
     }
 }

@@ -280,6 +280,22 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
                 true
             }
 
+            "updaterAbis" -> result.success(StagedAppUpdate.abis())
+            "updaterConsumeTap" -> {
+                val tapped = activity?.intent?.action == StagedAppUpdate.OPEN
+                if (tapped) activity?.intent?.action = null
+                result.success(tapped)
+            }
+            "updaterState" -> reply(result) { StagedAppUpdate.state(GlobalState.application) }
+            "updaterStart" -> reply(result) {
+                StagedAppUpdate.start(
+                    GlobalState.application, requireNotNull(call.argument<String>("version")),
+                    requireNotNull(call.argument<String>("name")), requireNotNull(call.argument<String>("sha256")),
+                    requireNotNull(call.argument<String>("title")), requireNotNull(call.argument<String>("action")),
+                    call.argument<Boolean>("retry") == true,
+                )
+            }
+            "updaterInstall" -> installStaged(call.argument<String>("version").orEmpty(), result)
             "enqueueDownload" -> reply(result) {
                 downloads.enqueue(
                     requireNotNull(call.argument<String>("url")),
@@ -305,6 +321,44 @@ class AppPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, ActivityAware 
             }
 
             else -> result.notImplemented()
+        }
+    }
+
+    private fun installStaged(version: String, result: Result) {
+        val foreground = activity
+        if (foreground == null || foreground.isFinishing || foreground.isDestroyed) {
+            result.success("notReady")
+            return
+        }
+        scope.launch(Dispatchers.IO) {
+            val file = runCatching { StagedAppUpdate.readyFile(GlobalState.application, version) }.getOrNull()
+            onMainThread {
+                if (file == null || foreground !== activity || foreground.isFinishing || foreground.isDestroyed) {
+                    result.success("notReady")
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O &&
+                        !foreground.packageManager.canRequestPackageInstalls()) {
+                    try {
+                        foreground.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                            android.net.Uri.fromParts("package",foreground.packageName,null)))
+                        result.success("permission")
+                    } catch (_: RuntimeException) {
+                        result.success("blocked")
+                    }
+                } else {
+                    installer.install(file) { status ->
+                        result.success(when (status) {
+                            android.content.pm.PackageInstaller.STATUS_SUCCESS -> "submitted"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED -> "cancelled"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_BLOCKED -> "blocked"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_CONFLICT -> "conflict"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "incompatible"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_INVALID -> "invalid"
+                            android.content.pm.PackageInstaller.STATUS_FAILURE_STORAGE -> "storage"
+                            else -> "failed"
+                        })
+                    }
+                }
+            }
         }
     }
 

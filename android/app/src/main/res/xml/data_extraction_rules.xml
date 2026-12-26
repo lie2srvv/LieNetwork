@@ -1,12 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup>
+        <exclude domain="sharedpref" path="staged_update.xml" />
         <exclude domain="file" path="usage.sqlite" />
         <exclude domain="file" path="usage.sqlite-wal" />
         <exclude domain="file" path="usage.sqlite-shm" />
         <exclude domain="file" path="usage.sqlite-journal" />
     </cloud-backup>
     <device-transfer>
+        <exclude domain="sharedpref" path="staged_update.xml" />
         <exclude domain="file" path="usage.sqlite" />
         <exclude domain="file" path="usage.sqlite-wal" />
         <exclude domain="file" path="usage.sqlite-shm" />

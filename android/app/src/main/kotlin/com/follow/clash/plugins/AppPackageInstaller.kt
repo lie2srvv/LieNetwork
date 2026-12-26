@@ -86,7 +86,12 @@ internal class AppPackageInstaller(
         val installer = application.packageManager.packageInstaller
         val params = PackageInstaller.SessionParams(
             PackageInstaller.SessionParams.MODE_FULL_INSTALL,
-        ).apply { setAppPackageName(application.packageName) }
+        ).apply {
+            setAppPackageName(application.packageName)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_REQUIRED)
+            }
+        }
         val sessionId = installer.createSession(params)
         activeInstallSessionId = sessionId
         try {
@@ -137,13 +142,24 @@ internal class AppPackageInstaller(
         }
         confirmation.flags = confirmation.flags and URI_GRANT_FLAGS.inv()
         val activity = currentActivity()
-        if (activity != null) {
-            activity.startActivity(confirmation)
-        } else {
-            application.startActivity(
-                confirmation.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            )
+        if (activity == null || activity.isFinishing || activity.isDestroyed ||
+            !activity.hasWindowFocus()) {
+            abandonPending()
+            return@onMainThread
         }
+        try {
+            activity.startActivity(confirmation)
+        } catch (_: RuntimeException) {
+            abandonPending()
+        }
+    }
+
+    private fun abandonPending() {
+        activeInstallSessionId?.let { id ->
+            runCatching { application.packageManager.packageInstaller.abandonSession(id) }
+        }
+        activeInstallSessionId = null
+        installPackageCallback.resolve(PackageInstaller.STATUS_FAILURE_ABORTED)
     }
 
     internal companion object {
