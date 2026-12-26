@@ -21,7 +21,7 @@ class StagedUpdateReceiver : BroadcastReceiver() {
         val id = intent.getLongExtra(DownloadManager.EXTRA_DOWNLOAD_ID, -1)
         if (id < 0 || id != StagedAppUpdate.activeId(context)) return
         val job = JobInfo.Builder(1044, ComponentName(context, StagedUpdateVerification::class.java))
-            .setOverrideDeadline(0).build()
+            .setPersisted(true).setOverrideDeadline(0).build()
         context.getSystemService(JobScheduler::class.java).schedule(job)
     }
 }

@@ -116,6 +116,9 @@ internal object StagedAppUpdate {
                     "received" to row["received"],"total" to row["total"])
             }
         }
+        if (p.getString("state", "") == "ready" && !p.getBoolean("posted", false)) {
+            runCatching { notifyReady(c) }
+        }
         return mapOf("state" to p.getString("state","error"),"version" to version,"error" to p.getString("error",null))
     }
 
@@ -169,7 +172,6 @@ internal object StagedAppUpdate {
             fail(c, (e as? Rejected)?.reason ?: if (e.message.orEmpty().contains("ENOSPC")) "storage" else "invalid")
             return
         }
-        runCatching { notifyReady(c) }
     }
 
     internal fun rejectArchive(installedPackage: String, trusted: Set<String>, currentCode: Long,
@@ -204,5 +206,6 @@ internal object StagedAppUpdate {
             .setContentTitle(title).setContentText("LieNetwork " + p.getString("version",""))
             .setContentIntent(tap).addAction(0, action, tap).setAutoCancel(true).build()
         notice(c).notify(NOTICE, notification)
+        p.edit().putBoolean("posted", true).commit()
     }
 }
