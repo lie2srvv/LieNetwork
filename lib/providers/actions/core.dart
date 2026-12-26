@@ -8,8 +8,16 @@ class CoreAction extends _$CoreAction {
   void build() {}
 
   Future<void> initCore() async {
-    final isInit =
-        (await _core.api.engineStatus()).state != EngineState.created;
+    final state = (await _core.api.engineStatus()).state;
+    // A failed init is also reported as "failed"; it is not proof of an
+    // initialized home. Concord accepts re-init of the same home.
+    final isInit = switch (state) {
+      EngineState.initialized ||
+      EngineState.configured ||
+      EngineState.running => true,
+      EngineState.created || EngineState.failed => false,
+      EngineState.unknown => throw StateError('Unknown Core lifecycle state'),
+    };
     await _loadCapabilities();
 
     final version = ref.read(versionProvider);
@@ -32,17 +40,18 @@ class CoreAction extends _$CoreAction {
     }
   }
 
-  Future<void> startCore() async {
+  Future<bool> startCore() async {
     ref.read(coreStatusProvider.notifier).value = CoreStatus.connecting;
     try {
       final result = await startLifecycle();
-      await _applyLifecycleResult(result);
+      return await _applyLifecycleResult(result);
     } catch (error) {
       _markStopped(error);
       dialogs.showBanner(
         ref.read(coreStopReasonProvider) ?? '',
         level: BannerLevel.error,
       );
+      return false;
     }
   }
 
@@ -64,24 +73,29 @@ class CoreAction extends _$CoreAction {
     return _core.restart();
   }
 
-  // statusFirst lets _onCrash catch a crash during initCore itself.
-  Future<bool> _applyLifecycleResult(
-    CoreLifecycleResult result, {
-    bool statusFirst = false,
-  }) async {
+  Object? _initialization;
+  bool get isInitializing => _initialization != null;
+
+  Future<bool> _applyLifecycleResult(CoreLifecycleResult result) async {
     if (result.outcome == CoreLifecycleOutcome.superseded) {
       return false;
     }
     ref
         .read(setupActionProvider.notifier)
         ._refuseUnprivilegedTun(result.session);
-    if (statusFirst) {
-      ref.read(coreStatusProvider.notifier).value = CoreStatus.connected;
+    // Keep observers off the new session until its init RPC has succeeded.
+    // Crash events remain actionable while that RPC is pending.
+    final operation = _initialization = Object();
+    try {
       await initCore();
-    } else {
-      await initCore();
-      ref.read(coreStatusProvider.notifier).value = CoreStatus.connected;
+      if (!identical(_initialization, operation) ||
+          ref.read(coreStatusProvider) != CoreStatus.connecting) {
+        return false;
+      }
+    } finally {
+      if (identical(_initialization, operation)) _initialization = null;
     }
+    ref.read(coreStatusProvider.notifier).value = CoreStatus.connected;
     if (ref.read(patchClashConfigProvider).mitm.enable) {
       unawaited(ref.read(mitmTrustStateProvider.notifier).refresh());
     }
@@ -118,6 +132,6 @@ class CoreAction extends _$CoreAction {
       await ref.read(usageActionProvider.notifier).collectLast();
     }
     ref.read(coreStatusProvider.notifier).value = CoreStatus.connecting;
-    return _applyLifecycleResult(await restartLifecycle(), statusFirst: true);
+    return _applyLifecycleResult(await restartLifecycle());
   }
 }

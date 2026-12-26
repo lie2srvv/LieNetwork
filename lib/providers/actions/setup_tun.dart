@@ -74,11 +74,12 @@ mixin _SetupTunAuthorization on _$SetupAction {
   @protected
   bool get helperInstalled => system.helperServiceInstalled;
 
-  /// A launch that needed the Helper and ran without it fails the TUN
-  /// authorization, unless what it needed it for has changed since.
+  /// A direct launch can invalidate an actual grant, not the initial probe.
+  /// After an upgrade the old Helper rejects the new Core hash. Keep the
+  /// first admission eligible to install the matching Helper in that case.
   void _refuseUnprivilegedTun(DesktopCoreSession? session) {
     final demand = session?.helperDemand;
-    if (demand == null ||
+    if (demand is! TunGrant ||
         session!.owner == CoreProcessOwner.helper ||
         !identical(demand, helperDemand())) {
       return;

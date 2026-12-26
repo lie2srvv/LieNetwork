@@ -179,16 +179,20 @@ class Bootstrap {
         _container.read(patchClashConfigProvider).mixedPort,
       );
     }
-    await _container.read(coreActionProvider.notifier).startCore();
+    final coreReady = await _container
+        .read(coreActionProvider.notifier)
+        .startCore();
     try {
       if (!_bootDecision.isDegraded) {
-        await _container.read(setupActionProvider.notifier).initStatus();
+        await _container
+            .read(setupActionProvider.notifier)
+            .initStatus(coreReady: coreReady);
       }
     } finally {
       // The screens hold their loading state until this, failed start or not.
       _container.read(initProvider.notifier).value = true;
     }
-    if (!_bootDecision.isDegraded) {
+    if (coreReady && !_bootDecision.isDegraded) {
       unawaited(_container.read(resourcesActionProvider.notifier).autoUpdate());
     }
     await bootGuard.markRunning();

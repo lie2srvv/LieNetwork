@@ -125,8 +125,11 @@ class SetupAction extends _$SetupAction
     );
   }
 
-  Future<void> initStatus() async {
+  Future<void> initStatus({bool coreReady = true}) async {
     observeService();
+    // A failed init has already reported its original error. Do not mask it
+    // with an uninitialized Core RPC or restore a listener it cannot serve.
+    if (!coreReady) return;
     if (_initialRun == null) await _restoreStatus();
     if (_initialRun == null) {
       await globalState.safeRun(() => applyProfile(force: true));

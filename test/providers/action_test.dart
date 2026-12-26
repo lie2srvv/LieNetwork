@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:fl_clash/common/app_localizations.dart';
+import 'package:fl_clash/common/common.dart' show GEOSITE, MMDB;
 import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/database/database.dart' as db;
 import 'package:fl_clash/enum/enum.dart';
@@ -324,6 +325,33 @@ void main() {
   });
 
   group('CoreAction', () {
+    test(
+      'a failed engine is initialized before any configuration RPC',
+      () async {
+        final mocks = coreMocks();
+        final home = await Directory.systemTemp.createTemp(
+          'lienet-failed-init',
+        );
+        addTearDown(() => home.delete(recursive: true));
+        await useAppPaths(home);
+        for (final name in [MMDB, GEOSITE]) {
+          await File('${home.path}/$name').writeAsString('fixture');
+        }
+        when(mocks.api.engineStatus).thenAnswer(
+          (_) async => const EngineStatus(state: EngineState.failed),
+        );
+        when(
+          () => mocks.api.init(home: home.path, sdkInt: 0),
+        ).thenAnswer((_) async {});
+        final container = ProviderContainer(
+          overrides: [coreHandlerProvider.overrideWithValue(mocks.controller)],
+        );
+        addTearDown(container.dispose);
+        await container.read(coreActionProvider.notifier).initCore();
+        verify(() => mocks.api.init(home: home.path, sdkInt: 0)).called(1);
+      },
+    );
+
     test('reports a network change to the Core only while connected', () async {
       final mocks = coreMocks();
       when(
@@ -360,7 +388,7 @@ void main() {
       coreAction.startCompleter = Completer()
         ..completeError(StateError('launch refused'));
 
-      await coreAction.startCore();
+      expect(await coreAction.startCore(), isFalse);
 
       expect(container.read(coreStatusProvider), CoreStatus.disconnected);
       expect(
@@ -615,7 +643,7 @@ void main() {
         outcome: CoreLifecycleOutcome.coalesced,
       );
 
-      await coreAction.startCore();
+      expect(await coreAction.startCore(), isTrue);
 
       expect(coreAction.initCoreCount, 1);
       expect(container.read(coreStatusProvider), CoreStatus.connected);

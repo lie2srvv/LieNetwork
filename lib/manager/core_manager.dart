@@ -506,7 +506,10 @@ class _CoreContainerState extends ConsumerState<CoreManager> {
   }
 
   void _onCrash(String message) {
-    if (ref.read(coreStatusProvider) != CoreStatus.connected) {
+    final status = ref.read(coreStatusProvider);
+    if (status != CoreStatus.connected &&
+        !(status == CoreStatus.connecting &&
+            ref.read(coreActionProvider.notifier).isInitializing)) {
       return;
     }
     ref.read(coreStatusProvider.notifier).value = CoreStatus.disconnected;

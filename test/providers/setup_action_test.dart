@@ -2229,6 +2229,17 @@ void main() {
   });
 
   group('initStatus', () {
+    test(
+      'a failed Core bootstrap never restores listeners or applies a profile',
+      () async {
+        final setup = container.read(setupActionProvider.notifier);
+        await setup.initStatus(coreReady: false);
+        expect(action.coreRunningCalls, isEmpty);
+        expect(action.applyProfileCalls, 0);
+        expect(container.read(isStartProvider), isFalse);
+      },
+    );
+
     test('is a no-op once the status has already been initialized', () async {
       final setup = container.read(setupActionProvider.notifier);
       await setup.setRunning(true, initialize: true);
@@ -7367,6 +7378,33 @@ rules:
         expect(authorization(scoped), isA<TunUnasked>());
       });
 
+      test(
+        'a replacement is not announced connected before it is initialized',
+        () async {
+          final gate = Completer<void>();
+          final coreAction = _StubLifecycleCoreAction()..initGate = gate;
+          final scoped = scopedWith(
+            _ScriptedGrantSetupAction([]),
+            coreAction: coreAction,
+          );
+          when(() => _applied(api)).thenAnswer((_) async => const []);
+          final restart = scoped
+              .read(coreActionProvider.notifier)
+              .restartCore();
+          await pumpEventQueue();
+          expect(coreAction.isInitializing, isTrue);
+          expect(scoped.read(coreStatusProvider), CoreStatus.connecting);
+          gate.completeError(StateError('core init refused'));
+          await expectLater(restart, throwsStateError);
+          expect(coreAction.isInitializing, isFalse);
+          expect(scoped.read(coreStatusProvider), CoreStatus.disconnected);
+          expect(
+            scoped.read(coreStopReasonProvider),
+            contains('core init refused'),
+          );
+        },
+      );
+
       test('a grant that joins a running restart waits for its end and is '
           'taken back when it is superseded', () async {
         final setupAction = _ScriptedGrantSetupAction([
@@ -7436,6 +7474,64 @@ rules:
         expect((sent[2] as ConfigPatch).tun?.enable, isTrue);
         expect(sent[3], 2);
       });
+
+      for (final answer in [AuthorizeCode.success, AuthorizeCode.error]) {
+        test(
+          'a stale installed Helper gets one migration decision: ${answer.name}',
+          () async {
+            final setupAction = _ScriptedGrantSetupAction([() async => answer])
+              ..helperGrants = true
+              ..installed = true;
+            final coreAction = _StubLifecycleCoreAction();
+            final scoped = scopedWith(setupAction, coreAction: coreAction);
+            final fixture = await profile.file;
+            await fixture.create(recursive: true);
+            await fixture.writeAsString('proxies: []');
+            addTearDown(() => fixture.delete());
+            final appliedBy = <CoreProcessOwner?>[];
+            when(() => _applied(api)).thenAnswer((_) async {
+              appliedBy.add(session?.owner);
+              return const [];
+            });
+            when(() => api.providers()).thenAnswer((_) async => const []);
+            setTun(scoped, enable: true);
+            coreAction.onRestart = () => session = _session(
+              revision,
+              owner: coreAction.lifecycleRestarts == 0
+                  ? CoreProcessOwner.direct
+                  : CoreProcessOwner.helper,
+              helperDemand: setupAction.helperDemand(),
+            );
+
+            expect(
+              await scoped.read(coreActionProvider.notifier).startCore(),
+              isTrue,
+            );
+            expect(authorization(scoped), isA<TunUnasked>());
+            // The real boot restores its run after the Core is initialized.
+            await setupAction.initStatus();
+            await setupAction.updateConfig();
+            expect(setupAction.authorizeCalls, 1);
+            expect(appliedBy, isNotEmpty);
+            expect(
+              appliedBy,
+              everyElement(
+                answer == AuthorizeCode.error
+                    ? CoreProcessOwner.direct
+                    : CoreProcessOwner.helper,
+              ),
+            );
+            if (answer == AuthorizeCode.error) {
+              expect(authorization(scoped), isA<TunDisabled>());
+              expect(coreAction.lifecycleRestarts, 0);
+            } else {
+              expect(authorization(scoped), isA<TunGrant>());
+              expect(coreAction.lifecycleRestarts, 1);
+              expect(session?.owner, CoreProcessOwner.helper);
+            }
+          },
+        );
+      }
 
       test('a Core that had to run under the Helper and did not fails the '
           'TUN authorization', () async {
