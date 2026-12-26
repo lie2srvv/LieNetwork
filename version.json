@@ -5,10 +5,10 @@
   "linuxUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.AppImage",
   "releaseNotes": "LieNetwork 1.4.4:\n• Исправили установку обновлений поверх предыдущих версий Android-приложения\n• Фоновая загрузка и уведомление о готовности\n• Автоматический выбор APK, проверка и подтверждение установки",
   "android": {
-    "version": "1.4.4",
-    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.apk",
-    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.4/LieNetwork.apk",
-    "releaseNotes": "LieNetwork 1.4.4 для Android:\n• Исправили установку обновлений поверх предыдущих версий Android-приложения\n• Фоновая загрузка и уведомление о готовности\n• Автоматический выбор APK, проверка и подтверждение установки"
+    "version": "1.4.5",
+    "url": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.5/LieNetwork.apk",
+    "apkUrl": "https://github.com/lie2srvv/LieNetwork/releases/download/v1.4.5/LieNetwork.apk",
+    "releaseNotes": "LieNetwork 1.4.5 для Android:\n• Исправлен порядок инициализации ядра и восстановления подключения.\n• Устранено ошибочное отображение подключения при неудачном запуске ядра."
   },
   "windows": {
     "version": "1.4.4",
