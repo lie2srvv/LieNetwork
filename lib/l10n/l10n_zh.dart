@@ -410,7 +410,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sendFromPhoneNoNetwork => '这台设备没有连接局域网';
 
   @override
-  String get sendFromPhonePermissionDenied => '从手机接收链接需要「附近的设备」权限，LieNetwork 才能访问局域网。请在应用设置中开启。';
+  String get sendFromPhonePermissionDenied =>
+      '从手机接收链接需要「附近的设备」权限，LieNetwork 才能访问局域网。请在应用设置中开启。';
 
   @override
   String get sendFromPhonePageTitle => '把链接发送到 LieNetwork';
@@ -850,7 +851,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get conditionEquals => '等于';
 
   @override
-  String get conditionTip => '同一字段的条件满足其一即可，不同字段的都要满足。搜索框里也能这样写：host:github.com -app:slack';
+  String get conditionTip =>
+      '同一字段的条件满足其一即可，不同字段的都要满足。搜索框里也能这样写：host:github.com -app:slack';
 
   @override
   String get conditionNotContains => '不包含';
@@ -1327,58 +1329,68 @@ class AppLocalizationsZh extends AppLocalizations {
   String get disclaimer => '免责声明';
 
   @override
-  String get disclaimerDesc => '在使用 LieNetwork（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
+  String get disclaimerDesc =>
+      '在使用 LieNetwork（以下简称“本软件”）前，请仔细阅读并充分理解本声明。点击“同意”表示你已阅读并理解以下内容；如不想继续，可点击“退出”。';
 
   @override
   String get disclaimerSoftwareTitle => '软件性质';
 
   @override
-  String get disclaimerSoftwareContent => '本软件是基于 Concord 内核的开源网络代理客户端，仅提供配置管理、规则分流与流量转发等本地工具功能。';
+  String get disclaimerSoftwareContent =>
+      '本软件是基于 Concord 内核的开源网络代理客户端，仅提供配置管理、规则分流与流量转发等本地工具功能。';
 
   @override
-  String get disclaimerNoServiceStatement => '本软件自身不提供任何代理服务器、节点、订阅、机场或网络接入服务，也不与任何此类服务的提供者存在合作、代理或担保关系。';
+  String get disclaimerNoServiceStatement =>
+      '本软件自身不提供任何代理服务器、节点、订阅、机场或网络接入服务，也不与任何此类服务的提供者存在合作、代理或担保关系。';
 
   @override
   String get disclaimerUsageTitle => '使用说明';
 
   @override
-  String get disclaimerUsageContent => '任何人基于本软件开展的商业活动，包括付费分发、捆绑销售或作为商业服务的组成部分，均与本软件的开发者无关，开发者不为其提供背书、支持或担保。\n\n你须自行遵守所在国家或地区的法律法规，因违法使用本软件产生的后果由你自行承担。';
+  String get disclaimerUsageContent =>
+      '任何人基于本软件开展的商业活动，包括付费分发、捆绑销售或作为商业服务的组成部分，均与本软件的开发者无关，开发者不为其提供背书、支持或担保。\n\n你须自行遵守所在国家或地区的法律法规，因违法使用本软件产生的后果由你自行承担。';
 
   @override
   String get disclaimerResponsibilityTitle => '用户责任';
 
   @override
-  String get disclaimerResponsibilityContent => '你应自行确认使用本软件在你所在国家或地区是合法的，并对使用本软件的全部行为及其后果独立承担法律责任。\n\n你导入的订阅、节点与配置由你自行选择和判断，其来源是否合法、内容是否安全、服务是否稳定，均由你与相关提供者自行负责。';
+  String get disclaimerResponsibilityContent =>
+      '你应自行确认使用本软件在你所在国家或地区是合法的，并对使用本软件的全部行为及其后果独立承担法律责任。\n\n你导入的订阅、节点与配置由你自行选择和判断，其来源是否合法、内容是否安全、服务是否稳定，均由你与相关提供者自行负责。';
 
   @override
   String get disclaimerThirdPartyTitle => '第三方内容';
 
   @override
-  String get disclaimerThirdPartyContent => '订阅链接、配置文件、规则集、脚本、外部资源及外部链接均由第三方提供，开发者无法也不会对其合法性、准确性、安全性和可用性进行审查或担保。\n\n因使用第三方内容导致的数据泄露、财产损失、账号封禁或其他任何损失，由你与第三方自行解决，开发者不承担任何责任。';
+  String get disclaimerThirdPartyContent =>
+      '订阅链接、配置文件、规则集、脚本、外部资源及外部链接均由第三方提供，开发者无法也不会对其合法性、准确性、安全性和可用性进行审查或担保。\n\n因使用第三方内容导致的数据泄露、财产损失、账号封禁或其他任何损失，由你与第三方自行解决，开发者不承担任何责任。';
 
   @override
   String get disclaimerWarrantyTitle => '无担保声明';
 
   @override
-  String get disclaimerWarrantyContent => '本软件按“现状”和“可用”的原则提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性、不侵权以及持续可用、无错误、无安全漏洞的担保。\n\n开发者不保证本软件能满足你的需求，也不保证本软件的运行不会中断或不会出现错误。';
+  String get disclaimerWarrantyContent =>
+      '本软件按“现状”和“可用”的原则提供，不附带任何明示或默示的担保，包括但不限于适销性、特定用途适用性、不侵权以及持续可用、无错误、无安全漏洞的担保。\n\n开发者不保证本软件能满足你的需求，也不保证本软件的运行不会中断或不会出现错误。';
 
   @override
   String get disclaimerLiabilityTitle => '责任限制';
 
   @override
-  String get disclaimerLiabilityContent => '在适用法律允许的最大范围内，开发者及所有贡献者均不对因使用或无法使用本软件而产生的任何直接、间接、偶然、特殊、惩罚性或后果性损害承担责任，包括但不限于数据丢失、设备损坏、网络异常、业务中断、利润损失或因此引起的任何法律纠纷，即使已被告知发生此类损害的可能性。';
+  String get disclaimerLiabilityContent =>
+      '在适用法律允许的最大范围内，开发者及所有贡献者均不对因使用或无法使用本软件而产生的任何直接、间接、偶然、特殊、惩罚性或后果性损害承担责任，包括但不限于数据丢失、设备损坏、网络异常、业务中断、利润损失或因此引起的任何法律纠纷，即使已被告知发生此类损害的可能性。';
 
   @override
   String get disclaimerPrivacyTitle => '数据收集与隐私';
 
   @override
-  String get disclaimerPrivacyContent => '本软件不会收集或上传你的订阅地址、节点信息、配置内容、访问的网站、连接记录、流量内容和日志，这些数据仅保存在你的设备本地，开发者无法获取。\n\n本软件只会在你使用相应功能时访问外部网络，例如更新订阅时访问你提供的订阅地址、检查更新时访问 GitHub。\n\n本软件在所有平台上均未集成任何数据统计或崩溃上报服务。';
+  String get disclaimerPrivacyContent =>
+      '本软件不会收集或上传你的订阅地址、节点信息、配置内容、访问的网站、连接记录、流量内容和日志，这些数据仅保存在你的设备本地，开发者无法获取。\n\n本软件只会在你使用相应功能时访问外部网络，例如更新订阅时访问你提供的订阅地址、检查更新时访问 GitHub。\n\n本软件在所有平台上均未集成任何数据统计或崩溃上报服务。';
 
   @override
   String get disclaimerLicenseTitle => '开源协议';
 
   @override
-  String get disclaimerLicenseContent => '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Concord 内核）分别遵循其各自的开源协议。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
+  String get disclaimerLicenseContent =>
+      '本软件以 GPL-3.0 协议开源，你可以依该协议运行、研究、修改和分发本软件；分发本软件或其修改版本时，须同样以 GPL-3.0 协议提供源代码并保留原有的版权声明。\n\n本软件包含的第三方组件（包括 Concord 内核）分别遵循其各自的开源协议。基于本软件修改或分发的版本所产生的任何问题，与原作者无关。';
 
   @override
   String get disclaimerChangesTitle => '声明变更';
@@ -1390,7 +1402,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get disclaimerAcceptTitle => '与开源协议的关系';
 
   @override
-  String get disclaimerAcceptContent => '本声明是对软件性质、风险与责任的说明，不是 GPL-3.0 之外的附加条款，也不限制该协议授予你的运行、复制、修改和分发等任何权利；两者不一致时，以 GPL-3.0 为准。';
+  String get disclaimerAcceptContent =>
+      '本声明是对软件性质、风险与责任的说明，不是 GPL-3.0 之外的附加条款，也不限制该协议授予你的运行、复制、修改和分发等任何权利；两者不一致时，以 GPL-3.0 为准。';
 
   @override
   String get disclaimerRestateTitle => '复述声明';
@@ -2397,7 +2410,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get helperCorruptTip => 'Helper 服务不可用，无法启用 TUN 模式，请重新安装 LieNetwork。';
 
   @override
-  String get helperInsecureDirTip => 'Helper 的副本目录（Program Files 下的 FlClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
+  String get helperInsecureDirTip =>
+      'Helper 的副本目录（Program Files 下的 FlClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
 
   @override
   String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';
@@ -2411,7 +2425,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get coreBlockedBySmartAppControlTip => 'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 LieNetwork。智能应用控制关闭后无法再开启，除非重装 Windows。';
+  String get coreBlockedBySmartAppControlTip =>
+      'Windows 智能应用控制拦截了未签名的 FlClashCore.exe。请打开 Windows 安全中心 → 应用和浏览器控制 → 智能应用控制设置，选择「关闭」后重新启动 LieNetwork。智能应用控制关闭后无法再开启，除非重装 Windows。';
 
   @override
   String get hideFromList => '从列表中隐藏';
@@ -2669,7 +2684,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get locationPermission => '位置权限';
 
   @override
-  String get locationPermissionDesc => '根据系统要求，获取Wi-Fi名称需要您授予位置权限。Android 上请选择“始终允许”，否则应用在后台时无法获取 Wi-Fi 名称。';
+  String get locationPermissionDesc =>
+      '根据系统要求，获取Wi-Fi名称需要您授予位置权限。Android 上请选择“始终允许”，否则应用在后台时无法获取 Wi-Fi 名称。';
 
   @override
   String get excludeSsids => '排除SSIDs';
@@ -2684,7 +2700,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onDemand => '按需运行';
 
   @override
-  String get locationPermissionDeniedMessage => '位置权限已被拒绝，无法获取当前 Wi-Fi 名称。请前往系统设置手动开启位置权限。';
+  String get locationPermissionDeniedMessage =>
+      '位置权限已被拒绝，无法获取当前 Wi-Fi 名称。请前往系统设置手动开启位置权限。';
 
   @override
   String get addSsid => '添加SSID';
@@ -2863,10 +2880,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get installedAppsPermissionRequired => '需要读取应用列表权限';
 
   @override
-  String get installedAppsPermissionDesc => '当前系统在授权前不会提供已安装的应用列表，授权后即可配置分应用代理。';
+  String get installedAppsPermissionDesc =>
+      '当前系统在授权前不会提供已安装的应用列表，授权后即可配置分应用代理。';
 
   @override
-  String get installedAppsPermissionDeniedMessage => '读取应用列表权限已被拒绝，无法获取已安装的应用。请前往系统设置手动开启。';
+  String get installedAppsPermissionDeniedMessage =>
+      '读取应用列表权限已被拒绝，无法获取已安装的应用。请前往系统设置手动开启。';
 
   @override
   String get outboundIp => '出站 IP';
@@ -3021,7 +3040,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ruleTextInvalid => '规则必须以受支持的类型开头，例如 DOMAIN,example.com,DIRECT';
 
   @override
-  String get ruleListInvalid => '规则必须是 YAML 列表，每项一条规则，例如 - DOMAIN,example.com,DIRECT';
+  String get ruleListInvalid =>
+      '规则必须是 YAML 列表，每项一条规则，例如 - DOMAIN,example.com,DIRECT';
 
   @override
   String get shareLinksInvalid => '无法从链接中读取代理';
@@ -3221,7 +3241,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get initFailed => '启动失败';
 
   @override
-  String get initFailedTip => 'LieNetwork 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
+  String get initFailedTip =>
+      'LieNetwork 启动时出错，无法继续运行。可以复制错误详情用于反馈；如果问题反复出现，清除数据后通常可以重新启动。';
 
   @override
   String get errorDetails => '错误详情';
@@ -4001,7 +4022,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mitmEnableTip => '开启后，LieNetwork 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
+  String get mitmEnableTip =>
+      '开启后，LieNetwork 能读取发往被解密主机的全部内容，包括 Cookie 和密码。请只为需要改写的主机开启。';
 
   @override
   String get generateCertificate => '生成证书';
@@ -4010,7 +4032,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get regenerateCertificate => '重新生成证书';
 
   @override
-  String get regenerateCertificateTip => '新证书会替换当前证书，LieNetwork 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
+  String get regenerateCertificateTip =>
+      '新证书会替换当前证书，LieNetwork 会尽量把当前证书从本机信任的根证书中移除。信任当前证书的其他设备都需要安装新证书。';
 
   @override
   String get exportCertificate => '导出证书';
@@ -4083,16 +4106,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmSystemStoreFailed => '无法把证书加入系统信任的根证书';
 
   @override
-  String get mitmRootUntilReboot => '未找到可保留证书的 Magisk、KernelSU 或 APatch，重启手机后需要重新安装。';
+  String get mitmRootUntilReboot =>
+      '未找到可保留证书的 Magisk、KernelSU 或 APatch，重启手机后需要重新安装。';
 
   @override
   String get mitmRootPendingReboot => '证书将在重启手机后生效。';
 
   @override
-  String get mitmInstallSystemCaTip => '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“LieNetwork MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
+  String get mitmInstallSystemCaTip =>
+      '检测到 root，证书将以 Magisk、KernelSU 或 APatch 模块“LieNetwork MITM CA”加入系统信任的根证书。之后本机所有应用都会信任它，持有其私钥的人可以解密本机的 HTTPS 流量。如需撤销，可重新生成证书，或在 root 管理器中移除该模块并重启。若拒绝 root 授权，将改为安装用户证书。';
 
   @override
-  String get mitmInstallUserCaTip => '未检测到 root，证书只能安装为用户证书。只有信任用户证书的应用（多为浏览器）会被解密，其他应用访问列出的主机会失败，请不要列出它们的主机。Android 11 起需在系统设置中手动完成安装。';
+  String get mitmInstallUserCaTip =>
+      '未检测到 root，证书只能安装为用户证书。只有信任用户证书的应用（多为浏览器）会被解密，其他应用访问列出的主机会失败，请不要列出它们的主机。Android 11 起需在系统设置中手动完成安装。';
 
   @override
   String mitmCertificateSavedTip(Object fileName) {
@@ -4138,7 +4164,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmCannotRemove => '无法移除';
 
   @override
-  String get mitmRemoveSystemCertificateTip => '证书由 root 模块“LieNetwork MITM CA”加入系统。请在 root 管理器中允许 LieNetwork 使用 root 后再试，或在其中移除该模块并重启手机。';
+  String get mitmRemoveSystemCertificateTip =>
+      '证书由 root 模块“LieNetwork MITM CA”加入系统。请在 root 管理器中允许 LieNetwork 使用 root 后再试，或在其中移除该模块并重启手机。';
 
   @override
   String get mitmDecryptHost => '解密此主机';
@@ -4187,7 +4214,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmModule => '模块';
 
   @override
-  String get mitmModuleInvalid => '这不是 Surge 模块、Loon 插件、Quantumult X 片段或 Stash 覆写';
+  String get mitmModuleInvalid =>
+      '这不是 Surge 模块、Loon 插件、Quantumult X 片段或 Stash 覆写';
 
   @override
   String get arguments => '参数';
@@ -4202,7 +4230,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mitmModuleRulesDesc => '先于配置自身的规则匹配。';
 
   @override
-  String get mitmRequestRulesDesc => 'URL-REGEX 和 USER-AGENT 规则改作 URL 重写，HTTPS 只对主机名中的主机生效。';
+  String get mitmRequestRulesDesc =>
+      'URL-REGEX 和 USER-AGENT 规则改作 URL 重写，HTTPS 只对主机名中的主机生效。';
 
   @override
   String mitmActionModule(Object module) {
@@ -4432,7 +4461,8 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mitmScriptRisk => '它的脚本能读取并修改所匹配主机的流量，包括 Cookie 和令牌，还能自行发送请求。只在信任其来源时开启。开启后，它之后的更新会直接生效。';
+  String get mitmScriptRisk =>
+      '它的脚本能读取并修改所匹配主机的流量，包括 Cookie 和令牌，还能自行发送请求。只在信任其来源时开启。开启后，它之后的更新会直接生效。';
 
   @override
   String get mitmModuleUnreadableRisk => '无法读取模块文件，不清楚它会改动什么。只在信任其来源时开启。';
@@ -4509,7 +4539,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateBackgroundHint => '可以关闭此窗口，下载会在后台继续。';
 
   @override
-  String get updateInstallPermission => '在系统设置中允许 LieNetwork 安装未知应用，然后返回并再次点按安装更新。';
+  String get updateInstallPermission =>
+      '在系统设置中允许 LieNetwork 安装未知应用，然后返回并再次点按安装更新。';
 
   @override
   String get updateInstallBlocked => 'Android 已阻止安装。请检查设备的安装限制，或打开发布页面。';
@@ -4527,7 +4558,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get defaultNameserverDesc => '用于解析其他 DNS 服务器的域名，只能填写 IP 地址。';
 
   @override
-  String get nameserverDesc => '默认使用的 DNS 服务器，如 223.5.5.5、tls://1.1.1.1、https://dns.google/dns-query。';
+  String get nameserverDesc =>
+      '默认使用的 DNS 服务器，如 223.5.5.5、tls://1.1.1.1、https://dns.google/dns-query。';
 
   @override
   String get fallbackDesc => 'Nameserver 的结果被 Fallback 过滤判定为污染时，改用这些服务器的结果。';
@@ -4536,22 +4568,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get proxyServerNameserverDesc => '仅用于解析代理服务器的域名。';
 
   @override
-  String get proxyServerNameserverPolicyDesc => '匹配的代理服务器域名改用此处指定的 DNS 服务器，优先于 Proxy Server Nameserver。';
+  String get proxyServerNameserverPolicyDesc =>
+      '匹配的代理服务器域名改用此处指定的 DNS 服务器，优先于 Proxy Server Nameserver。';
 
   @override
   String get directNameserverDesc => '用于解析直连连接的域名。';
 
   @override
-  String get nameserverPolicyDesc => '匹配的域名改用此处指定的 DNS 服务器，优先于 Nameserver 和 Fallback。';
+  String get nameserverPolicyDesc =>
+      '匹配的域名改用此处指定的 DNS 服务器，优先于 Nameserver 和 Fallback。';
 
   @override
-  String get fakeipFilterDesc => '这些域名不使用 Fake-IP，返回真实 IP；过滤模式为 whitelist 时则只有它们使用 Fake-IP。';
+  String get fakeipFilterDesc =>
+      '这些域名不使用 Fake-IP，返回真实 IP；过滤模式为 whitelist 时则只有它们使用 Fake-IP。';
 
   @override
   String get fallbackFilterGeositeDesc => '属于这些 GeoSite 分类的域名直接使用 Fallback 解析。';
 
   @override
-  String get fallbackFilterIpcidrDesc => 'Nameserver 返回这些网段内的 IP 时，改用 Fallback 的结果。';
+  String get fallbackFilterIpcidrDesc =>
+      'Nameserver 返回这些网段内的 IP 时，改用 Fallback 的结果。';
 
   @override
   String get fallbackFilterDomainDesc => '这些域名直接使用 Fallback 解析。';
@@ -4675,7 +4711,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tunStartFailed => '虚拟网卡启动失败，本次运行不再尝试。';
 
   @override
-  String get vpnPermissionNotGranted => '未获得 VPN 权限，VPN 没有启动。其他应用设为始终开启的 VPN 时也会如此。';
+  String get vpnPermissionNotGranted =>
+      '未获得 VPN 权限，VPN 没有启动。其他应用设为始终开启的 VPN 时也会如此。';
 
   @override
   String get vpnServiceStartFailed => 'VPN 服务无法启动。';
@@ -4899,7 +4936,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get meshExitNodeNote => '出口节点只用于规则或代理组中指向 TAILSCALE 的流量。';
 
   @override
-  String get meshSubnetBypassNote => '开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 LieNetwork。';
+  String get meshSubnetBypassNote =>
+      '开启“绕过私有路由地址”时，10.0.0.0/8 和 192.168.0.0/16 内的子网路由不经过 LieNetwork。';
 
   @override
   String get deviceName => '设备名称';
@@ -5011,7 +5049,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get trustSubscription => '信任此订阅';
 
   @override
-  String get trustSubscriptionDesc => '信任后保留订阅里的入站，它们可能对局域网开放且没有认证。仅建议信任自己的配置或可信的订阅。';
+  String get trustSubscriptionDesc =>
+      '信任后保留订阅里的入站，它们可能对局域网开放且没有认证。仅建议信任自己的配置或可信的订阅。';
 
   @override
   String ignoredInbounds(num count) {
@@ -5672,7 +5711,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get addProxies => '添加代理';
 
   @override
-  String get dataCollectionContent => '本应用使用 Firebase Crashlytics 收集崩溃信息以改进应用稳定性。\n收集的数据包括设备信息和崩溃详情，不包含个人敏感数据。\n您可以在设置中关闭此功能。';
+  String get dataCollectionContent =>
+      '本应用使用 Firebase Crashlytics 收集崩溃信息以改进应用稳定性。\n收集的数据包括设备信息和崩溃详情，不包含个人敏感数据。\n您可以在设置中关闭此功能。';
 
   @override
   String get themeDesc => '设置深色模式，调整色彩';
@@ -5741,7 +5781,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get selectAppTitle => '选择应用 / 进程';
 
   @override
-  String get matchTargetDesc => '目标为 MATCH-TARGET 的规则路由到这里，默认取本配置末尾 MATCH 规则的目标。';
+  String get matchTargetDesc =>
+      '目标为 MATCH-TARGET 的规则路由到这里，默认取本配置末尾 MATCH 规则的目标。';
 
   @override
   String newVersionAvailable(String version) {
@@ -5816,7 +5857,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get localBackupDesc => '备份数据到本地';
 
   @override
-  String get subscriptionExpiredDesc => '您的 LieNetwork 订阅已过期。请在 Telegram 机器人中续订或激活新订阅。';
+  String get subscriptionExpiredDesc =>
+      '您的 LieNetwork 订阅已过期。请在 Telegram 机器人中续订或激活新订阅。';
 
   @override
   String get confirmOverwriteTip => '确定后将会覆盖已有数据';

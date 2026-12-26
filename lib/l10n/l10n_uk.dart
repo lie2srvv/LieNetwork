@@ -134,7 +134,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get usageOffNotice => 'New traffic isn\'t recorded';
 
   @override
-  String get usageOffDesc => 'Turn on to record usage by app, domain and node. The data stays on this device.';
+  String get usageOffDesc =>
+      'Turn on to record usage by app, domain and node. The data stays on this device.';
 
   @override
   String get usageNotRecording => 'Not recording';
@@ -311,7 +312,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get checkCertificate => 'Verify TLS certificates';
 
   @override
-  String get checkCertificateDesc => 'With TLS verification off, subscriptions and backups are open to man-in-the-middle attacks.';
+  String get checkCertificateDesc =>
+      'With TLS verification off, subscriptions and backups are open to man-in-the-middle attacks.';
 
   @override
   String get accessControl => 'Access control';
@@ -365,7 +367,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get profileUrlNullValidationDesc => 'Please enter the profile URL';
 
   @override
-  String get profileUrlInvalidValidationDesc => 'Please enter a valid profile URL';
+  String get profileUrlInvalidValidationDesc =>
+      'Please enter a valid profile URL';
 
   @override
   String get autoUpdate => 'Auto update';
@@ -374,10 +377,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get autoUpdateInterval => 'Auto-update interval';
 
   @override
-  String get profileAutoUpdateIntervalNullValidationDesc => 'Please enter the auto-update interval';
+  String get profileAutoUpdateIntervalNullValidationDesc =>
+      'Please enter the auto-update interval';
 
   @override
-  String get profileAutoUpdateIntervalInvalidValidationDesc => 'Please enter a valid interval';
+  String get profileAutoUpdateIntervalInvalidValidationDesc =>
+      'Please enter a valid interval';
 
   @override
   String get themeMode => 'Theme mode';
@@ -404,13 +409,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get sendFromPhone => 'Send from phone';
 
   @override
-  String get sendFromPhoneTip => 'Scan the code with your phone\'s camera and paste the link on the page that opens. Both devices need to be on the same network.';
+  String get sendFromPhoneTip =>
+      'Scan the code with your phone\'s camera and paste the link on the page that opens. Both devices need to be on the same network.';
 
   @override
-  String get sendFromPhoneNoNetwork => 'This device is not connected to a local network';
+  String get sendFromPhoneNoNetwork =>
+      'This device is not connected to a local network';
 
   @override
-  String get sendFromPhonePermissionDenied => 'Receiving a link from your phone needs the Nearby devices permission, which lets LieNetwork reach the local network. Turn it on in the app\'s settings.';
+  String get sendFromPhonePermissionDenied =>
+      'Receiving a link from your phone needs the Nearby devices permission, which lets LieNetwork reach the local network. Turn it on in the app\'s settings.';
 
   @override
   String get sendFromPhonePageTitle => 'Send a link to LieNetwork';
@@ -422,16 +430,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get send => 'Send';
 
   @override
-  String get sendFromPhonePageSent => 'Sent. Confirm the import on the other device.';
+  String get sendFromPhonePageSent =>
+      'Sent. Confirm the import on the other device.';
 
   @override
   String get sendFromPhoneConfirmTitle => 'Import the link from your phone?';
 
   @override
-  String get shareQrcodeTip => 'Scan with LieNetwork on another device to import this profile.';
+  String get shareQrcodeTip =>
+      'Scan with LieNetwork on another device to import this profile.';
 
   @override
-  String get qrcodeTooLongTip => 'This link is too long for a QR code. Use Copy link instead.';
+  String get qrcodeTooLongTip =>
+      'This link is too long for a QR code. Use Copy link instead.';
 
   @override
   String get submit => 'Submit';
@@ -466,7 +477,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get accessControlAllowDesc => 'Only selected apps go through the VPN';
 
   @override
-  String get accessControlNotAllowDesc => 'Selected apps are excluded from the VPN';
+  String get accessControlNotAllowDesc =>
+      'Selected apps are excluded from the VPN';
 
   @override
   String get accessControlDisabledDesc => 'App access control is disabled';
@@ -517,7 +529,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tabAnimation => 'Tab animation';
 
   @override
-  String get desc => 'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.';
+  String get desc =>
+      'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.';
 
   @override
   String get startVpn => 'Starting VPN…';
@@ -532,10 +545,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notSelectedTip => 'The current proxy group cannot be selected';
 
   @override
-  String get changeProxyFailedTip => 'Failed to switch proxy; the previous selection has been restored';
+  String get changeProxyFailedTip =>
+      'Failed to switch proxy; the previous selection has been restored';
 
   @override
-  String get databaseWriteFailedTip => 'Failed to save the change; it has been rolled back';
+  String get databaseWriteFailedTip =>
+      'Failed to save the change; it has been rolled back';
 
   @override
   String get tip => 'Tip';
@@ -577,7 +592,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get authentication => 'Authentication';
 
   @override
-  String get authenticationSystemProxyDesc => 'The system proxy is not applied while authentication is on.';
+  String get authenticationSystemProxyDesc =>
+      'The system proxy is not applied while authentication is on.';
 
   @override
   String get checkUpdate => 'Check for updates';
@@ -607,7 +623,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get externalController => 'External controller';
 
   @override
-  String get externalControllerDesc => 'The external controller listens on port 9090.';
+  String get externalControllerDesc =>
+      'The external controller listens on port 9090.';
 
   @override
   String get externalControllerSecret => 'External controller secret';
@@ -616,7 +633,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get externalControllerCors => 'Allow cross-origin access';
 
   @override
-  String get externalControllerCorsDesc => 'Web dashboards can connect from other sites.';
+  String get externalControllerCorsDesc =>
+      'Web dashboards can connect from other sites.';
 
   @override
   String get ipv6Desc => 'IPv6 traffic is received only while IPv6 is on.';
@@ -861,7 +879,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get conditionEquals => 'Equals';
 
   @override
-  String get conditionTip => 'Conditions on one field match any of them, on different fields all. Search takes the same form, as in host:github.com -app:chrome.';
+  String get conditionTip =>
+      'Conditions on one field match any of them, on different fields all. Search takes the same form, as in host:github.com -app:chrome.';
 
   @override
   String get conditionNotContains => 'Excludes';
@@ -895,13 +914,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get selectConnection => 'Select a connection';
 
   @override
-  String get selectConnectionHint => 'Its timeline, HTTP requests and connection details appear here';
+  String get selectConnectionHint =>
+      'Its timeline, HTTP requests and connection details appear here';
 
   @override
   String get selectDnsQuery => 'Select a query';
 
   @override
-  String get selectDnsQueryHint => 'Its answers, upstream and related connections appear here';
+  String get selectDnsQueryHint =>
+      'Its answers, upstream and related connections appear here';
 
   @override
   String get relatedConnections => 'Related connections';
@@ -918,7 +939,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get dnsConditionTip => 'Conditions on one field match any of them, on different fields all.';
+  String get dnsConditionTip =>
+      'Conditions on one field match any of them, on different fields all.';
 
   @override
   String dnsConditionValuesIn(String field) {
@@ -984,7 +1006,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get copy => 'Copy';
 
   @override
-  String get clipboardWriteFailed => 'Couldn\'t copy to the clipboard. The selection may be too large';
+  String get clipboardWriteFailed =>
+      'Couldn\'t copy to the clipboard. The selection may be too large';
 
   @override
   String get paste => 'Paste';
@@ -1098,7 +1121,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get clipboardImport => 'Import from clipboard';
 
   @override
-  String get clipboardNoPackageNames => 'No package names found in the clipboard';
+  String get clipboardNoPackageNames =>
+      'No package names found in the clipboard';
 
   @override
   String get clipboardExport => 'Export to clipboard';
@@ -1200,7 +1224,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get forceDomain => 'Force domains';
 
   @override
-  String get forceDomainDesc => 'Force domains are sniffed too; other connections that already have a domain are left alone.';
+  String get forceDomainDesc =>
+      'Force domains are sniffed too; other connections that already have a domain are left alone.';
 
   @override
   String get skipDomain => 'Skip domains';
@@ -1224,7 +1249,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addOverrideEntry => 'Add override entry';
 
   @override
-  String get dnsOverrideDesc => 'Added entries replace the DNS of URL and file profiles.';
+  String get dnsOverrideDesc =>
+      'Added entries replace the DNS of URL and file profiles.';
 
   @override
   String get settingEntries => 'settings';
@@ -1233,7 +1259,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addSettingEntry => 'Add setting';
 
   @override
-  String get profileSettingsDesc => 'Applies to this profile only; anything not added uses its default.';
+  String get profileSettingsDesc =>
+      'Applies to this profile only; anything not added uses its default.';
 
   @override
   String get healthCheck => 'Health check';
@@ -1254,7 +1281,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get respectRules => 'Respect rules';
 
   @override
-  String get respectRulesDesc => 'Respect rules needs a Proxy Server Nameserver.';
+  String get respectRulesDesc =>
+      'Respect rules needs a Proxy Server Nameserver.';
 
   @override
   String get dnsMode => 'DNS mode';
@@ -1281,7 +1309,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get listenRoutingMark => 'Listen routing mark';
 
   @override
-  String get listenRoutingMarkDesc => 'Listen routing mark works only on Linux.';
+  String get listenRoutingMarkDesc =>
+      'Listen routing mark works only on Linux.';
 
   @override
   String get ipv6Timeout => 'IPv6 timeout (ms)';
@@ -1338,76 +1367,89 @@ class AppLocalizationsUk extends AppLocalizations {
   String get disclaimer => 'Disclaimer';
 
   @override
-  String get disclaimerDesc => 'Before using LieNetwork (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
+  String get disclaimerDesc =>
+      'Before using LieNetwork (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
 
   @override
   String get disclaimerSoftwareTitle => 'Nature of the software';
 
   @override
-  String get disclaimerSoftwareContent => 'The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.';
+  String get disclaimerSoftwareContent =>
+      'The Software is an open-source network proxy client built on the Concord core. It only provides local tooling such as configuration management, rule-based routing, and traffic forwarding.';
 
   @override
-  String get disclaimerNoServiceStatement => 'The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.';
+  String get disclaimerNoServiceStatement =>
+      'The Software itself does not provide any proxy server, node, subscription, or network access service, and has no partnership, agency, or guarantee relationship with any provider of such services.';
 
   @override
   String get disclaimerUsageTitle => 'About use';
 
   @override
-  String get disclaimerUsageContent => 'Any commercial activity anyone carries out with the Software, including paid distribution, bundled sales, or use as part of a commercial service, is unrelated to the Software\'s developers, who do not endorse, support, or guarantee it.\n\nYou are responsible for complying with the laws where you live, and you bear the consequences of any unlawful use of the Software.';
+  String get disclaimerUsageContent =>
+      'Any commercial activity anyone carries out with the Software, including paid distribution, bundled sales, or use as part of a commercial service, is unrelated to the Software\'s developers, who do not endorse, support, or guarantee it.\n\nYou are responsible for complying with the laws where you live, and you bear the consequences of any unlawful use of the Software.';
 
   @override
   String get disclaimerResponsibilityTitle => 'Your responsibility';
 
   @override
-  String get disclaimerResponsibilityContent => 'You are responsible for making sure that using the Software is lawful where you live, and you alone bear the legal responsibility for everything you do with it and its consequences.\n\nThe subscriptions, nodes, and configurations you import are your own choice. Whether their source is lawful, their content is safe, and their service is reliable is a matter between you and their providers.';
+  String get disclaimerResponsibilityContent =>
+      'You are responsible for making sure that using the Software is lawful where you live, and you alone bear the legal responsibility for everything you do with it and its consequences.\n\nThe subscriptions, nodes, and configurations you import are your own choice. Whether their source is lawful, their content is safe, and their service is reliable is a matter between you and their providers.';
 
   @override
   String get disclaimerThirdPartyTitle => 'Third-party content';
 
   @override
-  String get disclaimerThirdPartyContent => 'Subscription links, configuration files, rule sets, scripts, external resources, and external links are all provided by third parties. The developers cannot and do not review or guarantee their legality, accuracy, security, or availability.\n\nAny data leak, financial loss, account ban, or other loss caused by third-party content is to be settled between you and the third party; the developers bear no responsibility for it.';
+  String get disclaimerThirdPartyContent =>
+      'Subscription links, configuration files, rule sets, scripts, external resources, and external links are all provided by third parties. The developers cannot and do not review or guarantee their legality, accuracy, security, or availability.\n\nAny data leak, financial loss, account ban, or other loss caused by third-party content is to be settled between you and the third party; the developers bear no responsibility for it.';
 
   @override
   String get disclaimerWarrantyTitle => 'No warranty';
 
   @override
-  String get disclaimerWarrantyContent => 'The Software is provided \"as is\" and \"as available\", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, non-infringement, uninterrupted availability, freedom from errors, or freedom from security vulnerabilities.\n\nThe developers do not guarantee that the Software will meet your needs or that it will run without interruption or error.';
+  String get disclaimerWarrantyContent =>
+      'The Software is provided \"as is\" and \"as available\", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, non-infringement, uninterrupted availability, freedom from errors, or freedom from security vulnerabilities.\n\nThe developers do not guarantee that the Software will meet your needs or that it will run without interruption or error.';
 
   @override
   String get disclaimerLiabilityTitle => 'Limitation of liability';
 
   @override
-  String get disclaimerLiabilityContent => 'To the maximum extent permitted by applicable law, neither the developers nor any contributor shall be liable for any direct, indirect, incidental, special, punitive, or consequential damages arising from the use of or inability to use the Software, including but not limited to data loss, device damage, network failures, business interruption, lost profits, or any resulting legal dispute, even if advised of the possibility of such damages.';
+  String get disclaimerLiabilityContent =>
+      'To the maximum extent permitted by applicable law, neither the developers nor any contributor shall be liable for any direct, indirect, incidental, special, punitive, or consequential damages arising from the use of or inability to use the Software, including but not limited to data loss, device damage, network failures, business interruption, lost profits, or any resulting legal dispute, even if advised of the possibility of such damages.';
 
   @override
   String get disclaimerPrivacyTitle => 'Data collection and privacy';
 
   @override
-  String get disclaimerPrivacyContent => 'The Software does not collect or upload your subscription URLs, node details, configuration content, visited websites, connection records, traffic content, or logs. This data stays on your device and the developers have no access to it.\n\nThe Software only reaches the network when you use a feature that needs it, such as fetching the subscription URL you provided when updating a profile, or contacting GitHub when checking for updates.\n\nThe Software includes no analytics or crash reporting service on any platform.';
+  String get disclaimerPrivacyContent =>
+      'The Software does not collect or upload your subscription URLs, node details, configuration content, visited websites, connection records, traffic content, or logs. This data stays on your device and the developers have no access to it.\n\nThe Software only reaches the network when you use a feature that needs it, such as fetching the subscription URL you provided when updating a profile, or contacting GitHub when checking for updates.\n\nThe Software includes no analytics or crash reporting service on any platform.';
 
   @override
   String get disclaimerLicenseTitle => 'Open-source license';
 
   @override
-  String get disclaimerLicenseContent => 'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Concord core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.';
+  String get disclaimerLicenseContent =>
+      'The Software is open source under the GPL-3.0 license. Under that license you may run, study, modify, and distribute it; when you distribute the Software or a modified version, you must provide its source code under GPL-3.0 as well and keep the original copyright notices.\n\nThird-party components in the Software, including the Concord core, follow their own licenses. The original authors are not responsible for any problem arising from versions modified or distributed by others.';
 
   @override
   String get disclaimerChangesTitle => 'Changes to this statement';
 
   @override
-  String get disclaimerChangesContent => 'This statement may be revised in later releases; each release carries the version that applies to it.';
+  String get disclaimerChangesContent =>
+      'This statement may be revised in later releases; each release carries the version that applies to it.';
 
   @override
   String get disclaimerAcceptTitle => 'Relation to the open-source license';
 
   @override
-  String get disclaimerAcceptContent => 'This statement explains the nature, risks, and responsibilities of using the Software. It is not an additional term beyond GPL-3.0 and does not limit any right that license grants you, including to run, copy, modify, and distribute the Software. Where the two differ, GPL-3.0 prevails.';
+  String get disclaimerAcceptContent =>
+      'This statement explains the nature, risks, and responsibilities of using the Software. It is not an additional term beyond GPL-3.0 and does not limit any right that license grants you, including to run, copy, modify, and distribute the Software. Where the two differ, GPL-3.0 prevails.';
 
   @override
   String get disclaimerRestateTitle => 'Restate the statement';
 
   @override
-  String get disclaimerRestateTip => 'To confirm you understand, enter the following statement in full in the field below:';
+  String get disclaimerRestateTip =>
+      'To confirm you understand, enter the following statement in full in the field below:';
 
   @override
   String get disclaimerRestateHint => 'Enter the statement above';
@@ -1419,10 +1461,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get disclaimerAcknowledgeTitle => 'Confirm the statement';
 
   @override
-  String get disclaimerAcknowledgeTip => 'To confirm you understand, read the following statement and check the box below:';
+  String get disclaimerAcknowledgeTip =>
+      'To confirm you understand, read the following statement and check the box below:';
 
   @override
-  String get disclaimerAcknowledgeLabel => 'I have read and understand this statement';
+  String get disclaimerAcknowledgeLabel =>
+      'I have read and understand this statement';
 
   @override
   String get agree => 'Agree';
@@ -1431,7 +1475,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get hotkeyManagement => 'Hotkey management';
 
   @override
-  String get hotkeyDesc => 'Global hotkeys work even while the window is hidden. Tap an action to record its key combination.';
+  String get hotkeyDesc =>
+      'Global hotkeys work even while the window is hidden. Tap an action to record its key combination.';
 
   @override
   String get hotkeyNotSet => 'Not set';
@@ -1450,7 +1495,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get hotkeyUnavailable => 'Not registered, it may be taken by another app';
+  String get hotkeyUnavailable =>
+      'Not registered, it may be taken by another app';
 
   @override
   String get remove => 'Remove';
@@ -1495,7 +1541,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get pacScript => 'PAC script';
 
   @override
-  String get bypassDomainDesc => 'Bypass domains apply only while the system proxy is on.';
+  String get bypassDomainDesc =>
+      'Bypass domains apply only while the system proxy is on.';
 
   @override
   String get bypassLocalWindowsOnly => 'Windows only: host names without a dot';
@@ -1668,7 +1715,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get memoryTailscale => 'Tailscale (including Go runtime)';
 
   @override
-  String get memoryGoNote => 'The Go runtime reports this Tailscale value. The system measures memory differently.';
+  String get memoryGoNote =>
+      'The Go runtime reports this Tailscale value. The system measures memory differently.';
 
   @override
   String get memoryBuffers => 'Idle shared buffers';
@@ -1740,7 +1788,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get memoryQueue => 'Global ready queue';
 
   @override
-  String get memoryEstimateDesc => 'Estimated from process resident memory; it may differ from what the system reports.';
+  String get memoryEstimateDesc =>
+      'Estimated from process resident memory; it may differ from what the system reports.';
 
   @override
   String get memoryReleased => 'Memory release requested';
@@ -1763,7 +1812,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get fileIsUpdate => 'The file has been modified. Save the changes?';
 
   @override
-  String get profileHasUpdate => 'The profile has been modified. Turn off auto update?';
+  String get profileHasUpdate =>
+      'The profile has been modified. Turn off auto update?';
 
   @override
   String get hasCacheChange => 'Cache the changes?';
@@ -1921,7 +1971,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get launchInterrupted => 'Launch did not finish';
 
   @override
-  String get launchInterruptedTip => 'The app exited unexpectedly while it was starting up last time. Automatic setup was skipped for this launch; you can start it manually to retry.';
+  String get launchInterruptedTip =>
+      'The app exited unexpectedly while it was starting up last time. Automatic setup was skipped for this launch; you can start it manually to retry.';
 
   @override
   String get clearData => 'Clear data';
@@ -2150,7 +2201,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addedRules => 'Added rules';
 
   @override
-  String get addedRulesAfterScript => 'Inserted after the script runs, ahead of the profile\'s rules';
+  String get addedRulesAfterScript =>
+      'Inserted after the script runs, ahead of the profile\'s rules';
 
   @override
   String get controlGlobalAddedRules => 'Control global added rules';
@@ -2192,7 +2244,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get editGlobalRules => 'Edit global rules';
 
   @override
-  String get confirmForceCrashCore => 'Are you sure you want to force crash the core?';
+  String get confirmForceCrashCore =>
+      'Are you sure you want to force crash the core?';
 
   @override
   String get confirmClearAllData => 'Are you sure you want to clear all data?';
@@ -2338,7 +2391,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get speedStatistics => 'Speed statistics';
 
   @override
-  String get resetPageChangesTip => 'This page has changes. Are you sure you want to reset?';
+  String get resetPageChangesTip =>
+      'This page has changes. Are you sure you want to reset?';
 
   @override
   String get customProfile => 'Custom';
@@ -2350,22 +2404,27 @@ class AppLocalizationsUk extends AppLocalizations {
   String get unknownNetworkError => 'Unknown network error';
 
   @override
-  String get backupFromNewerVersion => 'This backup comes from a newer version of the app. Update the app before restoring it';
+  String get backupFromNewerVersion =>
+      'This backup comes from a newer version of the app. Update the app before restoring it';
 
   @override
-  String get networkTimeoutError => 'The request timed out. Check your network or proxy, then try again';
+  String get networkTimeoutError =>
+      'The request timed out. Check your network or proxy, then try again';
 
   @override
-  String get networkHostLookupError => 'Couldn\'t resolve the server address. Check that the URL is correct and DNS is working';
+  String get networkHostLookupError =>
+      'Couldn\'t resolve the server address. Check that the URL is correct and DNS is working';
 
   @override
   String get monochromeIcon => 'Monochrome icon';
 
   @override
-  String get networkConnectionError => 'Couldn\'t connect to the server. Check your network connection or proxy settings';
+  String get networkConnectionError =>
+      'Couldn\'t connect to the server. Check your network connection or proxy settings';
 
   @override
-  String get networkTlsError => 'Secure connection failed. The server\'s certificate may be invalid, or the connection is being intercepted';
+  String get networkTlsError =>
+      'Secure connection failed. The server\'s certificate may be invalid, or the connection is being intercepted';
 
   @override
   String get networkCancelledError => 'The request was cancelled';
@@ -2381,7 +2440,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get networkRateLimitedError => 'Too many requests (HTTP 429). Wait a moment and try again';
+  String get networkRateLimitedError =>
+      'Too many requests (HTTP 429). Wait a moment and try again';
 
   @override
   String networkServerError(Object code) {
@@ -2439,7 +2499,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get proxyGroupEmpty => 'Proxy group is empty';
 
   @override
-  String get confirmExitWindow => 'Are you sure you want to exit the current window?';
+  String get confirmExitWindow =>
+      'Are you sure you want to exit the current window?';
 
   @override
   String get optional => 'Optional';
@@ -2466,13 +2527,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get inputProxyGroupName => 'Enter the proxy group name';
 
   @override
-  String get helperCorruptTip => 'Helper service unavailable; TUN mode cannot be enabled. Reinstall LieNetwork to restore it.';
+  String get helperCorruptTip =>
+      'Helper service unavailable; TUN mode cannot be enabled. Reinstall LieNetwork to restore it.';
 
   @override
-  String get helperInsecureDirTip => 'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
+  String get helperInsecureDirTip =>
+      'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
 
   @override
-  String get tunAuthorizationFailed => 'TUN could not be authorized, so it is not used in this run.';
+  String get tunAuthorizationFailed =>
+      'TUN could not be authorized, so it is not used in this run.';
 
   @override
   String get sudoPasswordTitle => 'Enter your password for sudo';
@@ -2483,7 +2547,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get coreBlockedBySmartAppControlTip => 'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start LieNetwork again. Smart App Control cannot be turned back on without reinstalling Windows.';
+  String get coreBlockedBySmartAppControlTip =>
+      'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start LieNetwork again. Smart App Control cannot be turned back on without reinstalling Windows.';
 
   @override
   String get hideFromList => 'Hide from list';
@@ -2495,7 +2560,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get disableUDP => 'Disable UDP';
 
   @override
-  String get confirmDeleteProxyGroup => 'Are you sure you want to delete this proxy group?';
+  String get confirmDeleteProxyGroup =>
+      'Are you sure you want to delete this proxy group?';
 
   @override
   String get ruleEmpty => 'Rule is empty';
@@ -2567,7 +2633,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionDomainRegexDesc => 'Match a domain regex';
 
   @override
-  String get ruleActionDomainWildcardDesc => 'Wildcard match; only * and ? are supported';
+  String get ruleActionDomainWildcardDesc =>
+      'Wildcard match; only * and ? are supported';
 
   @override
   String get ruleActionGeositeDesc => 'Match domains in Geosite';
@@ -2576,7 +2643,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionIpCidrDesc => 'Match an IP address range';
 
   @override
-  String get ruleActionIpCidr6Desc => 'Match an IP address range; IP-CIDR6 is just an alias';
+  String get ruleActionIpCidr6Desc =>
+      'Match an IP address range; IP-CIDR6 is just an alias';
 
   @override
   String get ruleActionIpSuffixDesc => 'Match an IP suffix range';
@@ -2612,13 +2680,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionInTypeDesc => 'Match the inbound type';
 
   @override
-  String get ruleActionInUserDesc => 'Match the inbound username; separate multiple usernames with /';
+  String get ruleActionInUserDesc =>
+      'Match the inbound username; separate multiple usernames with /';
 
   @override
   String get ruleActionInNameDesc => 'Match the inbound name';
 
   @override
-  String get ruleActionRematchNameDesc => 'Match the rematch name; separate multiple names with /';
+  String get ruleActionRematchNameDesc =>
+      'Match the rematch name; separate multiple names with /';
 
   @override
   String get ruleActionProcessPathDesc => 'Match by the full process path';
@@ -2627,16 +2697,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionProcessPathRegexDesc => 'Match by process path regex';
 
   @override
-  String get ruleActionProcessPathWildcardDesc => 'Match by process path wildcard; only * and ? are supported';
+  String get ruleActionProcessPathWildcardDesc =>
+      'Match by process path wildcard; only * and ? are supported';
 
   @override
-  String get ruleActionProcessNameDesc => 'Match by process name; matches the package name on Android';
+  String get ruleActionProcessNameDesc =>
+      'Match by process name; matches the package name on Android';
 
   @override
-  String get ruleActionProcessNameRegexDesc => 'Match by process name regex; matches the package name on Android';
+  String get ruleActionProcessNameRegexDesc =>
+      'Match by process name regex; matches the package name on Android';
 
   @override
-  String get ruleActionProcessNameWildcardDesc => 'Match by process name wildcard; only * and ? are supported';
+  String get ruleActionProcessNameWildcardDesc =>
+      'Match by process name wildcard; only * and ? are supported';
 
   @override
   String get ruleActionUidDesc => 'Match the Linux user ID';
@@ -2645,10 +2719,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionNetworkDesc => 'Match TCP or UDP';
 
   @override
-  String get ruleActionDscpDesc => 'Match the DSCP mark (tproxy UDP inbound only)';
+  String get ruleActionDscpDesc =>
+      'Match the DSCP mark (tproxy UDP inbound only)';
 
   @override
-  String get ruleActionRuleSetDesc => 'Reference a rule set; requires rule-providers';
+  String get ruleActionRuleSetDesc =>
+      'Reference a rule set; requires rule-providers';
 
   @override
   String get ruleActionAndDesc => 'Logical rule AND';
@@ -2660,7 +2736,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionNotDesc => 'Logical rule NOT';
 
   @override
-  String get ruleActionSubRuleDesc => 'Match into a sub-rule; mind the parentheses';
+  String get ruleActionSubRuleDesc =>
+      'Match into a sub-rule; mind the parentheses';
 
   @override
   String get ruleActionMatchDesc => 'Match all requests, no conditions needed';
@@ -2701,22 +2778,26 @@ class AppLocalizationsUk extends AppLocalizations {
   String get invalidNetworkContent => 'Only tcp or udp is supported';
 
   @override
-  String get invalidRangeContent => 'Enter numbers or ranges such as 80 or 8000-9000, separated by /';
+  String get invalidRangeContent =>
+      'Enter numbers or ranges such as 80 or 8000-9000, separated by /';
 
   @override
   String get invalidDscpContent => 'A DSCP mark cannot exceed 63';
 
   @override
-  String get invalidCidrContent => 'Enter an IP range in CIDR form such as 192.168.0.0/16';
+  String get invalidCidrContent =>
+      'Enter an IP range in CIDR form such as 192.168.0.0/16';
 
   @override
-  String get invalidPortRangeContent => 'Enter a port or a range such as 443 or 8000-9000';
+  String get invalidPortRangeContent =>
+      'Enter a port or a range such as 443 or 8000-9000';
 
   @override
   String get invalidHostContent => 'Enter a domain or an IP address';
 
   @override
-  String get invalidListenContent => 'Enter an address and port such as 0.0.0.0:1053';
+  String get invalidListenContent =>
+      'Enter an address and port such as 0.0.0.0:1053';
 
   @override
   String invalidProxy(Object proxyName) {
@@ -2741,13 +2822,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get locationPermission => 'Location permission';
 
   @override
-  String get locationPermissionDesc => 'The system requires location permission to read the Wi-Fi name. On Android choose \"Allow all the time\", otherwise the Wi-Fi name cannot be read while the app is in the background.';
+  String get locationPermissionDesc =>
+      'The system requires location permission to read the Wi-Fi name. On Android choose \"Allow all the time\", otherwise the Wi-Fi name cannot be read while the app is in the background.';
 
   @override
   String get excludeSsids => 'Exclude SSIDs';
 
   @override
-  String get excludeSsidsDesc => 'When connected to Wi-Fi with an excluded SSID, the app\'s running state switches automatically.';
+  String get excludeSsidsDesc =>
+      'When connected to Wi-Fi with an excluded SSID, the app\'s running state switches automatically.';
 
   @override
   String get ssidsEmpty => 'SSIDs are empty';
@@ -2756,7 +2839,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get onDemand => 'On demand';
 
   @override
-  String get locationPermissionDeniedMessage => 'Location permission was denied, so the current Wi-Fi name cannot be read. Please enable location permission manually in system settings.';
+  String get locationPermissionDeniedMessage =>
+      'Location permission was denied, so the current Wi-Fi name cannot be read. Please enable location permission manually in system settings.';
 
   @override
   String get addSsid => 'Add SSID';
@@ -2777,7 +2861,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get resourceUpdateInterval => 'Auto-update interval';
 
   @override
-  String get resourceUpdateIntervalTip => 'The auto-update interval must be greater than 0';
+  String get resourceUpdateIntervalTip =>
+      'The auto-update interval must be greater than 0';
 
   @override
   String get hours => 'hours';
@@ -2944,10 +3029,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get installedAppsPermissionRequired => 'App list permission required';
 
   @override
-  String get installedAppsPermissionDesc => 'This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.';
+  String get installedAppsPermissionDesc =>
+      'This system hides the installed app list until the permission is granted. Authorize it to configure the per-app proxy.';
 
   @override
-  String get installedAppsPermissionDeniedMessage => 'The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.';
+  String get installedAppsPermissionDeniedMessage =>
+      'The app list permission was denied, so installed apps cannot be listed. Please grant it manually in system settings.';
 
   @override
   String get outboundIp => 'Outbound IP';
@@ -3051,7 +3138,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get cameraPermissionRequired => 'Camera permission required';
 
   @override
-  String get cameraPermissionDesc => 'Allow camera access in system settings to scan QR codes, or choose a QR code image from the album.';
+  String get cameraPermissionDesc =>
+      'Allow camera access in system settings to scan QR codes, or choose a QR code image from the album.';
 
   @override
   String get cameraUnavailable => 'Camera unavailable';
@@ -3060,7 +3148,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get invalidProfileQrcode => 'This QR code doesn\'t contain a profile link';
+  String get invalidProfileQrcode =>
+      'This QR code doesn\'t contain a profile link';
 
   @override
   String get dnsQueries => 'DNS queries';
@@ -3096,13 +3185,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addCustomProxy => 'Add proxy';
 
   @override
-  String get definitionNotMap => 'The configuration must be a YAML mapping with a name and a type';
+  String get definitionNotMap =>
+      'The configuration must be a YAML mapping with a name and a type';
 
   @override
-  String get ruleTextInvalid => 'The rule must start with a supported type, such as DOMAIN,example.com,DIRECT';
+  String get ruleTextInvalid =>
+      'The rule must start with a supported type, such as DOMAIN,example.com,DIRECT';
 
   @override
-  String get ruleListInvalid => 'The rules must be a YAML list with one rule per item, such as - DOMAIN,example.com,DIRECT';
+  String get ruleListInvalid =>
+      'The rules must be a YAML list with one rule per item, such as - DOMAIN,example.com,DIRECT';
 
   @override
   String get shareLinksInvalid => 'No proxy could be read from the links';
@@ -3118,7 +3210,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get singleShareLinkOnly => 'Enter one link here; edit several from the quick edit of the list';
+  String get singleShareLinkOnly =>
+      'Enter one link here; edit several from the quick edit of the list';
 
   @override
   String get username => 'Username';
@@ -3170,7 +3263,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get customIssueNoProxySource => 'No proxies or proxy providers are selected, so the core rejects this group';
+  String get customIssueNoProxySource =>
+      'No proxies or proxy providers are selected, so the core rejects this group';
 
   @override
   String customIssueGroupLoop(Object path) {
@@ -3272,7 +3366,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get localImage => 'Local image';
 
   @override
-  String get iconSetsEmptyTip => 'No icon sets yet. Add them in Custom profile resources → Icon sets';
+  String get iconSetsEmptyTip =>
+      'No icon sets yet. Add them in Custom profile resources → Icon sets';
 
   @override
   String get outbound => 'Outbound';
@@ -3296,13 +3391,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get routingMark => 'Routing mark';
 
   @override
-  String get strictRouteDesc => 'With IPv6 off, strict route also blocks this device’s IPv6 connections.';
+  String get strictRouteDesc =>
+      'With IPv6 off, strict route also blocks this device’s IPv6 connections.';
 
   @override
   String get initFailed => 'Startup failed';
 
   @override
-  String get initFailedTip => 'LieNetwork ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
+  String get initFailedTip =>
+      'LieNetwork ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
 
   @override
   String get errorDetails => 'Error details';
@@ -3311,7 +3408,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get stackTrace => 'Stack trace';
 
   @override
-  String get clearDataAndExitTip => 'This deletes all profiles, settings, and local data, then closes the app. Open it again to start fresh.';
+  String get clearDataAndExitTip =>
+      'This deletes all profiles, settings, and local data, then closes the app. Open it again to start fresh.';
 
   @override
   String clearDataFailed(Object detail) {
@@ -3325,7 +3423,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get disableIcmpForwarding => 'Disable ICMP forwarding';
 
   @override
-  String get disableIcmpForwardingDesc => 'With ICMP forwarding disabled, ping no longer shows the real latency.';
+  String get disableIcmpForwardingDesc =>
+      'With ICMP forwarding disabled, ping no longer shows the real latency.';
 
   @override
   String get excludeInterface => 'Excluded interfaces';
@@ -3334,7 +3433,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get includeInterface => 'Included interfaces';
 
   @override
-  String get includeInterfaceDesc => 'Once set, excluded interfaces no longer apply.';
+  String get includeInterfaceDesc =>
+      'Once set, excluded interfaces no longer apply.';
 
   @override
   String get includeUid => 'Included user IDs';
@@ -3355,16 +3455,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get udpTimeoutDesc => 'The UDP timeout is in seconds.';
 
   @override
-  String get dnsHijackDesc => 'Without this entry, TUN hijacks every DNS query to port 53 (any:53).';
+  String get dnsHijackDesc =>
+      'Without this entry, TUN hijacks every DNS query to port 53 (any:53).';
 
   @override
-  String get tunOverrideDesc => 'Added entries override every profile; a custom profile’s own entries win.';
+  String get tunOverrideDesc =>
+      'Added entries override every profile; a custom profile’s own entries win.';
 
   @override
-  String get generalOverrideDesc => 'Added entries replace every profile’s own setting.';
+  String get generalOverrideDesc =>
+      'Added entries replace every profile’s own setting.';
 
   @override
-  String get profileTunSettingsDesc => 'For this profile only; wins over the TUN overrides in network settings.';
+  String get profileTunSettingsDesc =>
+      'For this profile only; wins over the TUN overrides in network settings.';
 
   @override
   String settingsCount(num count) {
@@ -3434,10 +3538,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get importConfigInvalid => 'This file is not a config that can be imported';
+  String get importConfigInvalid =>
+      'This file is not a config that can be imported';
 
   @override
-  String get importConfigReplaceTip => 'Importing replaces the proxy groups, rules and settings this profile has now';
+  String get importConfigReplaceTip =>
+      'Importing replaces the proxy groups, rules and settings this profile has now';
 
   @override
   String get networkName => 'Network name';
@@ -3650,7 +3756,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get maxStreamReceiveWindow => 'Max stream receive window';
 
   @override
-  String get initialConnectionReceiveWindow => 'Initial connection receive window';
+  String get initialConnectionReceiveWindow =>
+      'Initial connection receive window';
 
   @override
   String get maxConnectionReceiveWindow => 'Max connection receive window';
@@ -3739,10 +3846,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ageEncryptedProfile => 'Encrypted profile';
 
   @override
-  String get ageSecretKeyRequiredTip => 'This profile is encrypted with age and needs an age secret key to decrypt';
+  String get ageSecretKeyRequiredTip =>
+      'This profile is encrypted with age and needs an age secret key to decrypt';
 
   @override
-  String get currentOutboundDesc => 'Holds the start button and can\'t be removed';
+  String get currentOutboundDesc =>
+      'Holds the start button and can\'t be removed';
 
   @override
   String get running => 'Running';
@@ -3838,7 +3947,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get proxyGroupsAfterStart => 'Groups show up here once the core starts';
+  String get proxyGroupsAfterStart =>
+      'Groups show up here once the core starts';
 
   @override
   String get usedShort => 'used';
@@ -3895,7 +4005,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get connectionStats => 'Connection stats';
 
   @override
-  String get connectionStatsDesc => 'Live connections, recent requests and DNS queries';
+  String get connectionStatsDesc =>
+      'Live connections, recent requests and DNS queries';
 
   @override
   String get memoryInfoDesc => 'Memory the app and the core use';
@@ -3913,7 +4024,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statusExitAddress => 'Exit IP check';
 
   @override
-  String get statusExitAddressDesc => 'When off, the card shows the run time, profile and outbound mode';
+  String get statusExitAddressDesc =>
+      'When off, the card shows the run time, profile and outbound mode';
 
   @override
   String get statusStyleClassic => 'Classic';
@@ -3984,7 +4096,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get httpCapture => 'HTTP capture';
 
   @override
-  String get httpCaptureNoHosts => 'Nothing is recorded until hosts are added under Hostname.';
+  String get httpCaptureNoHosts =>
+      'Nothing is recorded until hosts are added under Hostname.';
 
   @override
   String get httpCaptureLimit => 'Maximum records';
@@ -4012,13 +4125,15 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get httpRequestsMissing => 'Requests made before capture was on, or since cleared, are not listed.';
+  String get httpRequestsMissing =>
+      'Requests made before capture was on, or since cleared, are not listed.';
 
   @override
   String get noHttpRequests => 'No requests yet';
 
   @override
-  String get noHttpRequestsHint => 'This connection is decrypted, and the HTTP requests on it will appear here';
+  String get noHttpRequestsHint =>
+      'This connection is decrypted, and the HTTP requests on it will appear here';
 
   @override
   String get httpRequestCleared => 'This request is no longer kept';
@@ -4090,7 +4205,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get copyResponseBody => 'Copy response body';
 
   @override
-  String get httpBodyProtobufGuess => 'Read as Protobuf without its schema: field numbers only, and the types are guesses.';
+  String get httpBodyProtobufGuess =>
+      'Read as Protobuf without its schema: field numbers only, and the types are guesses.';
 
   @override
   String get exportHar => 'Export HAR';
@@ -4105,10 +4221,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get httpExportPrivateTitle => 'Contains private data';
 
   @override
-  String get httpExportPrivate => 'A request can carry cookies, tokens, passwords and form contents. Check what you share, and with whom.';
+  String get httpExportPrivate =>
+      'A request can carry cookies, tokens, passwords and form contents. Check what you share, and with whom.';
 
   @override
-  String get mitmRuleCopiedForStash => 'This module is a Stash override, so the rule was copied for you to add by hand.';
+  String get mitmRuleCopiedForStash =>
+      'This module is a Stash override, so the rule was copied for you to add by hand.';
 
   @override
   String get binaryData => 'Binary data';
@@ -4125,7 +4243,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mitmEnableTip => 'LieNetwork will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
+  String get mitmEnableTip =>
+      'LieNetwork will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
 
   @override
   String get generateCertificate => 'Generate certificate';
@@ -4134,7 +4253,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get regenerateCertificate => 'Regenerate certificate';
 
   @override
-  String get regenerateCertificateTip => 'The new certificate replaces the current one, which LieNetwork takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
+  String get regenerateCertificateTip =>
+      'The new certificate replaces the current one, which LieNetwork takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
 
   @override
   String get exportCertificate => 'Export certificate';
@@ -4151,7 +4271,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mitmCertificateExportTip => 'Export it and trust it on the devices you want to decrypt.';
+  String get mitmCertificateExportTip =>
+      'Export it and trust it on the devices you want to decrypt.';
 
   @override
   String get mitmTrustReady => 'Trusted';
@@ -4166,13 +4287,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmTrustChecking => 'Checking…';
 
   @override
-  String get mitmCertificateAndroidReadyTip => 'Only apps that trust user certificates, mostly browsers, are decrypted.';
+  String get mitmCertificateAndroidReadyTip =>
+      'Only apps that trust user certificates, mostly browsers, are decrypted.';
 
   @override
-  String get mitmAndroidRootDesc => 'Without root, only apps that trust user certificates are decrypted.';
+  String get mitmAndroidRootDesc =>
+      'Without root, only apps that trust user certificates are decrypted.';
 
   @override
-  String get mitmCertificateLinuxTip => 'Flatpak browsers need the exported certificate imported by hand.';
+  String get mitmCertificateLinuxTip =>
+      'Flatpak browsers need the exported certificate imported by hand.';
 
   @override
   String mitmCertutilMissing(Object command) {
@@ -4204,19 +4328,24 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mitmSystemStoreFailed => 'Adding the certificate to the system\'s trusted roots failed';
+  String get mitmSystemStoreFailed =>
+      'Adding the certificate to the system\'s trusted roots failed';
 
   @override
-  String get mitmRootUntilReboot => 'No Magisk, KernelSU or APatch was found to keep the certificate. Install it again after the device restarts.';
+  String get mitmRootUntilReboot =>
+      'No Magisk, KernelSU or APatch was found to keep the certificate. Install it again after the device restarts.';
 
   @override
-  String get mitmRootPendingReboot => 'The certificate takes effect after the device restarts.';
+  String get mitmRootPendingReboot =>
+      'The certificate takes effect after the device restarts.';
 
   @override
-  String get mitmInstallSystemCaTip => 'Root was found, so the certificate goes into the system\'s trusted certificates as a LieNetwork MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
+  String get mitmInstallSystemCaTip =>
+      'Root was found, so the certificate goes into the system\'s trusted certificates as a LieNetwork MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
 
   @override
-  String get mitmInstallUserCaTip => 'No root was found, so the certificate can only be installed as a user certificate. Only apps that trust user certificates, mostly browsers, are decrypted; other apps fail on the hosts you list, so leave those hosts out. On Android 11 and later you finish the install yourself in system settings.';
+  String get mitmInstallUserCaTip =>
+      'No root was found, so the certificate can only be installed as a user certificate. Only apps that trust user certificates, mostly browsers, are decrypted; other apps fail on the hosts you list, so leave those hosts out. On Android 11 and later you finish the install yourself in system settings.';
 
   @override
   String mitmCertificateSavedTip(Object fileName) {
@@ -4248,7 +4377,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get removeCertificateSuccess => 'Certificate removed';
 
   @override
-  String get mitmSystemStoreRemoveFailed => 'Removing the certificate from the system\'s trusted roots failed';
+  String get mitmSystemStoreRemoveFailed =>
+      'Removing the certificate from the system\'s trusted roots failed';
 
   @override
   String get mitmRemoveInSettings => 'Remove in Settings';
@@ -4262,7 +4392,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmCannotRemove => 'Can\'t remove';
 
   @override
-  String get mitmRemoveSystemCertificateTip => 'The LieNetwork MITM CA root module added the certificate to the system. Allow LieNetwork root access in your root manager and try again, or remove the module there and restart.';
+  String get mitmRemoveSystemCertificateTip =>
+      'The LieNetwork MITM CA root module added the certificate to the system. Allow LieNetwork root access in your root manager and try again, or remove the module there and restart.';
 
   @override
   String get mitmDecryptHost => 'Decrypt this host';
@@ -4273,7 +4404,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mitmClientRefusedCertificate => 'The client refused the certificate. Install the CA, or exclude this host if the app pins its certificate.';
+  String get mitmClientRefusedCertificate =>
+      'The client refused the certificate. Install the CA, or exclude this host if the app pins its certificate.';
 
   @override
   String get mitmExcludeHost => 'Exclude from decryption';
@@ -4311,7 +4443,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmModule => 'Module';
 
   @override
-  String get mitmModuleInvalid => 'This is not a Surge module, a Loon plugin, a Quantumult X snippet or a Stash override';
+  String get mitmModuleInvalid =>
+      'This is not a Surge module, a Loon plugin, a Quantumult X snippet or a Stash override';
 
   @override
   String get arguments => 'Arguments';
@@ -4326,7 +4459,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmModuleRulesDesc => 'Matched before the profile’s rules.';
 
   @override
-  String get mitmRequestRulesDesc => 'URL-REGEX and USER-AGENT rules run as URL rewrites, on HTTPS only for listed hosts.';
+  String get mitmRequestRulesDesc =>
+      'URL-REGEX and USER-AGENT rules run as URL rewrites, on HTTPS only for listed hosts.';
 
   @override
   String mitmActionModule(Object module) {
@@ -4352,7 +4486,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmModuleRiskTitle => 'Turn on this module?';
 
   @override
-  String get mitmNetworkRisk => 'While on, it overrides these network settings.';
+  String get mitmNetworkRisk =>
+      'While on, it overrides these network settings.';
 
   @override
   String mitmSkipVerifyRisk(Object hosts) {
@@ -4365,7 +4500,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mitmClientSourceTunTip => 'With TUN on, include its address to decrypt this device’s apps.';
+  String get mitmClientSourceTunTip =>
+      'With TUN on, include its address to decrypt this device’s apps.';
 
   @override
   String get mitmNetworkChanges => 'Network settings';
@@ -4408,31 +4544,40 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmSkipRule => 'This rule type is not supported';
 
   @override
-  String get mitmSkipFinalRule => 'Module rules go first, so a final rule would hide every rule after it';
+  String get mitmSkipFinalRule =>
+      'Module rules go first, so a final rule would hide every rule after it';
 
   @override
-  String get mitmSkipDeviceRule => 'This rule needs device or network details LieNetwork cannot read';
+  String get mitmSkipDeviceRule =>
+      'This rule needs device or network details LieNetwork cannot read';
 
   @override
-  String get mitmSkipRequirement => 'This line’s requirement is not met on this device';
+  String get mitmSkipRequirement =>
+      'This line’s requirement is not met on this device';
 
   @override
-  String get mitmSkipManagedCa => 'LieNetwork manages the CA certificate; a module cannot change it';
+  String get mitmSkipManagedCa =>
+      'LieNetwork manages the CA certificate; a module cannot change it';
 
   @override
-  String get mitmSkipProxies => 'A module cannot change proxies or proxy groups';
+  String get mitmSkipProxies =>
+      'A module cannot change proxies or proxy groups';
 
   @override
-  String get mitmSkipAppOnly => 'A feature of the app this was written for that LieNetwork does not have';
+  String get mitmSkipAppOnly =>
+      'A feature of the app this was written for that LieNetwork does not have';
 
   @override
-  String get mitmSkipReflect => 'LieNetwork cannot send packets back to their sender';
+  String get mitmSkipReflect =>
+      'LieNetwork cannot send packets back to their sender';
 
   @override
-  String get mitmSkipSkipVerifyAll => 'Certificate checks are not turned off for every host';
+  String get mitmSkipSkipVerifyAll =>
+      'Certificate checks are not turned off for every host';
 
   @override
-  String get mitmSkipRelativeData => 'The file this line names is not attached; use a URL or attach it';
+  String get mitmSkipRelativeData =>
+      'The file this line names is not attached; use a URL or attach it';
 
   @override
   String get mitmSkipUnreadable => 'This line cannot be read';
@@ -4441,19 +4586,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmSkipNoSection => 'This line is outside any section';
 
   @override
-  String get mitmSkipRequirementUnreadable => 'This line’s requirement cannot be read';
+  String get mitmSkipRequirementUnreadable =>
+      'This line’s requirement cannot be read';
 
   @override
   String get mitmSkipPolicy => 'This rule’s policy names nothing';
 
   @override
-  String get mitmSkipNestedRuleSet => 'A rule set cannot include another rule set';
+  String get mitmSkipNestedRuleSet =>
+      'A rule set cannot include another rule set';
 
   @override
   String get mitmSkipCondition => 'This condition cannot be tested';
 
   @override
-  String get mitmSkipRuntimeValue => 'This line needs a value only the request at hand has';
+  String get mitmSkipRuntimeValue =>
+      'This line needs a value only the request at hand has';
 
   @override
   String get mitmResources => 'Remote files';
@@ -4468,10 +4616,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmResourceMissing => 'Not downloaded yet';
 
   @override
-  String get mitmFetchDns => 'Download failed: the host name could not be resolved';
+  String get mitmFetchDns =>
+      'Download failed: the host name could not be resolved';
 
   @override
-  String get mitmFetchTls => 'Download failed: the secure connection could not be set up';
+  String get mitmFetchTls =>
+      'Download failed: the secure connection could not be set up';
 
   @override
   String get mitmFetchTimeout => 'Download failed: the server took too long';
@@ -4500,7 +4650,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mitmAttachments => 'Attachments';
 
   @override
-  String get mitmAttachmentsDesc => 'Lines refer to attachments by file name, as in script-path=a.js.';
+  String get mitmAttachmentsDesc =>
+      'Lines refer to attachments by file name, as in script-path=a.js.';
 
   @override
   String mitmFileTooLarge(Object size) {
@@ -4550,16 +4701,19 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count modules got updates with scripts or network changes you have not agreed to',
+      other:
+          '$count modules got updates with scripts or network changes you have not agreed to',
     );
     return '$_temp0';
   }
 
   @override
-  String get mitmScriptRisk => 'Its scripts read and change the traffic of the hosts they match, cookies and tokens included, and can send requests of their own. Turn it on only if you trust where it comes from. Once on, its updates take effect without asking again.';
+  String get mitmScriptRisk =>
+      'Its scripts read and change the traffic of the hosts they match, cookies and tokens included, and can send requests of their own. Turn it on only if you trust where it comes from. Once on, its updates take effect without asking again.';
 
   @override
-  String get mitmModuleUnreadableRisk => 'The module file could not be read, so what it changes is unknown. Turn it on only if you trust where it comes from.';
+  String get mitmModuleUnreadableRisk =>
+      'The module file could not be read, so what it changes is unknown. Turn it on only if you trust where it comes from.';
 
   @override
   String get mitmModuleHostsUnread => 'Couldn\'t read this module\'s hosts';
@@ -4594,7 +4748,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get liveStatusTest => 'Live status cards test';
 
   @override
-  String get updateDownloadStarted => 'Downloading the update. Follow its progress on the dashboard.';
+  String get updateDownloadStarted =>
+      'Downloading the update. Follow its progress on the dashboard.';
 
   @override
   String get updateReady => 'Update ready';
@@ -4618,67 +4773,87 @@ class AppLocalizationsUk extends AppLocalizations {
   String get stopDownload => 'Stop';
 
   @override
-  String get updateInstallFailed => 'The update could not be installed. You can download it from the release page instead.';
+  String get updateInstallFailed =>
+      'The update could not be installed. You can download it from the release page instead.';
 
   @override
-  String get updateNotVerified => 'The downloaded update could not be verified.';
+  String get updateNotVerified =>
+      'The downloaded update could not be verified.';
 
   @override
-  String get updateRestartTip => 'LieNetwork closes to install the update and opens again when it is done.';
+  String get updateRestartTip =>
+      'LieNetwork closes to install the update and opens again when it is done.';
 
   @override
   String get updateDownloadFailed => 'The update could not be downloaded.';
 
   @override
-  String get updateBackgroundHint => 'Можна закрити це вікно. Завантаження триватиме у фоновому режимі.';
+  String get updateBackgroundHint =>
+      'Можна закрити це вікно. Завантаження триватиме у фоновому режимі.';
 
   @override
-  String get updateInstallPermission => 'У налаштуваннях дозвольте LieNetwork установлювати невідомі застосунки. Потім поверніться й знову натисніть «Установити оновлення».';
+  String get updateInstallPermission =>
+      'У налаштуваннях дозвольте LieNetwork установлювати невідомі застосунки. Потім поверніться й знову натисніть «Установити оновлення».';
 
   @override
-  String get updateInstallBlocked => 'Android заблокував установлення. Перевірте обмеження пристрою або відкрийте сторінку випуску.';
+  String get updateInstallBlocked =>
+      'Android заблокував установлення. Перевірте обмеження пристрою або відкрийте сторінку випуску.';
 
   @override
-  String get updateIncompatibleApk => 'Цей APK не може оновити встановлену програму. Перевірте версію та архітектуру пристрою на сторінці випуску.';
+  String get updateIncompatibleApk =>
+      'Цей APK не може оновити встановлену програму. Перевірте версію та архітектуру пристрою на сторінці випуску.';
 
   @override
-  String get updateStorageFull => 'Бракує місця для оновлення. Звільніть місце й повторіть спробу.';
+  String get updateStorageFull =>
+      'Бракує місця для оновлення. Звільніть місце й повторіть спробу.';
 
   @override
-  String get updateFileMissing => 'The update file is not in the release. Download it from the release page.';
+  String get updateFileMissing =>
+      'The update file is not in the release. Download it from the release page.';
 
   @override
-  String get defaultNameserverDesc => 'Resolves the hostnames of the other DNS servers. Use IP addresses only.';
+  String get defaultNameserverDesc =>
+      'Resolves the hostnames of the other DNS servers. Use IP addresses only.';
 
   @override
-  String get nameserverDesc => 'The default DNS servers, such as 223.5.5.5, tls://1.1.1.1 or https://dns.google/dns-query.';
+  String get nameserverDesc =>
+      'The default DNS servers, such as 223.5.5.5, tls://1.1.1.1 or https://dns.google/dns-query.';
 
   @override
-  String get fallbackDesc => 'Used instead of Nameserver when the fallback filter treats its answer as polluted.';
+  String get fallbackDesc =>
+      'Used instead of Nameserver when the fallback filter treats its answer as polluted.';
 
   @override
-  String get proxyServerNameserverDesc => 'Resolves proxy server hostnames only.';
+  String get proxyServerNameserverDesc =>
+      'Resolves proxy server hostnames only.';
 
   @override
-  String get proxyServerNameserverPolicyDesc => 'Matching proxy server hostnames use the DNS server given here instead of Proxy Server Nameserver.';
+  String get proxyServerNameserverPolicyDesc =>
+      'Matching proxy server hostnames use the DNS server given here instead of Proxy Server Nameserver.';
 
   @override
-  String get directNameserverDesc => 'Resolves domains for connections that go direct.';
+  String get directNameserverDesc =>
+      'Resolves domains for connections that go direct.';
 
   @override
-  String get nameserverPolicyDesc => 'Matching domains use the DNS server given here instead of Nameserver and Fallback.';
+  String get nameserverPolicyDesc =>
+      'Matching domains use the DNS server given here instead of Nameserver and Fallback.';
 
   @override
-  String get fakeipFilterDesc => 'These domains get real IPs instead of Fake-IPs. In whitelist mode, only they get Fake-IPs.';
+  String get fakeipFilterDesc =>
+      'These domains get real IPs instead of Fake-IPs. In whitelist mode, only they get Fake-IPs.';
 
   @override
-  String get fallbackFilterGeositeDesc => 'Domains in these GeoSite categories are resolved by Fallback directly.';
+  String get fallbackFilterGeositeDesc =>
+      'Domains in these GeoSite categories are resolved by Fallback directly.';
 
   @override
-  String get fallbackFilterIpcidrDesc => 'When Nameserver returns an IP in these ranges, the Fallback answer is used.';
+  String get fallbackFilterIpcidrDesc =>
+      'When Nameserver returns an IP in these ranges, the Fallback answer is used.';
 
   @override
-  String get fallbackFilterDomainDesc => 'These domains are resolved by Fallback directly.';
+  String get fallbackFilterDomainDesc =>
+      'These domains are resolved by Fallback directly.';
 
   @override
   String get liveStatus => 'Live status';
@@ -4687,7 +4862,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get coreDisconnected => 'Core disconnected';
 
   @override
-  String get serviceStillRunning => 'The service is still running. Reconnect to the core to manage it.';
+  String get serviceStillRunning =>
+      'The service is still running. Reconnect to the core to manage it.';
 
   @override
   String get coreStopped => 'Core stopped';
@@ -4701,7 +4877,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get coreUnavailableTip => 'The core is not running. Try again once it has started.';
+  String get coreUnavailableTip =>
+      'The core is not running. Try again once it has started.';
 
   @override
   String mixedPortReset(Object value, Object port) {
@@ -4794,16 +4971,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get faultAddressInUse => 'The address is already in use.';
 
   @override
-  String get faultAddressNotAvailable => 'The address is not available on this device.';
+  String get faultAddressNotAvailable =>
+      'The address is not available on this device.';
 
   @override
   String get faultPermissionDenied => 'Permission denied.';
 
   @override
-  String get tunStartFailed => 'TUN could not start and will not be tried again in this run.';
+  String get tunStartFailed =>
+      'TUN could not start and will not be tried again in this run.';
 
   @override
-  String get vpnPermissionNotGranted => 'VPN permission was not granted, so the VPN did not start. An always-on VPN set for another app also blocks it.';
+  String get vpnPermissionNotGranted =>
+      'VPN permission was not granted, so the VPN did not start. An always-on VPN set for another app also blocks it.';
 
   @override
   String get vpnServiceStartFailed => 'The VPN service could not start.';
@@ -4845,7 +5025,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get selectHttpRequest => 'Select a request';
 
   @override
-  String get selectHttpRequestHint => 'Its request, response and timing appear here';
+  String get selectHttpRequestHint =>
+      'Its request, response and timing appear here';
 
   @override
   String httpConditionShows(String count) {
@@ -4858,7 +5039,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get httpConditionTip => 'Conditions on one field match any of them, on different fields all.';
+  String get httpConditionTip =>
+      'Conditions on one field match any of them, on different fields all.';
 
   @override
   String get meshNetworks => 'Mesh network';
@@ -4887,7 +5069,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetThisDevice => 'This device';
 
   @override
-  String get tailnetEnableHint => 'Enable Tailscale to connect to devices on your network.';
+  String get tailnetEnableHint =>
+      'Enable Tailscale to connect to devices on your network.';
 
   @override
   String get tailnetWaiting => 'Waiting for service';
@@ -4899,13 +5082,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetNewLink => 'Get a new link';
 
   @override
-  String get tailnetStartHint => 'Tailscale will connect automatically when the LieNetwork service starts.';
+  String get tailnetStartHint =>
+      'Tailscale will connect automatically when the LieNetwork service starts.';
 
   @override
-  String get tailnetRetryHint => 'Retrying checks the Tailscale status again without restarting the connection.';
+  String get tailnetRetryHint =>
+      'Retrying checks the Tailscale status again without restarting the connection.';
 
   @override
-  String get tailnetFailureHint => 'Check your network connection and control server address.';
+  String get tailnetFailureHint =>
+      'Check your network connection and control server address.';
 
   @override
   String get tailnetWatchFailed => 'Could not read the network status';
@@ -4947,7 +5133,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get tailnetCheckExit => 'Check the current exit node before trying again.';
+  String get tailnetCheckExit =>
+      'Check the current exit node before trying again.';
 
   @override
   String get tailnetRouting => 'Routing';
@@ -4971,13 +5158,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetReconnectTip => 'Tailscale will disconnect and reconnect.';
 
   @override
-  String get tailnetMayInterrupt => 'This may interrupt the current Tailscale connection.';
+  String get tailnetMayInterrupt =>
+      'This may interrupt the current Tailscale connection.';
 
   @override
-  String get tailnetJoinAgain => 'Tailscale will restart the connection process. You may need to sign in or request approval again.';
+  String get tailnetJoinAgain =>
+      'Tailscale will restart the connection process. You may need to sign in or request approval again.';
 
   @override
-  String get tailnetStopTip => 'Any active Tailscale connection will end. This device won’t reconnect automatically.';
+  String get tailnetStopTip =>
+      'Any active Tailscale connection will end. This device won’t reconnect automatically.';
 
   @override
   String get tailnetSignInAgain => 'You may need to sign in again.';
@@ -5004,7 +5194,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetFailed => 'Error';
 
   @override
-  String get meshTunOffNote => 'Without TUN, only apps that use the proxy can reach this network.';
+  String get meshTunOffNote =>
+      'Without TUN, only apps that use the proxy can reach this network.';
 
   @override
   String get signIn => 'Sign in';
@@ -5024,10 +5215,12 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get meshExitNodeNote => 'The exit node only carries traffic that rules or proxy groups send to TAILSCALE.';
+  String get meshExitNodeNote =>
+      'The exit node only carries traffic that rules or proxy groups send to TAILSCALE.';
 
   @override
-  String get meshSubnetBypassNote => 'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through LieNetwork.';
+  String get meshSubnetBypassNote =>
+      'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through LieNetwork.';
 
   @override
   String get deviceName => 'Device name';
@@ -5044,7 +5237,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get optionalUsesOfficialControl => 'Optional, empty uses official Tailscale';
+  String get optionalUsesOfficialControl =>
+      'Optional, empty uses official Tailscale';
 
   @override
   String get ephemeralDevice => 'Ephemeral device';
@@ -5056,10 +5250,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get signOut => 'Sign out';
 
   @override
-  String get signOutTailscaleTip => 'This device leaves the tailnet until you sign in again.';
+  String get signOutTailscaleTip =>
+      'This device leaves the tailnet until you sign in again.';
 
   @override
-  String get signOutAuthKeyTip => 'This node’s auth key won’t be used automatically again on this device.';
+  String get signOutAuthKeyTip =>
+      'This node’s auth key won’t be used automatically again on this device.';
 
   @override
   String onlineDevices(Object count) {
@@ -5102,13 +5298,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetConnectingTitle => 'Connecting to Tailscale';
 
   @override
-  String get tailnetConnectingDesc => 'Getting network details from the control server.';
+  String get tailnetConnectingDesc =>
+      'Getting network details from the control server.';
 
   @override
   String get tailnetSignInTitle => 'Sign in to Tailscale';
 
   @override
-  String get tailnetSignInDesc => 'It connects once you finish signing in in the browser.';
+  String get tailnetSignInDesc =>
+      'It connects once you finish signing in in the browser.';
 
   @override
   String get tailnetSignInPending => 'Getting sign-in link…';
@@ -5117,7 +5315,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tailnetApprovalTitle => 'Waiting for admin approval';
 
   @override
-  String get tailnetApprovalDesc => 'You are signed in. It connects once an admin approves this device.';
+  String get tailnetApprovalDesc =>
+      'You are signed in. It connects once an admin approves this device.';
 
   @override
   String get tailnetFailedTitle => 'Tailscale could not connect';
@@ -5139,27 +5338,32 @@ class AppLocalizationsUk extends AppLocalizations {
   String get trustSubscription => 'Trust this subscription';
 
   @override
-  String get trustSubscriptionDesc => 'A trusted subscription keeps its inbounds, which may be open to your local network without authentication. Trust only your own config or a source you trust.';
+  String get trustSubscriptionDesc =>
+      'A trusted subscription keeps its inbounds, which may be open to your local network without authentication. Trust only your own config or a source you trust.';
 
   @override
   String ignoredInbounds(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count inbounds of this subscription were ignored. You can trust the subscription in its settings.',
-      one: '1 inbound of this subscription was ignored. You can trust the subscription in its settings.',
+      other:
+          '$count inbounds of this subscription were ignored. You can trust the subscription in its settings.',
+      one:
+          '1 inbound of this subscription was ignored. You can trust the subscription in its settings.',
     );
     return '$_temp0';
   }
 
   @override
-  String get subExpiredNotice => 'Зрок дії вашей підпізкі ізтёк. Езлі вы уже продлабо, то обновіте підпізку.';
+  String get subExpiredNotice =>
+      'Зрок дії вашей підпізкі ізтёк. Езлі вы уже продлабо, то обновіте підпізку.';
 
   @override
   String get matchTargetTitle => 'Цель MATCH';
 
   @override
-  String get batteryOptimizationStatusTip => 'Із-за зізтемных ограніченій во чаз рабвіды невозможно корректно получіть зтатуз оптімізаціі батареі';
+  String get batteryOptimizationStatusTip =>
+      'Із-за зізтемных ограніченій во чаз рабвіды невозможно корректно получіть зтатуз оптімізаціі батареі';
 
   @override
   String get personalAccount => 'Особистий кабінет';
@@ -5171,13 +5375,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addressHelp => 'Адрезі зервера WebDAV';
 
   @override
-  String get proxyGroupNameEmpty => 'Названіе группы прокзі не может быть пузтым';
+  String get proxyGroupNameEmpty =>
+      'Названіе группы прокзі не может быть пузтым';
 
   @override
   String get statusMonitors => '// МОНІТОРЫ';
 
   @override
-  String get appendSystemDnsTip => 'Прінудітельно добавлять зізтемній DNS в конфігурацію';
+  String get appendSystemDnsTip =>
+      'Прінудітельно добавлять зізтемній DNS в конфігурацію';
 
   @override
   String get scanQrCode => 'Сканувати QR-код';
@@ -5222,10 +5428,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get crashlytics => 'Аналітіка збоев';
 
   @override
-  String get noAddedRulesYet => 'Правіл пока нет. Добавьте домен або додаток выше.';
+  String get noAddedRulesYet =>
+      'Правіл пока нет. Добавьте домен або додаток выше.';
 
   @override
-  String get proxyGroupDetectedAbnormal => 'Обнаружены відклоненія в текущей группе прокзі';
+  String get proxyGroupDetectedAbnormal =>
+      'Обнаружены відклоненія в текущей группе прокзі';
 
   @override
   String get checkUpdates => 'Перевіріті оновлення';
@@ -5355,7 +5563,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get routeAddressDesc => 'Назтроіть прозлушіваемые адрезіа маршрутов';
 
   @override
-  String get backupAndRestoreDesc => 'Зінхронізація даніх через WebDAV або файлы';
+  String get backupAndRestoreDesc =>
+      'Зінхронізація даніх через WebDAV або файлы';
 
   @override
   String get basicConfigDesc => 'Глобальное ізмененіе базовой конфігураціі';
@@ -5373,7 +5582,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get neutralScheme => 'Нейтральная';
 
   @override
-  String get subscriptionRequiredDesc => 'Для користування сервісом додайте посилання на вашу підписку';
+  String get subscriptionRequiredDesc =>
+      'Для користування сервісом додайте посилання на вашу підписку';
 
   @override
   String get speedtestDownload => 'Завантаження';
@@ -5382,7 +5592,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get application => 'Додаток';
 
   @override
-  String get notificationCardDesc => 'Показувати швидкість, сервер і пінг у кастомній картці';
+  String get notificationCardDesc =>
+      'Показувати швидкість, сервер і пінг у кастомній картці';
 
   @override
   String get insertSubscriptionUrl => 'Вставити посилання';
@@ -5391,7 +5602,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get restoreFromFileDesc => 'Воззтановіть дані із файла';
 
   @override
-  String get proxyDetectedAbnormal => 'Обнаружены відклоненія в выбранных прокзі';
+  String get proxyDetectedAbnormal =>
+      'Обнаружены відклоненія в выбранных прокзі';
 
   @override
   String get latestVersionInstalled => 'У ваз узтановлена озтання верзія';
@@ -5412,7 +5624,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get liveNotificationTypeUsername => 'Ім\'я користувача';
 
   @override
-  String get scriptModeDesc => 'Режім зкріпта: ізпользует внешніе зкріпты-разшіренія для переопределенія конфігураціі в одін клік';
+  String get scriptModeDesc =>
+      'Режім зкріпта: ізпользует внешніе зкріпты-разшіренія для переопределенія конфігураціі в одін клік';
 
   @override
   String get supportMessengerMaxSubtitle => 'Напізать в MAX';
@@ -5427,7 +5640,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get updateCheckError => 'Не удалозь перевіріті оновлення';
 
   @override
-  String get proxyProvidersNotEmpty => 'Провайдеры прокзі не могут быть пузтымі';
+  String get proxyProvidersNotEmpty =>
+      'Провайдеры прокзі не могут быть пузтымі';
 
   @override
   String get overrideAction => 'Перевизначення';
@@ -5451,7 +5665,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get subscriptionFoundInClipboard => 'Найдена підпізка в буфере обмена';
 
   @override
-  String get proxyProviderDetectedAbnormal => 'Обнаружены відклоненія в выбранных провайдерах прокзі';
+  String get proxyProviderDetectedAbnormal =>
+      'Обнаружены відклоненія в выбранных провайдерах прокзі';
 
   @override
   String get hotkeyConflict => 'Конфлікт горячіх клавіш';
@@ -5466,10 +5681,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get streakRuleTitle => 'Правила вогняного стріку';
 
   @override
-  String get autoCloseConnectionsDesc => 'Автоматічно закрывать з\'єднання позле змены узла';
+  String get autoCloseConnectionsDesc =>
+      'Автоматічно закрывать з\'єднання позле змены узла';
 
   @override
-  String get crashlyticsTip => 'Прі включеніі в злучае збоя додаткі автоматічно загружаютзя логі збоя без конфіденціальной інформаціі';
+  String get crashlyticsTip =>
+      'Прі включеніі в злучае збоя додаткі автоматічно загружаютзя логі збоя без конфіденціальной інформаціі';
 
   @override
   String get preferH3Desc => 'Предпочітать HTTP/3 для DoH';
@@ -5514,13 +5731,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get speedtestTestingUpload => 'Віддача (Upload)...';
 
   @override
-  String get aboutAppDesc => 'Пріватный VPN для защіты даніх і анонімнозті в мережі на првідоколе VLESS і Hysteria2.';
+  String get aboutAppDesc =>
+      'Пріватный VPN для защіты даніх і анонімнозті в мережі на првідоколе VLESS і Hysteria2.';
 
   @override
   String get lieNetSettingsDesc => 'Параметрі зповіщень і перзоналізаціі';
 
   @override
-  String get liveNotificationCustomTextDesc => 'Текст, що відображається в Live-сповіщенні';
+  String get liveNotificationCustomTextDesc =>
+      'Текст, що відображається в Live-сповіщенні';
 
   @override
   String get liveNotificationCustomText => 'Власний текст';
@@ -5535,7 +5754,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dataUsed => 'ІЗПОЛЬЗОВАНО';
 
   @override
-  String get showNotificationStopActionDesc => 'Показывать кнопку озтановкі в позтоянном уведомленіі. Відключіте, езлі із-за неё зізтема взегда разворачівает зповіщення';
+  String get showNotificationStopActionDesc =>
+      'Показывать кнопку озтановкі в позтоянном уведомленіі. Відключіте, езлі із-за неё зізтема взегда разворачівает зповіщення';
 
   @override
   String streakMilestoneCongrats(Object count) {
@@ -5561,7 +5781,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importFromURL => 'Імпорт із URL';
 
   @override
-  String get subscriptionFromClipboardHint => 'Із буфера обмена, по ззылке або QR-коду';
+  String get subscriptionFromClipboardHint =>
+      'Із буфера обмена, по ззылке або QR-коду';
 
   @override
   String get speedtestStart => 'Запузтіть тезт';
@@ -5579,10 +5800,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get speedtestUpload => 'Віддача';
 
   @override
-  String get streakRuleTime => '• Вогник оновлюється щодня о 00:00 за МСК (12:00 AM UTC+3).';
+  String get streakRuleTime =>
+      '• Вогник оновлюється щодня о 00:00 за МСК (12:00 AM UTC+3).';
 
   @override
-  String get streakInactiveToday => 'Вогник згас. Підключіться до 00:00 МСК, щоб запалити його!';
+  String get streakInactiveToday =>
+      'Вогник згас. Підключіться до 00:00 МСК, щоб запалити його!';
 
   @override
   String streakRestoresLeft(Object count) {
@@ -5617,10 +5840,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overrideDns => 'Переопределіть DNS';
 
   @override
-  String get accessControlDesc => 'Виберіть додатки, які будуть використовувати VPN';
+  String get accessControlDesc =>
+      'Виберіть додатки, які будуть використовувати VPN';
 
   @override
-  String get subExpireReminder3d => 'Залішілозя 3 дня. Езлі вы уже продлабо, то обновіте підпізку.';
+  String get subExpireReminder3d =>
+      'Залішілозя 3 дня. Езлі вы уже продлабо, то обновіте підпізку.';
 
   @override
   String get closeConnections => 'Закріваті з\'єднання';
@@ -5635,7 +5860,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get geoipCode => 'Код GeoIP';
 
   @override
-  String get vpnEnableDesc => 'Автоматічно направляет везь зізтемній трафік через VpnService';
+  String get vpnEnableDesc =>
+      'Автоматічно направляет везь зізтемній трафік через VpnService';
 
   @override
   String get speedtestUnitMs => 'мз';
@@ -5659,10 +5885,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noRecords => 'Запізей пока нет';
 
   @override
-  String get liveNotificationTypeSpeedDown => 'Швидкість завантаження (Download)';
+  String get liveNotificationTypeSpeedDown =>
+      'Швидкість завантаження (Download)';
 
   @override
-  String get statusAllSystemsOperationalDesc => 'Взе зервері в зтатузе «Дозтупен»';
+  String get statusAllSystemsOperationalDesc =>
+      'Взе зервері в зтатузе «Дозтупен»';
 
   @override
   String get accountStatus => 'ЗТАТУЗ';
@@ -5671,7 +5899,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get geoAutoUpdate => 'Автооновлення';
 
   @override
-  String get overrideDnsDesc => 'Прі включеніі налаштування DNS профіля переопределяютзя';
+  String get overrideDnsDesc =>
+      'Прі включеніі налаштування DNS профіля переопределяютзя';
 
   @override
   String get minimizeOnExitDesc => 'Згортати в трей при закритті вікна';
@@ -5692,10 +5921,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get overrideScript => 'Зкріпт переопределенія';
 
   @override
-  String get autoCheckUpdateDesc => 'Автоматічно проверять оновлення прі запузке додаткі';
+  String get autoCheckUpdateDesc =>
+      'Автоматічно проверять оновлення прі запузке додаткі';
 
   @override
-  String get speedtestNoDataError => 'Не вдалося виміряти швидкість: немає відповіді від сервера';
+  String get speedtestNoDataError =>
+      'Не вдалося виміряти швидкість: немає відповіді від сервера';
 
   @override
   String get subRuleNotEmpty => 'Подправіло не может быть пузтым';
@@ -5713,7 +5944,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get hallOfFameHeader => '// Зал Злавы — общій донат';
 
   @override
-  String get subExpireReminder1d => 'Озталзя 1 день. Езлі вы уже продлабо, то обновіте підпізку.';
+  String get subExpireReminder1d =>
+      'Озталзя 1 день. Езлі вы уже продлабо, то обновіте підпізку.';
 
   @override
   String get allowLanDesc => 'Дозволити іншим пристроям підключатися';
@@ -5725,13 +5957,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get tabAnimationDesc => 'Дейзтвует только в мобільном віде';
 
   @override
-  String get findProcessModeDesc => 'Прі включеніі возможна небольшая пвідеря проізводітельнозті';
+  String get findProcessModeDesc =>
+      'Прі включеніі возможна небольшая пвідеря проізводітельнозті';
 
   @override
   String get defaultNameserver => 'DNS-зервер за замовчуванням';
 
   @override
-  String get proxyNameserverDesc => 'Ізпользуетзя для разрешенія доменов прокзі-узлов';
+  String get proxyNameserverDesc =>
+      'Ізпользуетзя для разрешенія доменов прокзі-узлов';
 
   @override
   String get noExpiration => '∞ Беззрочно';
@@ -5755,7 +5989,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get toggleLabel => 'Переключіть подпізі';
 
   @override
-  String get subExpireReminder1h => 'Озталзя 1 чаз. Езлі вы уже продлабо, то обновіте підпізку.';
+  String get subExpireReminder1h =>
+      'Озталзя 1 чаз. Езлі вы уже продлабо, то обновіте підпізку.';
 
   @override
   String get speedtest => 'Тезт швідкозті';
@@ -5764,16 +5999,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get geodataLoader => 'Geo: экономія памяті';
 
   @override
-  String get onlyStatisticsProxyDesc => 'Прі включеніі учітываетзя только трафік через прокзі';
+  String get onlyStatisticsProxyDesc =>
+      'Прі включеніі учітываетзя только трафік через прокзі';
 
   @override
-  String get liveNotificationTypeDesc => 'Виберіть, що відображати у рядку стану';
+  String get liveNotificationTypeDesc =>
+      'Виберіть, що відображати у рядку стану';
 
   @override
   String get dataChangedSave => 'Обнаружены ізмененія даніх. Зберегті іх?';
 
   @override
-  String get overwriteTypeCustomDesc => 'Корізтувачзкій режім: полная налаштування групп прокзі і правіл';
+  String get overwriteTypeCustomDesc =>
+      'Корізтувачзкій режім: полная налаштування групп прокзі і правіл';
 
   @override
   String get ruleDomain => 'Домен';
@@ -5804,7 +6042,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get addProxies => 'Добавіть прокзі';
 
   @override
-  String get dataCollectionContent => 'Это додаток ізпользует Firebase Crashlytics для збора інформаціі о збоях, чтобы повызіть зтабільнозть.\nЗобіраемые дані включают зведенія об узтройзтве і подробнозті збоя і не зодержат лічных конфіденціальных даніх.\nЭту функцію можно відключіті в налаштуваннях.';
+  String get dataCollectionContent =>
+      'Это додаток ізпользует Firebase Crashlytics для збора інформаціі о збоях, чтобы повызіть зтабільнозть.\nЗобіраемые дані включают зведенія об узтройзтве і подробнозті збоя і не зодержат лічных конфіденціальных даніх.\nЭту функцію можно відключіті в налаштуваннях.';
 
   @override
   String get themeDesc => 'Налаштування зовнішнього вигляду';
@@ -5831,10 +6070,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get noSubscriptionFound => 'Підпізка не добавлена';
 
   @override
-  String get excludeDesc => 'Зкрывать додаток із недавніх задач, когда оно в фоне';
+  String get excludeDesc =>
+      'Зкрывать додаток із недавніх задач, когда оно в фоне';
 
   @override
-  String get allowBypassDesc => 'Прі включеніі неквідорые додаткі змогут обходіть VPN';
+  String get allowBypassDesc =>
+      'Прі включеніі неквідорые додаткі змогут обходіть VPN';
 
   @override
   String get loopbackDesc => 'Для знятія ограніченія loopback у UWP-додатків';
@@ -5846,13 +6087,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get multipleValuesTip => 'Разделяйте незколько значеній запятымі';
 
   @override
-  String get tcpConcurrentDesc => 'Прі включеніі разрешает параллельные TCP-подключенія';
+  String get tcpConcurrentDesc =>
+      'Прі включеніі разрешает параллельные TCP-подключенія';
 
   @override
   String get uk => 'Українська';
 
   @override
-  String get geodataLoaderDesc => 'Прі включеніі ізпользуетзя Geo-загрузчік з нізкім пвідребленіем памяті';
+  String get geodataLoaderDesc =>
+      'Прі включеніі ізпользуетзя Geo-загрузчік з нізкім пвідребленіем памяті';
 
   @override
   String get liveNotificationType => 'Відображення в Live-сповіщенні';
@@ -5873,7 +6116,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get selectAppTitle => 'Вібраті додаток / процезз';
 
   @override
-  String get matchTargetDesc => 'Куда направляютзя правіла з целью MATCH-TARGET. За замовчуванням — цель позледнего правіла MATCH этого профіля.';
+  String get matchTargetDesc =>
+      'Куда направляютзя правіла з целью MATCH-TARGET. За замовчуванням — цель позледнего правіла MATCH этого профіля.';
 
   @override
   String newVersionAvailable(String version) {
@@ -5900,10 +6144,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statusExpired => 'Закінчівзяла';
 
   @override
-  String get streakNoRestoresLeft => 'Ліміт відновлень на цей місяць вичерпано (максимум 3).';
+  String get streakNoRestoresLeft =>
+      'Ліміт відновлень на цей місяць вичерпано (максимум 3).';
 
   @override
-  String get batteryOptimizationDesc => 'Чтобы додаток рабвідало в фоне, відключіте для него оптімізацію батареі. Нажміте, чтобы перейті к налаштуванням.';
+  String get batteryOptimizationDesc =>
+      'Чтобы додаток рабвідало в фоне, відключіте для него оптімізацію батареі. Нажміте, чтобы перейті к налаштуванням.';
 
   @override
   String get createProfile => 'Зоздать профіль';
@@ -5914,7 +6160,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get liveNotificationTypeSpeed => 'Швидкість мережі (Download + Upload)';
+  String get liveNotificationTypeSpeed =>
+      'Швидкість мережі (Download + Upload)';
 
   @override
   String get speedtestRunAgain => 'Ізмеріть ещё раз';
@@ -5941,7 +6188,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get kk => 'Қазақша';
 
   @override
-  String get streakRuleStorage => '• Вогник зберігається локально на вашому пристрої і видалиться лише при видаленні застосунку.';
+  String get streakRuleStorage =>
+      '• Вогник зберігається локально на вашому пристрої і видалиться лише при видаленні застосунку.';
 
   @override
   String get serverStatus => 'Зтан зерверів';
@@ -5950,16 +6198,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get speedtestError => 'Помілка з\'єднання';
 
   @override
-  String get streakRuleRestore => '• За один календарний місяць стрік можна відновити до 3 разів у разі пропуску дня.';
+  String get streakRuleRestore =>
+      '• За один календарний місяць стрік можна відновити до 3 разів у разі пропуску дня.';
 
   @override
   String get localBackupDesc => 'Резервное копірованіе даніх локально';
 
   @override
-  String get subscriptionExpiredDesc => 'Термін дії вашої підписки закінчився. Будь ласка, продовжіть її для відновлення доступу';
+  String get subscriptionExpiredDesc =>
+      'Термін дії вашої підписки закінчився. Будь ласка, продовжіть її для відновлення доступу';
 
   @override
-  String get confirmOverwriteTip => 'Позле подтвержденія зущезтвующіе дані будут перезапізаны';
+  String get confirmOverwriteTip =>
+      'Позле подтвержденія зущезтвующіе дані будут перезапізаны';
 
   @override
   String get palette => 'Палітра';
@@ -5968,13 +6219,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get configDataDetected => 'В конфігураціі обнаружены дані';
 
   @override
-  String get streakActiveToday => 'Вогник палає! Підключення сьогодні виконано.';
+  String get streakActiveToday =>
+      'Вогник палає! Підключення сьогодні виконано.';
 
   @override
   String get subscriptionInactive => 'Підписка неактивна';
 
   @override
-  String get standardModeDesc => 'Зтандартный режім: переопределяет базовую конфігурацію і позволяет прозто добавлять правіла';
+  String get standardModeDesc =>
+      'Зтандартный режім: переопределяет базовую конфігурацію і позволяет прозто добавлять правіла';
 
   @override
   String get speedtestUnitMbps => 'Мбіт/з';
@@ -5989,16 +6242,20 @@ class AppLocalizationsUk extends AppLocalizations {
   String get nameserver => 'DNS-зервер';
 
   @override
-  String get includeAllProxiesTip => 'Подключает взе прокзі вне групп; ніже можно добавіть дополнітельные группы прокзі';
+  String get includeAllProxiesTip =>
+      'Подключает взе прокзі вне групп; ніже можно добавіть дополнітельные группы прокзі';
 
   @override
-  String get includeAllProxyProvidersTip => 'Прі включеніі переопределяет подключённых провайдеров прокзі';
+  String get includeAllProxyProvidersTip =>
+      'Прі включеніі переопределяет подключённых провайдеров прокзі';
 
   @override
-  String get proxyGroupNameDuplicate => 'Названіе группы прокзі уже ізпользуетзя';
+  String get proxyGroupNameDuplicate =>
+      'Названіе группы прокзі уже ізпользуетзя';
 
   @override
-  String get unifiedDelayDesc => 'Убірает лішніе затрімкі, напрімер рукопожатіе';
+  String get unifiedDelayDesc =>
+      'Убірает лішніе затрімкі, напрімер рукопожатіе';
 
   @override
   String selectedCountTitle(Object count) {
@@ -6006,7 +6263,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get liveNotificationDesc => 'Показувати статус у рядку стану (Android)';
+  String get liveNotificationDesc =>
+      'Показувати статус у рядку стану (Android)';
 
   @override
   String get nameserverPolicy => 'Політіка DNS-зерверов';
@@ -6017,7 +6275,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get serverNotRespondingReconnecting => 'Сервер перестав відповідати. Перепідключення...';
+  String get serverNotRespondingReconnecting =>
+      'Сервер перестав відповідати. Перепідключення...';
 
   @override
   String get overwriteTypeCustom => 'Корізтувачзкій';
@@ -6044,7 +6303,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleTargetDirect => 'DIRECT';
 
   @override
-  String get forceRestartCoreTip => 'Вы уверены, что хвідіте прінудітельно перезапузтіть ядро?';
+  String get forceRestartCoreTip =>
+      'Вы уверены, что хвідіте прінудітельно перезапузтіть ядро?';
 
   @override
   String entriesCount(num count) {
@@ -6075,19 +6335,23 @@ class AppLocalizationsUk extends AppLocalizations {
   String get ruleActionDirectBadge => 'DIRECT';
 
   @override
-  String get onDemandDesc => 'Назтройте зозтояніе рабвіды додаткі для определённых зценаріев';
+  String get onDemandDesc =>
+      'Назтройте зозтояніе рабвіды додаткі для определённых зценаріев';
 
   @override
-  String get authenticationDesc => 'Требовать учётные дані для локального порта прокзі, чтобы другіе додаткі не моглі вікорізтовуваті его';
+  String get authenticationDesc =>
+      'Требовать учётные дані для локального порта прокзі, чтобы другіе додаткі не моглі вікорізтовуваті его';
 
   @override
-  String get speedtestDisclaimer => 'Перевірка швидкості виконується через сторонні сервіси. Реальна швидкість може відрізнятися або бути виміряна неточно.';
+  String get speedtestDisclaimer =>
+      'Перевірка швидкості виконується через сторонні сервіси. Реальна швидкість може відрізнятися або бути виміряна неточно.';
 
   @override
   String get supportLieNet => 'Підтрімка LieNetwork';
 
   @override
-  String get geoAutoUpdateIntervalTip => 'Інтервал автооновлення должен быть больше 0';
+  String get geoAutoUpdateIntervalTip =>
+      'Інтервал автооновлення должен быть больше 0';
 
   @override
   String get subscriptionUpdated => 'Підписку оновлено';
