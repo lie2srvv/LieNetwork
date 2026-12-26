@@ -5,6 +5,7 @@ import 'package:path/path.dart' as p;
 
 import 'artifact_set.dart';
 import 'build_cache.dart';
+import 'concord_patch.dart';
 import 'dist.dart';
 import 'fingerprint.dart';
 import 'options.dart';
@@ -60,6 +61,10 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
   };
 
   return cache.locked(target.key, () async {
+    prepareConcord(
+      root: Directory(rootDir),
+      workspace: Directory(p.join(rootDir, config.concordDir)),
+    );
     final dist = await runDist(
       rootDir: rootDir,
       config: config,
@@ -68,6 +73,7 @@ Future<BuildReport> buildPlatform(BuildRequest request) async {
     final configFile = p.join(rootDir, 'build_config.yaml');
     final inputs = {
       ...dist.manifest.files,
+      p.join(rootDir, concordPatch),
       ...harnessInputs,
       if (File(configFile).existsSync()) configFile,
     };

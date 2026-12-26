@@ -1,2 +1,5 @@
 # freezed emits lines of trailing spaces, and generated code is never edited by hand.
 lib/**/generated/** -whitespace
+
+# Unified diffs require a literal space for empty context lines.
+tool/patches/*.patch text eol=lf whitespace=-blank-at-eol

@@ -2,6 +2,7 @@ import groovy.json.JsonSlurper
 import org.gradle.process.ExecSpec
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.io.ByteArrayOutputStream
+import java.util.Properties
 import javax.inject.Inject
 
 plugins {
@@ -123,6 +124,9 @@ abstract class CargoBuild : DefaultTask() {
     abstract val goExecutable: Property<String>
 
     @get:Internal
+    abstract val dartExecutable: Property<String>
+
+    @get:Internal
     abstract val checkoutDirectory: DirectoryProperty
 
     /** Each entry is a triple, its ABI directory and its NDK clang prefix. */
@@ -148,6 +152,11 @@ abstract class CargoBuild : DefaultTask() {
         val host = bin.parentFile
         val api = androidApi.get()
         val checkout = checkoutDirectory.get().asFile.absoluteFile.normalize()
+        // The same reviewed, idempotent backport as the desktop native hook.
+        execOperations.exec {
+            commandLine(dartExecutable.get(), checkout.resolve("plugins/setup/setup_hooks/bin/prepare_concord.dart"),
+                checkout, workspace.get().asFile)
+        }
         val target = workspace.get().asFile.resolve(System.getenv("CARGO_TARGET_DIR")?.ifEmpty { null } ?: "target")
         val prefixes = pathPrefixes(rustc("-vV"), target)
         val rustflags =
@@ -262,6 +271,13 @@ val cargoCore =
         checkoutDirectory.set(rootProject.layout.projectDirectory.dir(".."))
         cargoExecutable.set(cargoExecutablePath)
         goExecutable.set(goExecutablePath)
+        val sdk = Properties().also { props ->
+            rootProject.file("local.properties").inputStream().use { props.load(it) }
+        }.getProperty("flutter.sdk") ?: throw GradleException("Missing Flutter SDK in local.properties")
+        dartExecutable.set(File(sdk, "bin/cache/dart-sdk/bin/" + if (isWindows) "dart.exe" else "dart").path)
+        inputs.files(rootProject.file("../tool/patches/concord-quickjs-0.15.patch"),
+            rootProject.file("../plugins/setup/setup_hooks/lib/src/concord_patch.dart"),
+            rootProject.file("../plugins/setup/setup_hooks/bin/prepare_concord.dart"))
         abis.set(cargoAbis.map { listOf(it.triple, it.abi, it.clangPrefix) })
         androidApi.set(libs.versions.minSdk.get().toInt())
         ndkDirectory.set(androidComponents.sdkComponents.ndkDirectory)

@@ -1,0 +1,182 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 5dba21ba751c84f1cb90cd56c1e51e3d4dff7765..b3e4fabcdf89dc23a9426e99d04e9b4fe5f5a8ca 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -4466,9 +4466,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a0a22bf72f515cc4189dd7c63d016f6de92a11eee98ddf7dd64794198f6eb34e"
++checksum = "7a4dcc7db1e888829a16605ecec1c3a9a77aced8f768f2edd8206aabfeeef5eb"
+ dependencies = [
+  "rquickjs-core",
+  "rquickjs-macro",
+@@ -4476,9 +4476,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs-core"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6657979a24d543e5fc66f32cef2f47ca82ce8eb55cec5f7d59a12b7b570bbf24"
++checksum = "4e1d41096cc0f517c0549e590c4aeca7ddde905b5e8db4a30b184210378f5bc5"
+ dependencies = [
+  "hashbrown 0.17.1",
+  "relative-path",
+@@ -4487,9 +4487,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs-macro"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "0a2ea9adb03b669c933482ff740b683cd36be7cef23891657a8ccb850401d286"
++checksum = "81590547a29773caee283d5c11185a51d3f3e7b99a311276ec57ffdd15c18e14"
+ dependencies = [
+  "convert_case",
+  "indexmap",
+@@ -4502,9 +4502,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "rquickjs-sys"
+-version = "0.14.0"
++version = "0.15.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cee271d0eeba64f0915b846cb7ae02e16faf3dfdffdca91731101d9d30fe3423"
++checksum = "a0204d8d85764c3e52c58764a91cfcd962d4f3eeb7cba6f37f570e86d4c3a940"
+ dependencies = [
+  "bindgen",
+  "cc",
+diff --git a/Cargo.toml b/Cargo.toml
+index 3b625f80b30d49bfb23b7351619ed2caf7461de3..2a65d61863b8e3750541ce91d5bdcfbe1fb36925 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -191,7 +191,7 @@ toml_edit = { version = "0.25", default-features = false, features = ["parse"] }
+ rcgen = { version = "0.14", default-features = false, features = ["aws_lc_rs", "pem"] }
+ brotli-decompressor = "6.2"
+ x509-parser = { version = "0.18", default-features = false }
+-rquickjs = { version = "0.14", default-features = false }
++rquickjs = { version = "0.15", default-features = false }
+ jaq-core = { version = "3.1", default-features = false, features = ["std"] }
+ jaq-std = { version = "3.0", default-features = false, features = ["std", "format", "log", "math", "regex", "time"] }
+ jaq-json = { version = "2.0", default-features = false, features = ["std", "sync"] }
+diff --git a/THIRD_PARTY_NOTICES.md b/THIRD_PARTY_NOTICES.md
+index 7b99a994410566d337ab9e01b76730556a36e98e..21561a96fd99e6dc3f6bc3ec38bcd71330d4766b 100644
+--- a/THIRD_PARTY_NOTICES.md
++++ b/THIRD_PARTY_NOTICES.md
+@@ -59,7 +59,7 @@ Dependencies that need a note:
+   the BSD-3-Clause terms below. Concord uses the unmodified crate from crates.io; its source is at
+   https://github.com/mullvad/gotatun.
+ - **russh 0.65** (SSH outbound): Apache-2.0.
+-- **rquickjs 0.14** (MITM scripts): MIT, Copyright (c) 2020 Mees Delzenne. It embeds QuickJS, which is MIT.
++- **rquickjs 0.15** (MITM scripts): MIT, Copyright (c) 2020 Mees Delzenne. It embeds QuickJS, which is MIT.
+ - **boring / boring-sys 5.4** (BoringSSL for client fingerprints): `boring` is Apache-2.0 and `boring-sys` is MIT. The
+   BoringSSL sources `boring-sys` builds were not audited for this file. `aws-lc-rs` and `aws-lc-sys` declare ISC, MIT, MIT-0,
+   BSD-3-Clause and Apache-2.0 terms; the `fips` feature stays off because `aws-lc-fips-sys` declares the OpenSSL licence.
+diff --git a/crates/mitm/src/quickjs/bytecode.rs b/crates/mitm/src/quickjs/bytecode.rs
+index 07b4a9bed6de5af2111ce1ac421f04f50ec1387c..a2ab9831ff208eb8f0b5f78e2c0520029801642c 100644
+--- a/crates/mitm/src/quickjs/bytecode.rs
++++ b/crates/mitm/src/quickjs/bytecode.rs
+@@ -4,7 +4,7 @@
+ 
+ use std::sync::LazyLock;
+ 
+-use rquickjs::{CString, Ctx, Runtime, TypedArray, Value, qjs};
++use rquickjs::{Ctx, Runtime, TypedArray, Value, qjs};
+ 
+ /// What QuickJS threw while compiling or running, or why it could not start.
+ #[derive(Clone, Debug, thiserror::Error)]
+@@ -27,7 +27,7 @@ const NO_LIMIT: usize = 0;
+ /// The global-script bytecode of `source`, compiled within `memory_limit`.
+ #[allow(
+     unsafe_code,
+-    reason = "rquickjs 0.14 has no safe call for compiling a script to bytecode"
++    reason = "rquickjs 0.15 has no safe call for compiling a script to bytecode"
+ )]
+ pub(super) fn compile(source: &str, memory_limit: usize) -> Result<Vec<u8>, Thrown> {
+     let text = std::ffi::CString::new(source).map_err(failed)?;
+@@ -83,7 +83,7 @@ pub(super) fn compile_script(source: &str, memory_limit: usize) -> Result<Vec<u8
+ /// Runs bytecode from [compile] as a global script of `ctx`.
+ #[allow(
+     unsafe_code,
+-    reason = "rquickjs 0.14 has no safe call for running script bytecode"
++    reason = "rquickjs 0.15 has no safe call for running script bytecode"
+ )]
+ pub(super) fn run(ctx: &Ctx<'_>, bytes: &[u8]) -> Result<(), Thrown> {
+     let raw = ctx.as_raw().as_ptr();
+@@ -112,7 +112,7 @@ pub(super) fn run(ctx: &Ctx<'_>, bytes: &[u8]) -> Result<(), Thrown> {
+ /// The bytes of a `Uint8Array`, none for a detached one.
+ #[allow(
+     unsafe_code,
+-    reason = "rquickjs 0.14 has no safe call for copying a typed array out"
++    reason = "rquickjs 0.15 has no safe call for copying a typed array out"
+ )]
+ pub(super) fn copy_bytes(array: &TypedArray<'_, u8>) -> Vec<u8> {
+     // SAFETY: no JavaScript runs while the slice lives, which is only until it is copied.
+@@ -120,18 +120,6 @@ pub(super) fn copy_bytes(array: &TypedArray<'_, u8>) -> Vec<u8> {
+     bytes.map(<[u8]>::to_vec).unwrap_or_default()
+ }
+ 
+-/// The bytes of a script's string as QuickJS wrote them. `CString::as_str` takes them for UTF-8
+-/// unchecked, which those of a lone surrogate are not.
+-#[allow(
+-    unsafe_code,
+-    reason = "rquickjs 0.14 lends a string's bytes only as unchecked `str`"
+-)]
+-pub(super) fn string_bytes<'a>(text: &'a CString<'_>) -> &'a [u8] {
+-    // SAFETY: `text` owns `len` initialised bytes at `as_ptr`, unchanged until its drop frees
+-    // them with JS_FreeCString, which the borrow of `text` keeps the slice ahead of.
+-    unsafe { std::slice::from_raw_parts(text.as_ptr().cast(), text.len()) }
+-}
+-
+ fn thrown(ctx: &Ctx<'_>) -> Thrown {
+     let value = ctx.catch();
+     Thrown(match value.as_exception() {
+diff --git a/crates/mitm/src/quickjs/run.rs b/crates/mitm/src/quickjs/run.rs
+index 434c7711e7c5187cf8f1533523c94053922dd51d..2f86a63c67c6a8bb5b1a2f80396a2500c95b6933 100644
+--- a/crates/mitm/src/quickjs/run.rs
++++ b/crates/mitm/src/quickjs/run.rs
+@@ -498,7 +498,7 @@ fn install(
+     native.set("cancel", Func::from(cancel))?;
+     let log = setup.clone();
+     let line = move |level: String, text: rquickjs::CString<'_>| {
+-        let line = console_line(super::bytecode::string_bytes(&text));
++        let line = console_line(text.as_bytes());
+         match level.as_str() {
+             "debug" => tracing::debug!("[MITM] {}: {line}", log.name),
+             "warn" => tracing::warn!("[MITM] {}: {line}", log.name),
+@@ -628,21 +628,17 @@ fn run_thread(mut setup: Setup) -> Result<ScriptResult, ScriptError> {
+     started.map_err(fail)?;
+ 
+     loop {
+-        loop {
+-            match runtime.execute_pending_job() {
+-                Ok(true) => {}
+-                Ok(false) => break,
+-                Err(_) if state.done.borrow().is_some() => break,
+-                Err(job) => {
+-                    let message = job.0.with(|ctx| {
+-                        let value = ctx.catch();
+-                        value
+-                            .as_exception()
+-                            .map_or_else(|| "a job failed".to_string(), describe_exception)
+-                    });
+-                    return Err(fail(message));
+-                }
++        let failed = context.with(|ctx| {
++            let job = ctx.drain_jobs().err()?;
++            if state.done.borrow().is_some() {
++                return None;
+             }
++            let thrown = job.into_value(&ctx).ok();
++            let exception = thrown.as_ref().and_then(Value::as_exception);
++            Some(exception.map_or_else(|| "a job failed".to_string(), describe_exception))
++        });
++        if let Some(message) = failed {
++            return Err(fail(message));
+         }
+         if setup.cancel.load(Ordering::Relaxed) {
+             return Err(fail(CANCELLED.to_string()));
