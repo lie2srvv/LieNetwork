@@ -75,7 +75,11 @@ jobs:
           flutter pub get
 
       - name: Build Windows package
-        run: dart tool/package.dart windows --env stable --tag v1.4.3 --targets exe,zip --arch amd64 -v
+        shell: bash
+        run: |
+          version=$(sed -nE 's/^version:[[:blank:]]*([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+[[:space:]]*$/\1/p' pubspec.yaml)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Invalid stable pubspec version"; exit 1; }
+          dart tool/package.dart windows --env stable --tag "v$version" --targets exe,zip --arch amd64 -v
 
       - name: Prepare LieNetwork updater name
         shell: bash
