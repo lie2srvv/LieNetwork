@@ -2429,8 +2429,12 @@ class AppLocalizationsJa extends AppLocalizations {
       'Helper のコピー先ディレクトリ（Program Files 内の FlClashHelperService）が他のアカウントから変更可能なため、Helper サービスを登録できません。このディレクトリの権限を確認してからやり直してください。';
 
   @override
+  String get appImageHelperInstallPrompt =>
+      'この AppImage から LieNetwork システムサービスをインストールまたは更新しますか？管理者の承認が必要で、既存のサービスは置き換えられます。';
+
+  @override
   String get privateAppImageMountTip =>
-      'TUN は無効です。Linux はこの AppImage からヘルパーをインストールできません。Arch と CachyOS では公式リリースの .pkg.tar.zst を使い、それ以外では最後に動作したバージョンをお使いください。';
+      'AppImage からのサービスのインストールが完了しなかったため、TUN は無効です。LieNetwork を再起動し、管理者の承認を行って再試行してください。';
 
   @override
   String get tunAuthorizationFailed => 'TUN を承認できなかったため、今回の実行では TUN を使用しません。';

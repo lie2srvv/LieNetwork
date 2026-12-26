@@ -2414,8 +2414,12 @@ class AppLocalizationsZh extends AppLocalizations {
       'Helper 的副本目录（Program Files 下的 FlClashHelperService）可被其他账号修改，无法注册 Helper 服务。请检查该目录的权限后重试。';
 
   @override
+  String get appImageHelperInstallPrompt =>
+      '是否从此 AppImage 安装或更新 LieNetwork 系统服务？此操作需要管理员授权，并将替换已安装的服务。';
+
+  @override
   String get privateAppImageMountTip =>
-      'TUN 未启用：Linux 无法从此 AppImage 安装辅助服务。在 Arch 或 CachyOS 上，请安装官方发布的 .pkg.tar.zst 软件包。在其他系统上，请暂时使用上一个可正常工作的版本。';
+      'TUN 未启用，因为 AppImage 服务安装尚未完成。请重启 LieNetwork 并确认管理员授权请求后重试。';
 
   @override
   String get tunAuthorizationFailed => '虚拟网卡授权失败，本次运行不使用虚拟网卡。';

@@ -4679,10 +4679,16 @@ abstract class AppLocalizations {
   /// **'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.'**
   String get helperInsecureDirTip;
 
+  /// No description provided for @appImageHelperInstallPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Install or update the LieNetwork system helper from this AppImage? This requires administrator authorization and replaces the installed helper.'**
+  String get appImageHelperInstallPrompt;
+
   /// No description provided for @privateAppImageMountTip.
   ///
   /// In en, this message translates to:
-  /// **'TUN is off: Linux cannot install the helper from this AppImage. On Arch or CachyOS, use the .pkg.tar.zst from the official release. Otherwise keep using the last working version.'**
+  /// **'TUN is off because the AppImage helper installation was not completed. Restart LieNetwork and approve the administrator request to retry.'**
   String get privateAppImageMountTip;
 
   /// No description provided for @tunAuthorizationFailed.

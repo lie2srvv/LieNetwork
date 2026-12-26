@@ -1,4 +1,6 @@
-use crate::service::core::{ensure_core_sha256_configured, release_managed_core_on_shutdown};
+use crate::service::core::{
+    ensure_core_sha256_configured, release_managed_core_on_shutdown, VerifiedCore,
+};
 use crate::service::hub::serve_incoming;
 use crate::service::logs::log_message;
 
@@ -505,6 +507,13 @@ fn install_service_files(executable: &Path, install_dir: &Path) -> Result<PathBu
             copy_installed_file(&source_core, &install_dir.join(env!("CORE_NAME")))?;
         }
     }
+    if let Some(source_library) = executable
+        .parent()
+        .map(|parent| parent.join(env!("CORE_LIBRARY")))
+        .filter(|path| path.is_file())
+    {
+        copy_installed_file(&source_library, &install_dir.join(env!("CORE_LIBRARY")))?;
+    }
     Ok(installed)
 }
 
@@ -524,21 +533,218 @@ fn install_service_copy(executable: &Path, install_dir: &Path) -> Result<PathBuf
     install_service_files(executable, install_dir)
 }
 
+fn checked_install_directory(install_dir: &Path) -> Result<()> {
+    for directory in [
+        install_dir.parent().context("missing install parent")?,
+        install_dir,
+    ] {
+        let metadata = fs::symlink_metadata(directory)
+            .with_context(|| format!("inspect {}", directory.display()))?;
+        if !metadata.is_dir() || metadata.uid() != 0 || metadata.mode() & 0o022 != 0 {
+            bail!("insecure installation directory {}", directory.display());
+        }
+    }
+    Ok(())
+}
+
+struct InstallBackup {
+    target: PathBuf,
+    backup: Option<PathBuf>,
+    preserve: bool,
+}
+
+impl InstallBackup {
+    fn new(target: &Path, expected_uid: u32) -> Result<Self> {
+        let backup = match fs::symlink_metadata(target) {
+            Ok(metadata) => {
+                if !metadata.is_file()
+                    || metadata.uid() != expected_uid
+                    || metadata.mode() & 0o022 != 0
+                {
+                    bail!("insecure existing install file {}", target.display());
+                }
+                let backup = target.with_file_name(format!(
+                    ".{}.rollback-{}",
+                    target.file_name().unwrap().to_string_lossy(),
+                    std::process::id()
+                ));
+                fs::hard_link(target, &backup)
+                    .with_context(|| format!("back up {}", target.display()))?;
+                Some(backup)
+            }
+            Err(error) if error.kind() == ErrorKind::NotFound => None,
+            Err(error) => {
+                return Err(error).with_context(|| format!("inspect {}", target.display()))
+            }
+        };
+        Ok(Self {
+            target: target.to_owned(),
+            backup,
+            preserve: false,
+        })
+    }
+
+    fn restore(&mut self) -> Result<()> {
+        self.preserve = true;
+        match &self.backup {
+            Some(backup) => fs::rename(backup, &self.target).with_context(|| {
+                format!(
+                    "restore {} from {}",
+                    self.target.display(),
+                    backup.display()
+                )
+            })?,
+            None => match fs::remove_file(&self.target) {
+                Ok(()) => {}
+                Err(error) if error.kind() == ErrorKind::NotFound => {}
+                Err(error) => {
+                    return Err(error).with_context(|| format!("remove {}", self.target.display()))
+                }
+            },
+        }
+        self.preserve = false;
+        Ok(())
+    }
+}
+
+impl Drop for InstallBackup {
+    fn drop(&mut self) {
+        if !self.preserve {
+            if let Some(backup) = &self.backup {
+                let _ = fs::remove_file(backup);
+            }
+        }
+    }
+}
+
+fn systemctl_ok(arguments: &[&str]) -> bool {
+    Command::new("systemctl")
+        .args(arguments)
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .status()
+        .is_ok_and(|status| status.success())
+}
+
+fn install_with_rollback(
+    targets: &[PathBuf],
+    expected_uid: u32,
+    was_enabled: bool,
+    was_active: bool,
+    prepare: impl FnOnce() -> Result<PathBuf>,
+    systemctl: impl Fn(&[&str]) -> Result<()>,
+) -> Result<PathBuf> {
+    let mut backups = targets
+        .iter()
+        .map(|path| InstallBackup::new(path, expected_uid))
+        .collect::<Result<Vec<_>>>()?;
+    let mut service_touched = false;
+    let mut enable_touched = false;
+    let mut restart_touched = false;
+    let result: Result<PathBuf> = (|| {
+        let executable = prepare()?;
+        service_touched = true;
+        systemctl(&["daemon-reload"])?;
+        enable_touched = true;
+        systemctl(&["enable", unit_name()])?;
+        restart_touched = true;
+        systemctl(&["restart", unit_name()])?;
+        Ok(executable)
+    })();
+    match result {
+        Ok(executable) => Ok(executable),
+        Err(error) => {
+            let mut rollback_errors = Vec::new();
+            if restart_touched && !was_active {
+                if let Err(restore_error) = systemctl(&["stop", unit_name()]) {
+                    rollback_errors.push(format!("{restore_error:#}"));
+                }
+            }
+            if enable_touched && !was_enabled {
+                if let Err(restore_error) = systemctl(&["disable", unit_name()]) {
+                    rollback_errors.push(format!("{restore_error:#}"));
+                }
+            }
+            for backup in &mut backups {
+                if let Err(restore_error) = backup.restore() {
+                    rollback_errors.push(format!("{restore_error:#}"));
+                }
+            }
+            if service_touched {
+                if let Err(restore_error) = systemctl(&["daemon-reload"]) {
+                    rollback_errors.push(format!("{restore_error:#}"));
+                }
+            }
+            if restart_touched && was_active {
+                if let Err(restore_error) = systemctl(&["restart", unit_name()]) {
+                    rollback_errors.push(format!("{restore_error:#}"));
+                }
+            }
+            if rollback_errors.is_empty() {
+                Err(error.context("previous helper deployment restored"))
+            } else {
+                Err(error.context(format!(
+                    "helper rollback was incomplete: {}",
+                    rollback_errors.join("; ")
+                )))
+            }
+        }
+    }
+}
+
 fn install_service() -> Result<()> {
+    use std::os::fd::AsRawFd;
     let bundled = std::env::current_exe().context("resolve helper executable path")?;
-    let executable = install_service_copy(&bundled, Path::new(INSTALL_DIR))?;
-    ensure_root_owned(&executable)?;
     let owner = invoking_owner()?;
+    let install_dir = Path::new(INSTALL_DIR);
+    let parent = install_dir.parent().context("missing install parent")?;
+    let metadata = fs::symlink_metadata(parent)?;
+    if !metadata.is_dir() || metadata.uid() != 0 || metadata.mode() & 0o022 != 0 {
+        bail!("insecure installation parent {}", parent.display());
+    }
+    fs::create_dir_all(install_dir).context("create install directory")?;
+    checked_install_directory(install_dir)?;
+    let directory = fs::File::open(install_dir)?;
+    if unsafe { libc::flock(directory.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
+        bail!("another helper installation is already in progress");
+    }
     ensure_unit_is_free_for(owner)?;
-
-    fs::write(UNIT_PATH, unit_contents(&executable, owner))
-        .with_context(|| format!("write {UNIT_PATH}"))?;
-    fs::set_permissions(UNIT_PATH, fs::Permissions::from_mode(0o644))
-        .with_context(|| format!("secure {UNIT_PATH}"))?;
-
-    run_systemctl(&["daemon-reload"])?;
-    run_systemctl(&["enable", unit_name()])?;
-    run_systemctl(&["restart", unit_name()])?;
+    let _verified_core =
+        VerifiedCore::open().context("verify bundled Core before replacing the current service")?;
+    let unit_path = Path::new(UNIT_PATH);
+    let was_enabled = systemctl_ok(&["is-enabled", "--quiet", unit_name()]);
+    let was_active = systemctl_ok(&["is-active", "--quiet", unit_name()]);
+    let mut targets = vec![unit_path.to_path_buf()];
+    if bundled.parent() != Some(install_dir) {
+        targets.extend(
+            [
+                env!("HELPER_SERVICE_NAME"),
+                env!("CORE_NAME"),
+                env!("CORE_LIBRARY"),
+            ]
+            .map(|name| install_dir.join(name)),
+        );
+    }
+    let executable = install_with_rollback(
+        &targets,
+        0,
+        was_enabled,
+        was_active,
+        || {
+            let executable = install_service_copy(&bundled, install_dir)?;
+            ensure_root_owned(&executable)?;
+            let prepared_unit = unit_path.with_extension("installing");
+            let _ = fs::remove_file(&prepared_unit);
+            fs::write(&prepared_unit, unit_contents(&executable, owner))
+                .with_context(|| format!("prepare {UNIT_PATH}"))?;
+            fs::set_permissions(&prepared_unit, fs::Permissions::from_mode(0o644))
+                .with_context(|| format!("secure {UNIT_PATH}"))?;
+            fs::rename(&prepared_unit, unit_path)
+                .with_context(|| format!("install {UNIT_PATH}"))?;
+            Ok(executable)
+        },
+        run_systemctl,
+    )?;
 
     // The 0.9.6 Helper replaces the old setuid Core. Existing LieNetwork
     // AppImage installs launch through /usr/local/bin/lienet and keep their
@@ -718,6 +924,90 @@ mod tests {
         // A directory this account owns cannot host the root service.
         assert!(install_service_copy(&helper, &install_dir).is_err());
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn rolls_back_helper_core_and_unit_after_failed_restart() {
+        let root = temp_root("install-rollback");
+        fs::create_dir_all(&root).unwrap();
+        let paths = ["helper", "core", "unit", "library"].map(|name| root.join(name));
+        for path in &paths[..3] {
+            fs::write(path, b"old").unwrap();
+            fs::set_permissions(path, fs::Permissions::from_mode(0o644)).unwrap();
+        }
+        let calls = std::cell::RefCell::new(Vec::new());
+        let restarts = std::cell::Cell::new(0);
+        let result = install_with_rollback(
+            &paths,
+            unsafe { libc::geteuid() },
+            true,
+            true,
+            || {
+                for path in &paths {
+                    let staged = path.with_extension("new");
+                    fs::write(&staged, b"new").unwrap();
+                    fs::rename(staged, path).unwrap();
+                }
+                Ok(paths[0].clone())
+            },
+            |command| {
+                calls.borrow_mut().push(command[0].to_owned());
+                if command[0] == "restart" {
+                    restarts.set(restarts.get() + 1);
+                    if restarts.get() == 1 {
+                        bail!("injected restart failure");
+                    }
+                    assert_eq!(fs::read(&paths[0]).unwrap(), b"old");
+                }
+                Ok(())
+            },
+        );
+        assert!(result
+            .unwrap_err()
+            .to_string()
+            .contains("previous helper deployment restored"));
+        for path in &paths[..3] {
+            assert_eq!(fs::read(path).unwrap(), b"old");
+            assert_eq!(fs::metadata(path).unwrap().mode() & 0o777, 0o644);
+        }
+        assert!(!paths[3].exists());
+        assert_eq!(
+            *calls.borrow(),
+            [
+                "daemon-reload",
+                "enable",
+                "restart",
+                "daemon-reload",
+                "restart"
+            ]
+        );
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 3);
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn partial_copy_failure_restores_old_files_without_touching_service() {
+        let root = temp_root("install-copy-rollback");
+        fs::create_dir_all(&root).unwrap();
+        let path = root.join("helper");
+        fs::write(&path, b"old").unwrap();
+        fs::set_permissions(&path, fs::Permissions::from_mode(0o644)).unwrap();
+        let result = install_with_rollback(
+            &[path.clone()],
+            unsafe { libc::geteuid() },
+            true,
+            true,
+            || {
+                let staged = path.with_extension("new");
+                fs::write(&staged, b"new").unwrap();
+                fs::rename(staged, &path).unwrap();
+                bail!("injected copy failure")
+            },
+            |_| panic!("service must not be touched on copy error"),
+        );
+        assert!(result.is_err());
+        assert_eq!(fs::read(&path).unwrap(), b"old");
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

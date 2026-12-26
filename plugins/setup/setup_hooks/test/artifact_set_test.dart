@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as p;
+import 'package:crypto/crypto.dart';
 import 'package:setup_hooks/src/artifact_set.dart';
 import 'package:setup_hooks/src/error.dart';
 import 'package:test/test.dart';
@@ -68,6 +69,29 @@ void main() {
     if (!Platform.isWindows) {
       final mode = File(p.join(published, 'FlClashCore')).statSync().mode;
       expect(mode & 0x49, 0x49);
+    }
+  });
+
+  test('helper artifact digests cover exact published bytes', () async {
+    final files = set('a');
+    files['FlClashHelperService'] = source(
+      'FlClashHelperService',
+      'helper',
+      executable: true,
+    );
+    final published = await publishSet(dir, files, coreSha256: coreSha256);
+    final manifest =
+        jsonDecode(File(p.join(published, manifestName)).readAsStringSync())
+            as Map;
+    final hashes = manifest['artifactSha256'] as Map;
+    expect(hashes.keys, unorderedEquals(files.keys));
+    for (final name in files.keys) {
+      expect(
+        hashes[name],
+        sha256
+            .convert(File(p.join(published, name)).readAsBytesSync())
+            .toString(),
+      );
     }
   });
 

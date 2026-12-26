@@ -386,14 +386,27 @@ void main() {
   });
 
   group('Linux installService', () {
-    test('does not request elevation for an inaccessible helper', () async {
+    test('uses the verified stream installer instead of a FUSE path', () async {
       final result = await Linux().installService(
         privateMount: (path) async => path == appPath.helperPath,
+        migrate: (path) async => path == appPath.helperPath,
       );
-      expect(result, HelperInstallResult.privateAppImageMount);
+      expect(result, HelperInstallResult.launched);
       expect(processes.runs, isEmpty);
       expect(processes.inputs, isEmpty);
     });
+
+    test(
+      'failed stream authorization never attempts to elevate a FUSE path',
+      () async {
+        final result = await Linux().installService(
+          privateMount: (_) async => true,
+          migrate: (_) async => false,
+        );
+        expect(result, HelperInstallResult.privateAppImageMount);
+        expect(processes.runs, isEmpty);
+      },
+    );
 
     test('asks pkexec to install the bundled Helper', () async {
       expect(await Linux().installService(), HelperInstallResult.launched);

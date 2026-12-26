@@ -29,20 +29,21 @@ Future<String> publishSet(
     throw BuildException('Invalid Core SHA256: $coreSha256');
   }
   final names = files.keys.toList()..sort();
-  final manifest = utf8.encode(
-    '${jsonEncode({
-      'coreSha256': ?coreSha256,
-      'files': [...names, if (coreSha256 != null) manifestName]..sort(),
-    })}\n',
-  );
   final members = {
     for (final name in names)
       name: (
         bytes: File(files[name]!).readAsBytesSync(),
         mode: _mode(files[name]!),
       ),
-    manifestName: (bytes: manifest, mode: null),
   };
+  final manifest = utf8.encode(
+    '${jsonEncode({
+      'coreSha256': ?coreSha256,
+      if (coreSha256 != null) 'artifactSha256': {for (final name in names) name: sha256.convert(members[name]!.bytes).toString()},
+      'files': [...names, if (coreSha256 != null) manifestName]..sort(),
+    })}\n',
+  );
+  members[manifestName] = (bytes: manifest, mode: null);
   final id = sha256
       .convert(
         utf8.encode(

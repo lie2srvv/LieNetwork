@@ -2483,8 +2483,12 @@ class AppLocalizationsKo extends AppLocalizations {
       'Helper가 복사되는 폴더(Program Files의 FlClashHelperService)를 다른 계정에서 수정할 수 있어 헬퍼 서비스를 등록할 수 없습니다. 해당 폴더의 권한을 확인한 뒤 다시 시도하세요.';
 
   @override
+  String get appImageHelperInstallPrompt =>
+      '이 AppImage에서 LieNetwork 시스템 서비스를 설치하거나 업데이트할까요? 관리자 승인이 필요하며 기존 서비스가 교체됩니다.';
+
+  @override
   String get privateAppImageMountTip =>
-      'TUN이 꺼져 있습니다. Linux에서 이 AppImage의 도우미 서비스를 설치할 수 없습니다. Arch 또는 CachyOS에서는 공식 릴리스의 .pkg.tar.zst 패키지를 설치하세요. 다른 배포판에서는 마지막으로 작동한 버전을 사용하세요.';
+      'AppImage 서비스 설치가 완료되지 않아 TUN이 꺼져 있습니다. LieNetwork를 다시 시작하고 관리자 승인 요청을 확인하여 다시 시도하세요.';
 
   @override
   String get tunAuthorizationFailed => 'TUN 권한을 받지 못해 이번 실행에서는 TUN을 사용하지 않습니다.';

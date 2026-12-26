@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:fl_clash/enum/enum.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/widgets.dart' show TextSpan;
+
+import 'appimage_helper_install.dart';
 
 import 'app_localizations.dart';
 import 'app_ports.dart';
@@ -49,6 +52,12 @@ typedef InputProcessRunner =
     );
 
 typedef PasswordPrompt = Future<String?> Function();
+typedef PayloadRunner =
+    Future<ProcessResult> Function(
+      String executable,
+      List<String> arguments,
+      List<List<int>> files,
+    );
 
 /// pkexec exits 127 when it cannot obtain an authorization at all, which is
 /// what happens without a polkit agent, as under many tiling window managers;
@@ -64,6 +73,91 @@ class LinuxElevation {
 
   @visibleForTesting
   PasswordPrompt askPassword = _askPassword;
+
+  @visibleForTesting
+  Future<bool> Function() confirmAppImageInstall = _confirmAppImageInstall;
+
+  @visibleForTesting
+  PayloadRunner runPayload = _runPayload;
+
+  Future<bool> migrateAppImage(AppImageHelperPayload payload) async {
+    if (!await confirmAppImageInstall()) return false;
+    try {
+      final result = await runPayload(
+        '/usr/bin/pkexec',
+        payload.arguments,
+        payload.files,
+      );
+      if (result.exitCode != _pkexecNotAuthorized) {
+        return _succeeded('/usr/bin/pkexec', result);
+      }
+    } on ProcessException catch (error) {
+      commonPrint.log(
+        'pkexec is unavailable: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+    }
+
+    try {
+      final cached = await run('/usr/bin/sudo', ['-n', '-v']);
+      if (cached.exitCode != 0) {
+        final password = await askPassword();
+        if (password == null) return false;
+        final auth = await runWithInput('/usr/bin/sudo', [
+          '-S',
+          '-p',
+          '',
+          '-v',
+        ], '$password\n');
+        if (!_succeeded('sudo authorization', auth)) return false;
+      }
+      final result = await runPayload('/usr/bin/sudo', [
+        '-n',
+        '--',
+        ...payload.arguments,
+      ], payload.files);
+      return _succeeded('sudo installer', result);
+    } on ProcessException catch (error) {
+      commonPrint.log(
+        'sudo is unavailable: ${compactError(error)}',
+        logLevel: LogLevel.error,
+      );
+      return false;
+    }
+  }
+
+  static Future<bool> _confirmAppImageInstall() async {
+    await windowPort?.show();
+    return await dialogs.showMessage(
+          message: TextSpan(
+            text: currentAppLocalizations.appImageHelperInstallPrompt,
+          ),
+          confirmText: currentAppLocalizations.installUpdate,
+        ) ==
+        true;
+  }
+
+  static Future<ProcessResult> _runPayload(
+    String executable,
+    List<String> arguments,
+    List<List<int>> files,
+  ) async {
+    final process = await Process.start(executable, arguments);
+    final stdout = process.stdout.transform(systemEncoding.decoder).join();
+    final stderr = process.stderr.transform(systemEncoding.decoder).join();
+    try {
+      await process.stdin.addStream(Stream.fromIterable(files));
+      await process.stdin.close();
+    } on IOException {
+      // Authentication may end before the payload is consumed.
+    }
+    return ProcessResult(
+      process.pid,
+      await process.exitCode,
+      await stdout,
+      await stderr,
+    );
+  }
 
   Future<bool> elevate(List<String> command) async {
     try {

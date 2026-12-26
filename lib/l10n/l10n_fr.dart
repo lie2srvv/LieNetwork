@@ -2559,8 +2559,12 @@ class AppLocalizationsFr extends AppLocalizations {
       'Le dossier où le Helper est copié (FlClashHelperService dans Program Files) peut être modifié par d\'autres comptes, le service Helper ne peut donc pas être enregistré. Vérifiez les autorisations de ce dossier puis réessayez.';
 
   @override
+  String get appImageHelperInstallPrompt =>
+      'Installer ou mettre à jour le service système LieNetwork depuis cette AppImage ? Une autorisation administrateur est nécessaire et le service installé sera remplacé.';
+
+  @override
   String get privateAppImageMountTip =>
-      'TUN est désactivé : Linux ne peut pas installer le service depuis cette AppImage. Sous Arch ou CachyOS, installez le paquet .pkg.tar.zst de la version officielle. Sinon, gardez la dernière version fonctionnelle.';
+      'TUN est désactivé : l’installation du service depuis l’AppImage n’a pas abouti. Redémarrez LieNetwork et autorisez la demande administrateur pour réessayer.';
 
   @override
   String get tunAuthorizationFailed =>

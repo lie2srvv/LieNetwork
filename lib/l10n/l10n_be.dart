@@ -2535,8 +2535,12 @@ class AppLocalizationsBe extends AppLocalizations {
       'The folder the Helper is copied to (FlClashHelperService under Program Files) can be modified by other accounts, so the Helper service cannot be registered. Check that folder\'s permissions and try again.';
 
   @override
+  String get appImageHelperInstallPrompt =>
+      'Усталяваць або абнавіць сістэмную службу LieNetwork з гэтага AppImage? Патрэбны правы адміністратара; усталяваная служба будзе заменена.';
+
+  @override
   String get privateAppImageMountTip =>
-      'TUN не ўключаны: Linux не можа ўсталяваць службу з гэтага AppImage. На Arch і CachyOS усталюйце пакет .pkg.tar.zst з афіцыйнага выпуску. На іншых сістэмах пакуль карыстайцеся апошняй працоўнай версіяй.';
+      'TUN не ўключаны: усталяванне службы з AppImage не завершана. Перазапусціце LieNetwork і пацвердзіце запыт правоў адміністратара, каб паўтарыць спробу.';
 
   @override
   String get tunAuthorizationFailed =>

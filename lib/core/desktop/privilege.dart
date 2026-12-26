@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:ffi/ffi.dart';
 import 'package:fl_clash/common/app_localizations.dart';
+import 'package:fl_clash/common/appimage_helper_install.dart';
 import 'package:fl_clash/common/constant.dart';
 import 'package:fl_clash/common/dialog.dart';
 import 'package:fl_clash/common/linux_elevation.dart';
@@ -456,14 +457,38 @@ class Linux {
   @visibleForTesting
   Future<HelperInstallResult> installService({
     Future<bool> Function(String) privateMount = helperOnPrivateAppImageMount,
+    Future<bool> Function(String) migrate = _migrateAppImage,
   }) async {
     final helperPath = appPath.helperPath;
     if (await privateMount(helperPath)) {
-      return HelperInstallResult.privateAppImageMount;
+      return await migrate(helperPath)
+          ? HelperInstallResult.launched
+          : HelperInstallResult.privateAppImageMount;
     }
     return await linuxElevation.elevate([helperPath, 'install'])
         ? HelperInstallResult.launched
         : HelperInstallResult.failed;
+  }
+
+  static Future<bool> _migrateAppImage(String helperPath) async {
+    try {
+      final payload = await AppImageHelperPayload.fromBundle(
+        File(helperPath).parent.path,
+      );
+      return await linuxElevation.migrateAppImage(payload);
+    } on FormatException catch (error) {
+      commonPrint.log(
+        'Invalid AppImage payload: ${compactError(error)}',
+        logLevel: LogLevel.error,
+      );
+      return false;
+    } on IOException catch (error) {
+      commonPrint.log(
+        'Cannot read AppImage payload: ${compactError(error)}',
+        logLevel: LogLevel.error,
+      );
+      return false;
+    }
   }
 }
 
