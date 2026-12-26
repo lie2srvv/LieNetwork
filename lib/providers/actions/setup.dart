@@ -505,6 +505,7 @@ class SetupAction extends _$SetupAction
 
   @protected
   void resetCoreTraffic() {
+    if (!_configurationSessionReady) return;
     _core.api.resetTraffic();
   }
 
@@ -631,6 +632,9 @@ class SetupAction extends _$SetupAction
     CoreRestart? restart,
   }) {
     return _setupScheduler.run(() {
+      // Profile refresh itself can validate a profile via the Core. Do not
+      // start that work during the interval between hello and core.init.
+      if (!_configurationSessionReady) return Future.value(const _NoSession());
       return _applier.apply(
         force: force,
         silence: silence,

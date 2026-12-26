@@ -25,6 +25,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../core/desktop/fakes.dart' show FakeProcessLease;
 import '../helpers/app_paths.dart';
 import '../helpers/core_mocks.dart';
 import '../helpers/preferences.dart';
@@ -1939,6 +1940,65 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
   });
+
+  testWidgets(
+    'a real settings watcher does not call an uninitialized desktop session',
+    (tester) async {
+      final harness = _harness();
+      final api = harness.mocks.api;
+      final backend = harness.mocks.backend;
+      registerFallbackValue(const ConfigPatch());
+      when(() => backend.bindsSessions).thenReturn(true);
+      when(() => backend.session).thenReturn(
+        DesktopCoreSession(
+          sessionId: 'startup-stale-helper',
+          lease: FakeProcessLease(owner: CoreProcessOwner.direct, pid: 123),
+          connectionGeneration: 1,
+          launchEpoch: 1,
+        ),
+      );
+      var initialized = false;
+      final patches = <ConfigPatch>[];
+      when(
+        () => api.patchConfig(any(), generation: any(named: 'generation')),
+      ).thenAnswer((call) async {
+        if (!initialized) {
+          throw const CoreMethodException(
+            code: 'conflict',
+            message: 'core.init has not run',
+          );
+        }
+        patches.add(call.positionalArguments.single as ConfigPatch);
+        return 1;
+      });
+      final container = await _pumpCoreManager(
+        tester,
+        harness.mocks.controller,
+      );
+      globalState.container = container;
+      addTearDown(() => debouncer.cancel(FunctionTag.updateConfig));
+      container.read(coreStatusProvider.notifier).value = CoreStatus.connecting;
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(mixedPort: 8899));
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      verifyNever(
+        () => api.patchConfig(any(), generation: any(named: 'generation')),
+      );
+      expect(find.text('core.init has not run'), findsNothing);
+      initialized = true;
+      container.read(coreStatusProvider.notifier).value = CoreStatus.connected;
+      await tester.pump();
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(mixedPort: 8900));
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(patches.single.mixedPort, 8900);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 
   group('general settings a dashboard changes', () {
     late _Harness harness;

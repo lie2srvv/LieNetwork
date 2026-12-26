@@ -11,8 +11,18 @@ mixin _SetupTunAuthorization on _$SetupAction {
   set _tun(TunAuthorization next) =>
       ref.read(tunAuthorizationStateProvider.notifier).value = next;
 
+  // Linux's desktop transport publishes its session as soon as the Core
+  // answers hello. Its home is still unopened until CoreAction.initCore
+  // succeeds; even a ready transport cannot accept configuration RPCs.
+  bool get _configurationSessionReady =>
+      !system.isLinux ||
+      !_core.bindsSessions ||
+      (_core.session != null &&
+          ref.read(coreStatusProvider) == CoreStatus.connected);
+
   /// Claims a grant as it is published: by [restart], or by a fresh restart.
   Future<_Admission> _admit(CoreRestart? restart) async {
+    if (!_configurationSessionReady) return const _Refused(_NoSession());
     Future<bool>? restarted;
     await requestAdmin(
       ref.read(patchClashConfigProvider).tun.enable,
@@ -28,7 +38,8 @@ mixin _SetupTunAuthorization on _$SetupAction {
       return _Refused(_FreshSessionNeeded(restarted));
     }
     final session = _core.session;
-    if (session == null && _core.bindsSessions) {
+    if (!_configurationSessionReady ||
+        (session == null && _core.bindsSessions)) {
       return const _Refused(_NoSession());
     }
     return _Admitted(session);

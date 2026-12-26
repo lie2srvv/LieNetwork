@@ -7475,6 +7475,58 @@ rules:
         expect(sent[3], 2);
       });
 
+      test(
+        'initial transport session refuses profile changes until core.init succeeds',
+        () async {
+          final gate = Completer<void>();
+          final setupAction =
+              _ScriptedGrantSetupAction([() async => AuthorizeCode.error])
+                ..helperGrants = true
+                ..installed = true;
+          final coreAction = _StubLifecycleCoreAction()..initGate = gate;
+          final scoped = scopedWith(setupAction, coreAction: coreAction);
+          when(() => backend.bindsSessions).thenReturn(true);
+          final fixture = await profile.file;
+          await fixture.create(recursive: true);
+          await fixture.writeAsString('proxies: []');
+          addTearDown(() => fixture.delete());
+          final calls = <String>[];
+          when(() => _applied(api)).thenAnswer((_) async {
+            calls.add('apply');
+            return const [];
+          });
+          when(
+            () => api.patchConfig(any(), generation: any(named: 'generation')),
+          ).thenAnswer((_) async {
+            calls.add('patch');
+            return 1;
+          });
+          when(() => api.providers()).thenAnswer((_) async => const []);
+          setTun(scoped, enable: true);
+          coreAction.onRestart = () =>
+              session = _session(1, helperDemand: setupAction.helperDemand());
+          final started = scoped.read(coreActionProvider.notifier).startCore();
+          await pumpEventQueue();
+          try {
+            expect(session, isNotNull);
+            expect(coreAction.isInitializing, isTrue);
+            expect(scoped.read(coreStatusProvider), CoreStatus.connecting);
+            // Equivalent to CoreManager's update/profile change watchers running
+            // while the transport has already committed, before the init RPC.
+            await setupAction.updateConfig();
+            expect(await setupAction.applyProfile(force: true), isFalse);
+            expect(calls, isEmpty);
+            expect(setupAction.authorizeCalls, 0);
+          } finally {
+            gate.complete();
+            await started;
+          }
+          await setupAction.initStatus();
+          expect(calls, contains('apply'));
+          expect(setupAction.authorizeCalls, 1);
+        },
+      );
+
       for (final answer in [AuthorizeCode.success, AuthorizeCode.error]) {
         test(
           'a stale installed Helper gets one migration decision: ${answer.name}',
