@@ -59,3 +59,6 @@ Future<bool> helperOnPrivateAppImageMount(String helperPath) async {
     return false;
   }
 }
+
+bool isArchPackageBinary({required bool linux, required String executable}) =>
+    linux && executable == '/usr/lib/lienetwork/LieNetwork';

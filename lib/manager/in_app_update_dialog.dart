@@ -16,6 +16,7 @@ enum UpdateStatus { idle, downloading, readyToRestart, installing, error }
 
 class InAppUpdateDialog extends StatefulWidget {
   final AppUpdateInfo updateInfo;
+  final bool archPackage;
   final AndroidStagedUpdate? androidUpdate;
   final Future<void> Function()? onExitForUpdate;
   final VoidCallback? onLater;
@@ -23,6 +24,7 @@ class InAppUpdateDialog extends StatefulWidget {
   const InAppUpdateDialog({
     super.key,
     required this.updateInfo,
+    this.archPackage = false,
     this.androidUpdate,
     this.onExitForUpdate,
     this.onLater,
@@ -129,22 +131,22 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog> {
     });
   }
 
-  void _openAndroidRelease() {
-    unawaited(
-      launchUrl(
-        Uri(
-          scheme: 'https',
-          host: 'github.com',
-          pathSegments: [
-            'lie2srvv',
-            'LieNetwork',
-            'releases',
-            'tag',
-            'v${widget.updateInfo.version}',
-          ],
-        ),
-      ),
-    );
+  Uri get _officialRelease => lieNetworkReleaseUri(widget.updateInfo.version);
+
+  void _openAndroidRelease() => unawaited(launchUrl(_officialRelease));
+
+  Future<void> _openArchRelease() async {
+    final url = _officialRelease;
+    try {
+      if (await openLieNetworkRelease(widget.updateInfo.version)) return;
+    } catch (_) {
+      // The visible URL also works when there is no desktop URI handler.
+    }
+    if (!mounted) return;
+    setState(() {
+      _status = UpdateStatus.error;
+      _errorMessage = url.toString();
+    });
   }
 
   String _cleanNotes(String raw) {
@@ -361,6 +363,10 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog> {
   }
 
   void _handleMainAction() {
+    if (widget.archPackage) {
+      unawaited(_openArchRelease());
+      return;
+    }
     final status = _visibleStatus;
     if (widget.androidUpdate != null) {
       switch (status) {
@@ -631,13 +637,15 @@ class _InAppUpdateDialogState extends State<InAppUpdateDialog> {
     final busy =
         status == UpdateStatus.downloading || status == UpdateStatus.installing;
 
-    final primaryLabel = switch (status) {
-      UpdateStatus.idle => android ? loc.download : loc.updateNow,
-      UpdateStatus.downloading => loc.downloadingUpdate,
-      UpdateStatus.readyToRestart => loc.installUpdate,
-      UpdateStatus.installing => loc.installUpdate,
-      UpdateStatus.error => loc.retry,
-    };
+    final primaryLabel = widget.archPackage
+        ? '${loc.goDownload} (.pkg.tar.zst)'
+        : switch (status) {
+            UpdateStatus.idle => android ? loc.download : loc.updateNow,
+            UpdateStatus.downloading => loc.downloadingUpdate,
+            UpdateStatus.readyToRestart => loc.installUpdate,
+            UpdateStatus.installing => loc.installUpdate,
+            UpdateStatus.error => loc.retry,
+          };
     final canCancelDownload = !android && status == UpdateStatus.downloading;
     final secondaryLabel = canCancelDownload ? loc.cancel : loc.updateLater;
     final onSecondary = canCancelDownload

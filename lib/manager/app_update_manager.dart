@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/linux_paths.dart';
 import 'package:fl_clash/manager/android_staged_update.dart';
 import 'package:fl_clash/manager/in_app_update_dialog.dart';
 import 'package:fl_clash/plugins/app.dart';
@@ -585,6 +586,10 @@ class AppUpdateManager {
           .showCommonDialog<void>(
             child: InAppUpdateDialog(
               updateInfo: update,
+              archPackage: isArchPackageBinary(
+                linux: Platform.isLinux,
+                executable: Platform.resolvedExecutable,
+              ),
               androidUpdate: _android,
               onExitForUpdate: () =>
                   container.read(systemActionProvider.notifier).handleExit(),

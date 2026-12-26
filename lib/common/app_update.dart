@@ -117,6 +117,15 @@ String installedVersionName(
   builtTag: builtTag,
 ).replaceFirst(RegExp('^v'), '');
 
+Uri lieNetworkReleaseUri(String version) => Uri(
+  scheme: 'https',
+  host: 'github.com',
+  pathSegments: ['lie2srvv', 'LieNetwork', 'releases', 'tag', 'v$version'],
+);
+
+Future<bool> openLieNetworkRelease(String version) =>
+    launchReleasePage(lieNetworkReleaseUri(version));
+
 Future<bool> openReleasePage(String tag) {
   return launchReleasePage(
     Uri.https('github.com', '/$repository/releases/tag/$tag'),
