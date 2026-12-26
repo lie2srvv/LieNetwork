@@ -1041,11 +1041,18 @@ void main() {
         ],
       );
       globalState.container = container;
+      container.read(initProvider.notifier).value = true;
+      container.read(currentSSIDProvider.notifier).value = 'Home Wi-Fi';
+      final setup = container.read(setupActionProvider.notifier);
+      await setup.setRunning(true);
+      expect(action.coreRunningCalls, [true]);
+      expect(container.read(isStartProvider), isTrue);
       container.read(currentSSIDProvider.notifier).value = 'Office Wi-Fi';
 
-      await container.read(setupActionProvider.notifier).setRunning(false);
+      await setup.setRunning(false);
 
-      expect(action.coreRunningCalls, [false]);
+      expect(action.coreRunningCalls, [true, false]);
+      expect(container.read(isStartProvider), isFalse);
     });
   });
 
@@ -7414,6 +7421,16 @@ rules:
           ..outcome = CoreLifecycleOutcome.superseded;
         final restartGate = coreAction.restartGate = Completer<void>();
         final scoped = scopedWith(setupAction, coreAction: coreAction);
+        final fixture = await profile.file;
+        await fixture.create(recursive: true);
+        await fixture.writeAsString('proxies: []');
+        addTearDown(() => fixture.delete());
+        final grantPublished = Completer<void>();
+        scoped.listen(tunAuthorizationStateProvider, (_, next) {
+          if (next is TunGrant && !grantPublished.isCompleted) {
+            grantPublished.complete();
+          }
+        });
         final restart = scoped.read(coreActionProvider.notifier).restartCore();
         await pumpEventQueue();
         setTun(scoped, enable: true);
@@ -7422,7 +7439,9 @@ rules:
         final applied = setupAction
             .applyProfile(force: true)
             .whenComplete(() => settled = true);
-        await pumpEventQueue();
+        // Wait for the grant itself rather than guessing that asynchronous
+        // profile I/O finished in a fixed number of event-loop turns.
+        await grantPublished.future.timeout(const Duration(seconds: 5));
         expect(settled, isFalse);
         restartGate.complete();
 
@@ -7565,6 +7584,39 @@ rules:
           // Once the Core is initialized, a real stop must still reach it.
           expect(await setupAction.setRunning(false), isTrue);
           expect(setupAction.coreRunningCalls, [false]);
+        },
+      );
+
+      test(
+        'a stop during startup still reaches an already confirmed running desktop Core',
+        () async {
+          final setupAction = _ScriptedGrantSetupAction([]);
+          final coreAction = _StubLifecycleCoreAction();
+          final scoped = scopedWith(setupAction, coreAction: coreAction);
+          when(() => backend.bindsSessions).thenReturn(true);
+          final fixture = await profile.file;
+          await fixture.create(recursive: true);
+          await fixture.writeAsString('proxies: []');
+          addTearDown(() => fixture.delete());
+          when(() => _applied(api)).thenAnswer((_) async => const []);
+          when(() => api.providers()).thenAnswer((_) async => const []);
+          when(() => api.resetTraffic()).thenAnswer((_) async {});
+          coreAction.onRestart = () => session = _session(1);
+          expect(
+            await scoped.read(coreActionProvider.notifier).startCore(),
+            isTrue,
+          );
+          // A confirmed listener may exist while the outer bootstrap's
+          // initProvider is still false. Its stop cannot be elided.
+          expect(await setupAction.setRunning(true, initialize: true), isTrue);
+          expect(setupAction.coreRunningCalls, [true]);
+          expect(scoped.read(runTimeProvider), isNotNull);
+          expect(scoped.read(initProvider), isFalse);
+          scoped.read(coreStatusProvider.notifier).value =
+              CoreStatus.connecting;
+          expect(await setupAction.setRunning(false), isTrue);
+          expect(setupAction.coreRunningCalls, [true, false]);
+          expect(scoped.read(isStartProvider), isFalse);
         },
       );
 
