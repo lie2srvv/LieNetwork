@@ -67,7 +67,7 @@ glib-sys = "0.18"
 gobject-sys = "0.18"
 gtk-sys = "0.18"
 serde = "1"
-zbus = { version = "5", default-features = false, features = ["tokio"] }
+zbus = { version = "5.19.1", default-features = false, features = ["tokio"] }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [
